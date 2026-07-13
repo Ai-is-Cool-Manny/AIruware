@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import OpenAI from 'openai'
 
+const apiKey = process.env.HUNYUAN_API_KEY || process.env.OPENAI_API_KEY || '';
+const baseURL = process.env.HUNYUAN_API_KEY ? 'https://api.hunyuan.cloud.tencent.com/v1' : undefined;
+
 // Initialize OpenAI client
-// Note: API key should be set in environment variable OPENAI_API_KEY
 const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY || '',
+    apiKey: apiKey,
+    baseURL: baseURL,
 })
 
 export async function POST(request: NextRequest) {
@@ -19,20 +22,24 @@ export async function POST(request: NextRequest) {
         }
 
         // Check if API key is configured
-        if (!process.env.OPENAI_API_KEY) {
+        if (!apiKey) {
             return NextResponse.json(
                 {
-                    error: 'API key not configured. Please set OPENAI_API_KEY in your environment variables.',
+                    error: 'API key not configured. Please set HUNYUAN_API_KEY or OPENAI_API_KEY in your environment variables.',
                     improvedSentence: sentence,
-                    explanation: '请在 .env.local 文件中配置 OPENAI_API_KEY 环境变量。'
+                    explanation: '请在 .env.local 文件中配置 API 环境变量。'
                 },
                 { status: 503 }
             )
         }
 
-        // Call OpenAI API
+        const model = process.env.HUNYUAN_API_KEY 
+            ? (process.env.HUNYUAN_MODEL || 'hunyuan-standard') 
+            : 'gpt-4';
+
+        // Call LLM API
         const completion = await openai.chat.completions.create({
-            model: 'gpt-4',
+            model: model,
             messages: [
                 {
                     role: 'system',
@@ -68,10 +75,25 @@ If the original sentence is already perfect, use it as the improvedSentence and 
         const responseContent = completion.choices[0]?.message?.content
 
         if (!responseContent) {
-            throw new Error('No response from OpenAI')
+            throw new Error('No response from AI assistant')
         }
 
-        const parsedResponse = JSON.parse(responseContent)
+        // Robust parsing of JSON response
+        let parsedResponse;
+        try {
+            parsedResponse = JSON.parse(responseContent);
+        } catch (e) {
+            const jsonMatch = responseContent.match(/\{[\s\S]*\}/);
+            if (jsonMatch) {
+                try {
+                    parsedResponse = JSON.parse(jsonMatch[0]);
+                } catch (err) {
+                    throw new Error('Failed to parse JSON response from AI');
+                }
+            } else {
+                throw new Error('Failed to parse JSON response from AI');
+            }
+        }
 
         return NextResponse.json({
             improvedSentence: parsedResponse.improvedSentence || sentence,
