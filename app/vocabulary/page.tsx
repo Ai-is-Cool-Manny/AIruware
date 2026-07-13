@@ -1,9 +1,20 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import VocabularyCard from '@/components/VocabularyCard'
 
+interface VocabularyItem {
+    word: string
+    phonetic: string
+    partOfSpeech: string
+    definition: string
+    example: string
+    level: string
+}
+
 export default function VocabularyPage() {
+    const [vocabularyData, setVocabularyData] = useState<VocabularyItem[]>([])
+    const [loading, setLoading] = useState(true)
     const [searchQuery, setSearchQuery] = useState('')
     const [selectedLevel, setSelectedLevel] = useState('全部')
     const [selectedPartOfSpeech, setSelectedPartOfSpeech] = useState('全部')
@@ -11,80 +22,18 @@ export default function VocabularyPage() {
     const levels = ['全部', '基础', '进阶', '高级']
     const partsOfSpeech = ['全部', 'n.', 'v.', 'adj.', 'adv.', 'prep.']
 
-    const vocabularyData = [
-        {
-            word: 'accomplish',
-            phonetic: '/əˈkʌmplɪʃ/',
-            partOfSpeech: 'v.',
-            definition: '完成；实现；达到',
-            example: 'She accomplished her goal of running a marathon.',
-            level: '进阶',
-        },
-        {
-            word: 'benefit',
-            phonetic: '/ˈbenɪfɪt/',
-            partOfSpeech: 'n.',
-            definition: '利益；好处；优势',
-            example: 'Regular exercise has many health benefits.',
-            level: '基础',
-        },
-        {
-            word: 'challenge',
-            phonetic: '/ˈtʃælɪndʒ/',
-            partOfSpeech: 'n.',
-            definition: '挑战；难题',
-            example: 'Learning a new language is always a challenge.',
-            level: '基础',
-        },
-        {
-            word: 'determine',
-            phonetic: '/dɪˈtɜːmɪn/',
-            partOfSpeech: 'v.',
-            definition: '决定；确定；测定',
-            example: 'We need to determine the best course of action.',
-            level: '进阶',
-        },
-        {
-            word: 'efficient',
-            phonetic: '/ɪˈfɪʃnt/',
-            partOfSpeech: 'adj.',
-            definition: '效率高的；有能力的',
-            example: 'This is a very efficient way to solve the problem.',
-            level: '进阶',
-        },
-        {
-            word: 'fundamental',
-            phonetic: '/ˌfʌndəˈmentl/',
-            partOfSpeech: 'adj.',
-            definition: '基本的；根本的；重要的',
-            example: 'These are the fundamental principles of physics.',
-            level: '高级',
-        },
-        {
-            word: 'gradually',
-            phonetic: '/ˈɡrædʒuəli/',
-            partOfSpeech: 'adv.',
-            definition: '逐渐地；渐渐地',
-            example: 'The weather gradually improved throughout the day.',
-            level: '进阶',
-        },
-        {
-            word: 'hypothesis',
-            phonetic: '/haɪˈpɒθəsɪs/',
-            partOfSpeech: 'n.',
-            definition: '假说；假设',
-            example: 'Scientists tested their hypothesis through experiments.',
-            level: '高级',
-        },
-        {
-            word: 'implement',
-            phonetic: '/ˈɪmplɪment/',
-            partOfSpeech: 'v.',
-            definition: '实施；执行；贯彻',
-            example: 'The company will implement the new policy next month.',
-            level: '高级',
-        },
-    ]
+    useEffect(() => {
+        fetch('/data/vocabulary.json')
+            .then(res => res.json())
+            .then(data => {
+                setVocabularyData(data.vocabulary || [])
+                setLoading(false)
+            })
+            .catch(err => {
+                console.error('Failed to load vocabulary:', err)
+                setLoading(false)
+            })
+    }, [])
 
     const filteredVocabulary = vocabularyData.filter(item => {
         const matchesSearch = item.word.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -93,6 +42,21 @@ export default function VocabularyPage() {
         const matchesPartOfSpeech = selectedPartOfSpeech === '全部' || item.partOfSpeech === selectedPartOfSpeech
         return matchesSearch && matchesLevel && matchesPartOfSpeech
     })
+
+    if (loading) {
+        return (
+            <div className="py-20">
+                <div className="container-custom">
+                    <div className="flex items-center justify-center min-h-[400px]">
+                        <div className="text-center">
+                            <div className="w-16 h-16 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin mx-auto mb-4"></div>
+                            <p className="text-gray-600">加载词汇库中...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        )
+    }
 
     return (
         <div className="py-12">

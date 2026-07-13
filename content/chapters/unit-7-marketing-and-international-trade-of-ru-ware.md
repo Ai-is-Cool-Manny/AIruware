@@ -1,13 +1,13 @@
 ---
 chapter: 7
 title: Marketing and International Trade of Ru Ware
-titleCN: Marketing and International Trade of Ru Ware (CN)
-description: Learn about Marketing and International Trade of Ru Ware
-level: 初级
-duration: 6-8 hours
+titleCN: 汝瓷市场营销与国际贸易
+description: 汝瓷的市场营销与国际贸易，掌握商务英语表达
+level: 高级
+duration: 5周
 lessons: 10
-color: from-cyan-500 to-blue-500
-icon: 🏺
+color: from-pink-500 to-rose-500
+icon: 🌍
 ---
 # Unit 7: Marketing and International Trade of Ru Ware
 

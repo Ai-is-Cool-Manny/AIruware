@@ -53,11 +53,11 @@ export default function ExercisesPage() {
             })
     }, [])
 
-    const currentExercise = exercises[currentIndex]
-
     const filteredExercises = selectedChapter
         ? exercises.filter(ex => ex.chapterId === selectedChapter)
         : exercises
+
+    const currentExercise = filteredExercises[currentIndex]
 
     const handleMultipleChoiceAnswer = (optionId: string) => {
         if (showExplanation) return

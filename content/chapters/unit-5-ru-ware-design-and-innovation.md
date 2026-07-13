@@ -1,13 +1,13 @@
 ---
 chapter: 5
 title: Ru Ware Design and Innovation
-titleCN: Ru Ware Design and Innovation (CN)
-description: Learn about Ru Ware Design and Innovation
-level: 初级
-duration: 6-8 hours
+titleCN: 汝瓷设计与创新
+description: 汝瓷设计与创新发展，探讨传统与现代的融合
+level: 中级
+duration: 5周
 lessons: 10
-color: from-cyan-500 to-blue-500
-icon: 🏺
+color: from-orange-500 to-red-500
+icon: 💡
 ---
 # Unit 5: Ru Ware Design and Innovation
 

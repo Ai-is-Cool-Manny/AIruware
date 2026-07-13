@@ -351,12 +351,16 @@ export default function HomePage() {
                                         <span className="text-gray-600">
                                             {unit.parts.length} 个部分
                                         </span>
-                                        <span className="text-cyan-600 font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center">
-                                            查看详情
+                                        <Link
+                                            href={`/course/unit-${unit.number}-${unit.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                                            onClick={(e) => e.stopPropagation()}
+                                            className="text-cyan-600 font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center"
+                                        >
+                                            开始学习
                                             <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                                             </svg>
-                                        </span>
+                                        </Link>
                                     </div>
                                 </div>
                             </div>

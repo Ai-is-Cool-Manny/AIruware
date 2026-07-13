@@ -1,13 +1,13 @@
 ---
 chapter: 2
 title: The Art of Ru Ware Glaze
-titleCN: The Art of Ru Ware Glaze (CN)
-description: Learn about The Art of Ru Ware Glaze
+titleCN: 汝瓷釉色艺术
+description: 深入了解汝瓷釉色的艺术特点，学习天青色的独特魅力
 level: 初级
-duration: 6-8 hours
+duration: 5周
 lessons: 10
-color: from-cyan-500 to-blue-500
-icon: 🏺
+color: from-cyan-500 to-teal-500
+icon: 🎨
 ---
 # Unit 2: The Art of Ru Ware Glaze
 

@@ -1,13 +1,13 @@
 ---
 chapter: 6
 title: Ru Ware Manufacturing and Smart Production
-titleCN: Ru Ware Manufacturing and Smart Production (CN)
-description: Learn about Ru Ware Manufacturing and Smart Production
-level: 初级
-duration: 6-8 hours
+titleCN: 汝瓷制造与智能生产
+description: 现代汝瓷制造与智能生产技术，学习工业4.0相关词汇
+level: 高级
+duration: 5周
 lessons: 10
-color: from-cyan-500 to-blue-500
-icon: 🏺
+color: from-indigo-500 to-blue-500
+icon: 🏭
 ---
 # Unit 6: Ru Ware Manufacturing and Smart Production
 

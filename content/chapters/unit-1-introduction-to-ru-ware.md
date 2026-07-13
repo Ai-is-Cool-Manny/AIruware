@@ -1,12 +1,12 @@
 ---
 chapter: 1
 title: Introduction to Ru Ware
-titleCN: Introduction to Ru Ware (CN)
-description: Learn about Introduction to Ru Ware
+titleCN: 汝瓷简介
+description: 探索汝瓷的起源与基础知识，了解这一中国传统瓷器的历史背景
 level: 初级
-duration: 6-8 hours
-lessons: 10
-color: from-cyan-500 to-blue-500
+duration: 4周
+lessons: 9
+color: from-blue-500 to-cyan-500
 icon: 🏺
 ---
 # Unit 1: Introduction to Ru Ware

@@ -1,13 +1,13 @@
 ---
 chapter: 10
 title: Ru Ware Restoration and Conservation
-titleCN: Ru Ware Restoration and Conservation (CN)
-description: Learn about Ru Ware Restoration and Conservation
-level: 初级
-duration: 6-8 hours
+titleCN: 汝瓷修复与保护
+description: 汝瓷修复与保护技术，了解文物保护的专业知识
+level: 高级
+duration: 5周
 lessons: 10
-color: from-cyan-500 to-blue-500
-icon: 🏺
+color: from-amber-500 to-orange-500
+icon: 🛡️
 ---
 # Unit 10: Ru Ware Restoration and Conservation
 

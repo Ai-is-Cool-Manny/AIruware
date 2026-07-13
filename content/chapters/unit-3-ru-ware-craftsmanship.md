@@ -1,13 +1,13 @@
 ---
 chapter: 3
 title: Ru Ware Craftsmanship
-titleCN: Ru Ware Craftsmanship (CN)
-description: Learn about Ru Ware Craftsmanship
-level: 初级
-duration: 6-8 hours
+titleCN: 汝瓷工艺
+description: 学习汝瓷的精湛工艺，掌握传统制瓷技术的英文表达
+level: 中级
+duration: 5周
 lessons: 10
-color: from-cyan-500 to-blue-500
-icon: 🏺
+color: from-green-500 to-emerald-500
+icon: ⚒️
 ---
 # Unit 3: Ru Ware Craftsmanship
 

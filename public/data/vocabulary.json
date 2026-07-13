@@ -1,0 +1,4876 @@
+{
+    "vocabulary": [
+        {
+            "word": "ware",
+            "phonetic": "/weə(r)/",
+            "partOfSpeech": "n.",
+            "definition": "瓷器",
+            "example": "Ru Ware is China's finest ceramic art.",
+            "level": "基础"
+        },
+        {
+            "word": "kiln",
+            "phonetic": "/kɪln/",
+            "partOfSpeech": "n.",
+            "definition": "窑",
+            "example": "The Ru kiln produced porcelain for the emperor.",
+            "level": "基础"
+        },
+        {
+            "word": "glaze",
+            "phonetic": "/ɡleɪz/",
+            "partOfSpeech": "n.",
+            "definition": "釉",
+            "example": "The sky-blue glaze is Ru Ware's most famous feature.",
+            "level": "基础"
+        },
+        {
+            "word": "crackle",
+            "phonetic": "/ˈkrækl/",
+            "partOfSpeech": "n.",
+            "definition": "开片/裂纹",
+            "example": "The crackle patterns look like broken ice.",
+            "level": "基础"
+        },
+        {
+            "word": "imperial",
+            "phonetic": "/ɪmˈpɪəriəl/",
+            "partOfSpeech": "adj.",
+            "definition": "皇家的",
+            "example": "Ru Ware was made for imperial use.",
+            "level": "基础"
+        },
+        {
+            "word": "dynasty",
+            "phonetic": "/ˈdɪnəsti/",
+            "partOfSpeech": "n.",
+            "definition": "朝代",
+            "example": "Ru Ware was made during the Song Dynasty.",
+            "level": "基础"
+        },
+        {
+            "word": "authentic",
+            "phonetic": "/ɔːˈθentɪk/",
+            "partOfSpeech": "adj.",
+            "definition": "真品的",
+            "example": "Only 60 authentic Ru Ware pieces exist today.",
+            "level": "基础"
+        },
+        {
+            "word": "rare",
+            "phonetic": "/reə(r)/",
+            "partOfSpeech": "adj.",
+            "definition": "稀有的",
+            "example": "Ru Ware is extremely rare.",
+            "level": "基础"
+        },
+        {
+            "word": "elegant",
+            "phonetic": "/ˈelɪɡənt/",
+            "partOfSpeech": "adj.",
+            "definition": "优雅的",
+            "example": "Ru Ware is known for its elegant shapes.",
+            "level": "基础"
+        },
+        {
+            "word": "treasure",
+            "phonetic": "/ˈtreʒə(r)/",
+            "partOfSpeech": "n.",
+            "definition": "珍宝",
+            "example": "Ru Ware is a national treasure.",
+            "level": "基础"
+        },
+        {
+            "word": "celadon",
+            "phonetic": "/ˈselədɒn/",
+            "partOfSpeech": "n.",
+            "definition": "青瓷",
+            "example": "Ru Ware is a type of celadon.",
+            "level": "基础"
+        },
+        {
+            "word": "agate",
+            "phonetic": "/ˈæɡət/",
+            "partOfSpeech": "n.",
+            "definition": "玛瑙",
+            "example": "Agate was added to the glaze formula.",
+            "level": "基础"
+        },
+        {
+            "word": "texture",
+            "phonetic": "/ˈtekstʃə(r)/",
+            "partOfSpeech": "n.",
+            "definition": "质地",
+            "example": "The texture of Ru Ware is smooth and soft.",
+            "level": "基础"
+        },
+        {
+            "word": "aesthetic",
+            "phonetic": "/iːsˈθetɪk/",
+            "partOfSpeech": "adj.",
+            "definition": "美学的",
+            "example": "Ru Ware reflects Song Dynasty aesthetic values.",
+            "level": "基础"
+        },
+        {
+            "word": "craftsmanship",
+            "phonetic": "/ˈkrɑːftsmənʃɪp/",
+            "partOfSpeech": "n.",
+            "definition": "工艺",
+            "example": "Ru Ware shows the highest level of craftsmanship.",
+            "level": "基础"
+        },
+        {
+            "word": "courtyard",
+            "phonetic": "/ˈkɔːt jɑːd/",
+            "partOfSpeech": "n.",
+            "definition": "宫廷",
+            "example": "Ru Ware was used in the royal courtyard.",
+            "level": "基础"
+        },
+        {
+            "word": "Feature",
+            "phonetic": "/feature/",
+            "partOfSpeech": "n.",
+            "definition": "Description",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "1. Sky-blue glaze",
+            "phonetic": "/1. sky-blue glaze/",
+            "partOfSpeech": "n.",
+            "definition": "A. Has no colorful decorations",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "2. Crackle patterns",
+            "phonetic": "/2. crackle patterns/",
+            "partOfSpeech": "n.",
+            "definition": "B. Looks like the sky after rain",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "3. Simple elegance",
+            "phonetic": "/3. simple elegance/",
+            "partOfSpeech": "n.",
+            "definition": "C. Tiny cracks that look like broken ice",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "4. Imperial use",
+            "phonetic": "/4. imperial use/",
+            "partOfSpeech": "n.",
+            "definition": "D. Only the royal family could use it",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "Skill",
+            "phonetic": "/skill/",
+            "partOfSpeech": "n.",
+            "definition": "Score (1-5)",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "I can describe the basic features of Ru Ware",
+            "phonetic": "/i can describe the basic features of ru ware/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "I can explain why Ru Ware is valuable",
+            "phonetic": "/i can explain why ru ware is valuable/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "I can use present simple tense correctly",
+            "phonetic": "/i can use present simple tense correctly/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "I can introduce Ru Ware to foreigners",
+            "phonetic": "/i can introduce ru ware to foreigners/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "I can use AI tools to improve my learning",
+            "phonetic": "/i can use ai tools to improve my learning/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "Texture Words",
+            "phonetic": "/texture words/",
+            "partOfSpeech": "n.",
+            "definition": "Can describe porcelain?",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "smooth",
+            "phonetic": "/smooth/",
+            "partOfSpeech": "n.",
+            "definition": "☐",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "rough",
+            "phonetic": "/rough/",
+            "partOfSpeech": "n.",
+            "definition": "☐",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "soft",
+            "phonetic": "/soft/",
+            "partOfSpeech": "n.",
+            "definition": "☐",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "hard",
+            "phonetic": "/hard/",
+            "partOfSpeech": "n.",
+            "definition": "☐",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "glossy",
+            "phonetic": "/glossy/",
+            "partOfSpeech": "n.",
+            "definition": "☐",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "matte",
+            "phonetic": "/matte/",
+            "partOfSpeech": "n.",
+            "definition": "☐",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "warm",
+            "phonetic": "/warm/",
+            "partOfSpeech": "n.",
+            "definition": "☐",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "cold",
+            "phonetic": "/cold/",
+            "partOfSpeech": "n.",
+            "definition": "☐",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "sky-blue / azure",
+            "phonetic": "/sky-blue / azure/",
+            "partOfSpeech": "n.",
+            "definition": "天青色",
+            "example": "The sky-blue glaze is Ru Ware's signature feature.",
+            "level": "基础"
+        },
+        {
+            "word": "luster",
+            "phonetic": "/luster/",
+            "partOfSpeech": "n.",
+            "definition": "光泽",
+            "example": "Ru Ware has a jade-like luster.",
+            "level": "基础"
+        },
+        {
+            "word": "translucent",
+            "phonetic": "/translucent/",
+            "partOfSpeech": "adj.",
+            "definition": "半透明的",
+            "example": "The glaze is slightly translucent.",
+            "level": "基础"
+        },
+        {
+            "word": "formula",
+            "phonetic": "/formula/",
+            "partOfSpeech": "n.",
+            "definition": "配方",
+            "example": "The exact glaze formula was a secret.",
+            "level": "基础"
+        },
+        {
+            "word": "firing",
+            "phonetic": "/ˈfaɪərɪŋ/",
+            "partOfSpeech": "n.",
+            "definition": "烧制",
+            "example": "The crackles appear after firing and cooling.",
+            "level": "基础"
+        },
+        {
+            "word": "mineral",
+            "phonetic": "/mineral/",
+            "partOfSpeech": "n.",
+            "definition": "矿物质",
+            "example": "The glaze contains special minerals.",
+            "level": "基础"
+        },
+        {
+            "word": "subtle",
+            "phonetic": "/subtle/",
+            "partOfSpeech": "adj.",
+            "definition": "微妙的",
+            "example": "The color changes are very subtle.",
+            "level": "基础"
+        },
+        {
+            "word": "moist",
+            "phonetic": "/moist/",
+            "partOfSpeech": "adj.",
+            "definition": "润泽的",
+            "example": "The surface looks moist and fresh.",
+            "level": "基础"
+        },
+        {
+            "word": "even",
+            "phonetic": "/even/",
+            "partOfSpeech": "adj.",
+            "definition": "均匀的",
+            "example": "The glaze is applied evenly.",
+            "level": "基础"
+        },
+        {
+            "word": "thick",
+            "phonetic": "/thick/",
+            "partOfSpeech": "adj.",
+            "definition": "厚的",
+            "example": "The glaze layer is thick and rich.",
+            "level": "基础"
+        },
+        {
+            "word": "unique",
+            "phonetic": "/unique/",
+            "partOfSpeech": "adj.",
+            "definition": "独特的",
+            "example": "Each piece has unique crackle patterns.",
+            "level": "基础"
+        },
+        {
+            "word": "opalescent",
+            "phonetic": "/opalescent/",
+            "partOfSpeech": "adj.",
+            "definition": "乳白色光泽的",
+            "example": "The glaze shows an opalescent quality.",
+            "level": "基础"
+        },
+        {
+            "word": "jade-like",
+            "phonetic": "/jade-like/",
+            "partOfSpeech": "adj.",
+            "definition": "如玉般的",
+            "example": "The glaze has a jade-like appearance.",
+            "level": "基础"
+        },
+        {
+            "word": "iridescent",
+            "phonetic": "/iridescent/",
+            "partOfSpeech": "adj.",
+            "definition": "彩虹色的",
+            "example": "Some pieces show an iridescent effect.",
+            "level": "基础"
+        },
+        {
+            "word": "contract",
+            "phonetic": "/contract/",
+            "partOfSpeech": "n.",
+            "definition": "收缩",
+            "example": "The glaze contracts during cooling.",
+            "level": "基础"
+        },
+        {
+            "word": "seep",
+            "phonetic": "/seep/",
+            "partOfSpeech": "n.",
+            "definition": "渗入",
+            "example": "Tea stains seep into the cracks over time.",
+            "level": "基础"
+        },
+        {
+            "word": "Adjective",
+            "phonetic": "/adjective/",
+            "partOfSpeech": "n.",
+            "definition": "Comparative",
+            "example": "Example",
+            "level": "基础"
+        },
+        {
+            "word": "beautiful",
+            "phonetic": "/beautiful/",
+            "partOfSpeech": "n.",
+            "definition": "more beautiful",
+            "example": "The crackles make it more beautiful.",
+            "level": "基础"
+        },
+        {
+            "word": "expensive",
+            "phonetic": "/expensive/",
+            "partOfSpeech": "n.",
+            "definition": "more expensive",
+            "example": "Agate made the glaze more expensive.",
+            "level": "基础"
+        },
+        {
+            "word": "fine",
+            "phonetic": "/fine/",
+            "partOfSpeech": "n.",
+            "definition": "finest",
+            "example": "It has the finest glaze quality.",
+            "level": "基础"
+        },
+        {
+            "word": "valuable",
+            "phonetic": "/valuable/",
+            "partOfSpeech": "n.",
+            "definition": "most valuable",
+            "example": "It is the most valuable Chinese porcelain.",
+            "level": "基础"
+        },
+        {
+            "word": "famous",
+            "phonetic": "/famous/",
+            "partOfSpeech": "n.",
+            "definition": "most famous",
+            "example": "Sky-blue is the most famous Ru glaze color.",
+            "level": "基础"
+        },
+        {
+            "word": "I can describe glaze colors in detail",
+            "phonetic": "/i can describe glaze colors in detail/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "I can explain the crackle glaze technique",
+            "phonetic": "/i can explain the crackle glaze technique/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "I can use comparative forms correctly",
+            "phonetic": "/i can use comparative forms correctly/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "I can use superlative forms correctly",
+            "phonetic": "/i can use superlative forms correctly/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "I can compare different porcelain glazes",
+            "phonetic": "/i can compare different porcelain glazes/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "I can use AI tools for visual analysis",
+            "phonetic": "/i can use ai tools for visual analysis/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "Tool",
+            "phonetic": "/tool/",
+            "partOfSpeech": "n.",
+            "definition": "Function",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "1. Potter's wheel",
+            "phonetic": "/1. potter's wheel/",
+            "partOfSpeech": "n.",
+            "definition": "A. To cut and shape wet clay",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "2. Trimming knife",
+            "phonetic": "/2. trimming knife/",
+            "partOfSpeech": "n.",
+            "definition": "B. To spin clay for forming vessels",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "3. Brush",
+            "phonetic": "/3. brush/",
+            "partOfSpeech": "n.",
+            "definition": "C. To apply glaze evenly",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "4. Kiln",
+            "phonetic": "/4. kiln/",
+            "partOfSpeech": "n.",
+            "definition": "D. To fire ceramic at high temperature",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "clay",
+            "phonetic": "/kleɪ/",
+            "partOfSpeech": "n.",
+            "definition": "泥土/黏土",
+            "example": "Craftsmen select fine clay for Ru Ware.",
+            "level": "基础"
+        },
+        {
+            "word": "selection",
+            "phonetic": "/selection/",
+            "partOfSpeech": "n.",
+            "definition": "选择",
+            "example": "Clay selection is the first step.",
+            "level": "基础"
+        },
+        {
+            "word": "forming / shaping",
+            "phonetic": "/forming / shaping/",
+            "partOfSpeech": "n.",
+            "definition": "成型/塑形",
+            "example": "Forming requires great skill.",
+            "level": "基础"
+        },
+        {
+            "word": "wheel throwing",
+            "phonetic": "/wheel throwing/",
+            "partOfSpeech": "n.",
+            "definition": "拉坯",
+            "example": "Most Ru Ware is made by wheel throwing.",
+            "level": "基础"
+        },
+        {
+            "word": "trimming",
+            "phonetic": "/trimming/",
+            "partOfSpeech": "n.",
+            "definition": "修坯",
+            "example": "Trimming refines the final shape.",
+            "level": "基础"
+        },
+        {
+            "word": "drying",
+            "phonetic": "/drying/",
+            "partOfSpeech": "n.",
+            "definition": "干燥",
+            "example": "Drying must be done slowly.",
+            "level": "基础"
+        },
+        {
+            "word": "glazing",
+            "phonetic": "/glazing/",
+            "partOfSpeech": "n.",
+            "definition": "施釉",
+            "example": "Glazing determines the final color.",
+            "level": "基础"
+        },
+        {
+            "word": "craftsman / artisan",
+            "phonetic": "/craftsman / artisan/",
+            "partOfSpeech": "n.",
+            "definition": "工匠/匠人",
+            "example": "Ancient craftsmen were highly skilled.",
+            "level": "基础"
+        },
+        {
+            "word": "potter's wheel",
+            "phonetic": "/potter's wheel/",
+            "partOfSpeech": "n.",
+            "definition": "陶轮/转盘",
+            "example": "The clay spins on the potter's wheel.",
+            "level": "基础"
+        },
+        {
+            "word": "trimming knife",
+            "phonetic": "/trimming knife/",
+            "partOfSpeech": "n.",
+            "definition": "修坯刀",
+            "example": "Use a trimming knife to refine the shape.",
+            "level": "基础"
+        },
+        {
+            "word": "brush",
+            "phonetic": "/brush/",
+            "partOfSpeech": "n.",
+            "definition": "刷子",
+            "example": "Apply glaze with a soft brush.",
+            "level": "基础"
+        },
+        {
+            "word": "clay body",
+            "phonetic": "/clay body/",
+            "partOfSpeech": "n.",
+            "definition": "坯体",
+            "example": "The glaze fuses with the clay body.",
+            "level": "基础"
+        },
+        {
+            "word": "plasticity",
+            "phonetic": "/plasticity/",
+            "partOfSpeech": "n.",
+            "definition": "可塑性",
+            "example": "Good clay has high plasticity.",
+            "level": "基础"
+        },
+        {
+            "word": "impurity",
+            "phonetic": "/impurity/",
+            "partOfSpeech": "n.",
+            "definition": "杂质",
+            "example": "Remove impurities from the clay.",
+            "level": "基础"
+        },
+        {
+            "word": "leather-hard",
+            "phonetic": "/leather-hard/",
+            "partOfSpeech": "n.",
+            "definition": "半干状态",
+            "example": "Trim the piece when it is leather-hard.",
+            "level": "基础"
+        },
+        {
+            "word": "foot ring",
+            "phonetic": "/foot ring/",
+            "partOfSpeech": "n.",
+            "definition": "圈足/底足",
+            "example": "Carve the foot ring at the bottom.",
+            "level": "基础"
+        },
+        {
+            "word": "formula / recipe",
+            "phonetic": "/formula / recipe/",
+            "partOfSpeech": "n.",
+            "definition": "配方",
+            "example": "The glaze formula is a secret.",
+            "level": "基础"
+        },
+        {
+            "word": "temperature",
+            "phonetic": "/temperature/",
+            "partOfSpeech": "n.",
+            "definition": "温度",
+            "example": "Control the firing temperature carefully.",
+            "level": "基础"
+        },
+        {
+            "word": "contraction",
+            "phonetic": "/contraction/",
+            "partOfSpeech": "n.",
+            "definition": "收缩",
+            "example": "Different contraction rates create crackles.",
+            "level": "基础"
+        },
+        {
+            "word": "defect",
+            "phonetic": "/defect/",
+            "partOfSpeech": "n.",
+            "definition": "缺陷",
+            "example": "Check for defects after firing.",
+            "level": "基础"
+        },
+        {
+            "word": "select",
+            "phonetic": "/select/",
+            "partOfSpeech": "n.",
+            "definition": "选择",
+            "example": "Select the finest clay.",
+            "level": "基础"
+        },
+        {
+            "word": "clean",
+            "phonetic": "/clean/",
+            "partOfSpeech": "n.",
+            "definition": "清洗",
+            "example": "Clean the clay to remove stones.",
+            "level": "基础"
+        },
+        {
+            "word": "mix",
+            "phonetic": "/mix/",
+            "partOfSpeech": "n.",
+            "definition": "混合",
+            "example": "Mix clay with water.",
+            "level": "基础"
+        },
+        {
+            "word": "age",
+            "phonetic": "/age/",
+            "partOfSpeech": "v.",
+            "definition": "陈化",
+            "example": "Age the clay for months.",
+            "level": "基础"
+        },
+        {
+            "word": "place",
+            "phonetic": "/place/",
+            "partOfSpeech": "n.",
+            "definition": "放置",
+            "example": "Place clay on the wheel.",
+            "level": "基础"
+        },
+        {
+            "word": "rotate / spin",
+            "phonetic": "/rotate / spin/",
+            "partOfSpeech": "n.",
+            "definition": "旋转",
+            "example": "The wheel rotates rapidly.",
+            "level": "基础"
+        },
+        {
+            "word": "pull",
+            "phonetic": "/pull/",
+            "partOfSpeech": "n.",
+            "definition": "拉",
+            "example": "Pull the clay upward.",
+            "level": "基础"
+        },
+        {
+            "word": "shape",
+            "phonetic": "/shape/",
+            "partOfSpeech": "n.",
+            "definition": "塑形",
+            "example": "Shape the clay into a bowl.",
+            "level": "基础"
+        },
+        {
+            "word": "carve",
+            "phonetic": "/carve/",
+            "partOfSpeech": "n.",
+            "definition": "雕刻",
+            "example": "Carve the decorative details.",
+            "level": "基础"
+        },
+        {
+            "word": "trim",
+            "phonetic": "/trim/",
+            "partOfSpeech": "n.",
+            "definition": "修整",
+            "example": "Trim excess clay.",
+            "level": "基础"
+        },
+        {
+            "word": "dry",
+            "phonetic": "/dry/",
+            "partOfSpeech": "n.",
+            "definition": "干燥",
+            "example": "Dry the piece completely.",
+            "level": "基础"
+        },
+        {
+            "word": "apply",
+            "phonetic": "/apply/",
+            "partOfSpeech": "n.",
+            "definition": "涂抹/施加",
+            "example": "Apply glaze evenly.",
+            "level": "基础"
+        },
+        {
+            "word": "dip",
+            "phonetic": "/dip/",
+            "partOfSpeech": "n.",
+            "definition": "浸泡",
+            "example": "Dip the piece in glaze.",
+            "level": "基础"
+        },
+        {
+            "word": "pour",
+            "phonetic": "/pour/",
+            "partOfSpeech": "n.",
+            "definition": "倾倒",
+            "example": "Pour glaze over the surface.",
+            "level": "基础"
+        },
+        {
+            "word": "load",
+            "phonetic": "/load/",
+            "partOfSpeech": "n.",
+            "definition": "装窑",
+            "example": "Load pieces into the kiln.",
+            "level": "基础"
+        },
+        {
+            "word": "heat",
+            "phonetic": "/heat/",
+            "partOfSpeech": "n.",
+            "definition": "加热",
+            "example": "Heat the kiln gradually.",
+            "level": "基础"
+        },
+        {
+            "word": "maintain",
+            "phonetic": "/maintain/",
+            "partOfSpeech": "n.",
+            "definition": "保持",
+            "example": "Maintain the temperature.",
+            "level": "基础"
+        },
+        {
+            "word": "cool",
+            "phonetic": "/cool/",
+            "partOfSpeech": "n.",
+            "definition": "冷却",
+            "example": "Cool the kiln slowly.",
+            "level": "基础"
+        },
+        {
+            "word": "remove",
+            "phonetic": "/remove/",
+            "partOfSpeech": "n.",
+            "definition": "取出",
+            "example": "Remove the finished pieces.",
+            "level": "基础"
+        },
+        {
+            "word": "Tense",
+            "phonetic": "/tense/",
+            "partOfSpeech": "n.",
+            "definition": "Structure",
+            "example": "Example",
+            "level": "基础"
+        },
+        {
+            "word": "Present Simple",
+            "phonetic": "/present simple/",
+            "partOfSpeech": "n.",
+            "definition": "is/are + past participle",
+            "example": "The clay is cleaned and aged.",
+            "level": "基础"
+        },
+        {
+            "word": "Past Simple",
+            "phonetic": "/past simple/",
+            "partOfSpeech": "n.",
+            "definition": "was/were + past participle",
+            "example": "Ru Ware was made in Ruzhou.",
+            "level": "基础"
+        },
+        {
+            "word": "Present Perfect",
+            "phonetic": "/present perfect/",
+            "partOfSpeech": "n.",
+            "definition": "has/have been + past participle",
+            "example": "The technique has been preserved.",
+            "level": "基础"
+        },
+        {
+            "word": "Modal",
+            "phonetic": "/modal/",
+            "partOfSpeech": "n.",
+            "definition": "can/must be + past participle",
+            "example": "The glaze must be applied evenly.",
+            "level": "基础"
+        },
+        {
+            "word": "I can use passive voice correctly",
+            "phonetic": "/i can use passive voice correctly/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "I can use sequence words naturally",
+            "phonetic": "/i can use sequence words naturally/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "I can explain why each stage is important",
+            "phonetic": "/i can explain why each stage is important/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "I understand the artisan spirit",
+            "phonetic": "/i understand the artisan spirit/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "I can compare ancient and modern methods",
+            "phonetic": "/i can compare ancient and modern methods/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "基础"
+        },
+        {
+            "word": "plate / dish",
+            "phonetic": "/plate / dish/",
+            "partOfSpeech": "n.",
+            "definition": "盘/碟",
+            "example": "The plate has a wide, flat surface.",
+            "level": "进阶"
+        },
+        {
+            "word": "bowl",
+            "phonetic": "/bowl/",
+            "partOfSpeech": "n.",
+            "definition": "碗",
+            "example": "This bowl is perfect for serving rice.",
+            "level": "进阶"
+        },
+        {
+            "word": "washer",
+            "phonetic": "/washer/",
+            "partOfSpeech": "n.",
+            "definition": "洗",
+            "example": "The washer was used for cleaning brushes.",
+            "level": "进阶"
+        },
+        {
+            "word": "vase",
+            "phonetic": "/vase/",
+            "partOfSpeech": "n.",
+            "definition": "瓶",
+            "example": "The vase has a narrow neck and wide body.",
+            "level": "进阶"
+        },
+        {
+            "word": "jar",
+            "phonetic": "/jar/",
+            "partOfSpeech": "n.",
+            "definition": "罐",
+            "example": "Small jars stored medicine or cosmetics.",
+            "level": "进阶"
+        },
+        {
+            "word": "incense burner",
+            "phonetic": "/incense burner/",
+            "partOfSpeech": "n.",
+            "definition": "香炉",
+            "example": "The incense burner has three legs.",
+            "level": "进阶"
+        },
+        {
+            "word": "water dropper",
+            "phonetic": "/water dropper/",
+            "partOfSpeech": "n.",
+            "definition": "水滴/水盂",
+            "example": "The water dropper is very small and delicate.",
+            "level": "进阶"
+        },
+        {
+            "word": "tripod vessel",
+            "phonetic": "/tripod vessel/",
+            "partOfSpeech": "n.",
+            "definition": "三足器",
+            "example": "The tripod vessel stands on three feet.",
+            "level": "进阶"
+        },
+        {
+            "word": "mouth / rim",
+            "phonetic": "/mouth / rim/",
+            "partOfSpeech": "n.",
+            "definition": "口/口沿",
+            "example": "The mouth is slightly flared outward.",
+            "level": "进阶"
+        },
+        {
+            "word": "lip",
+            "phonetic": "/lip/",
+            "partOfSpeech": "n.",
+            "definition": "唇沿",
+            "example": "The lip is rounded and smooth.",
+            "level": "进阶"
+        },
+        {
+            "word": "neck",
+            "phonetic": "/neck/",
+            "partOfSpeech": "n.",
+            "definition": "颈",
+            "example": "The vase has a long, narrow neck.",
+            "level": "进阶"
+        },
+        {
+            "word": "shoulder",
+            "phonetic": "/shoulder/",
+            "partOfSpeech": "n.",
+            "definition": "肩",
+            "example": "The shoulder curves gently outward.",
+            "level": "进阶"
+        },
+        {
+            "word": "body / wall",
+            "phonetic": "/body / wall/",
+            "partOfSpeech": "n.",
+            "definition": "器身/器壁",
+            "example": "The body is perfectly symmetrical.",
+            "level": "进阶"
+        },
+        {
+            "word": "belly",
+            "phonetic": "/belly/",
+            "partOfSpeech": "n.",
+            "definition": "腹",
+            "example": "The belly is the widest part of the vase.",
+            "level": "进阶"
+        },
+        {
+            "word": "base / bottom",
+            "phonetic": "/base / bottom/",
+            "partOfSpeech": "n.",
+            "definition": "底/底部",
+            "example": "The base is flat and stable.",
+            "level": "进阶"
+        },
+        {
+            "word": "foot / foot ring",
+            "phonetic": "/foot / foot ring/",
+            "partOfSpeech": "n.",
+            "definition": "足/圈足",
+            "example": "The foot ring is unglazed.",
+            "level": "进阶"
+        },
+        {
+            "word": "interior",
+            "phonetic": "/interior/",
+            "partOfSpeech": "n.",
+            "definition": "内部",
+            "example": "The interior is smooth and glazed.",
+            "level": "进阶"
+        },
+        {
+            "word": "exterior",
+            "phonetic": "/exterior/",
+            "partOfSpeech": "n.",
+            "definition": "外部",
+            "example": "The exterior has crackle patterns.",
+            "level": "进阶"
+        },
+        {
+            "word": "handle",
+            "phonetic": "/handle/",
+            "partOfSpeech": "n.",
+            "definition": "把手/耳",
+            "example": "Some vessels have handles on both sides.",
+            "level": "进阶"
+        },
+        {
+            "word": "spout",
+            "phonetic": "/spout/",
+            "partOfSpeech": "n.",
+            "definition": "流/嘴",
+            "example": "The water dropper has a small spout.",
+            "level": "进阶"
+        },
+        {
+            "word": "round",
+            "phonetic": "/round/",
+            "partOfSpeech": "adj.",
+            "definition": "圆形的",
+            "example": "The bowl is perfectly round.",
+            "level": "进阶"
+        },
+        {
+            "word": "oval",
+            "phonetic": "/oval/",
+            "partOfSpeech": "adj.",
+            "definition": "椭圆形的",
+            "example": "The plate has an oval shape.",
+            "level": "进阶"
+        },
+        {
+            "word": "circular",
+            "phonetic": "/circular/",
+            "partOfSpeech": "adj.",
+            "definition": "圆形的",
+            "example": "The foot ring is circular.",
+            "level": "进阶"
+        },
+        {
+            "word": "cylindrical",
+            "phonetic": "/cylindrical/",
+            "partOfSpeech": "adj.",
+            "definition": "圆柱形的",
+            "example": "The vase has a cylindrical body.",
+            "level": "进阶"
+        },
+        {
+            "word": "spherical",
+            "phonetic": "/spherical/",
+            "partOfSpeech": "adj.",
+            "definition": "球形的",
+            "example": "The water dropper is nearly spherical.",
+            "level": "进阶"
+        },
+        {
+            "word": "curved",
+            "phonetic": "/curved/",
+            "partOfSpeech": "adj.",
+            "definition": "弯曲的",
+            "example": "The walls are gently curved.",
+            "level": "进阶"
+        },
+        {
+            "word": "straight",
+            "phonetic": "/straight/",
+            "partOfSpeech": "adj.",
+            "definition": "直的",
+            "example": "The sides are perfectly straight.",
+            "level": "进阶"
+        },
+        {
+            "word": "flat",
+            "phonetic": "/flat/",
+            "partOfSpeech": "adj.",
+            "definition": "平的",
+            "example": "The bottom is flat.",
+            "level": "进阶"
+        },
+        {
+            "word": "concave",
+            "phonetic": "/concave/",
+            "partOfSpeech": "adj.",
+            "definition": "凹的",
+            "example": "The interior is slightly concave.",
+            "level": "进阶"
+        },
+        {
+            "word": "convex",
+            "phonetic": "/convex/",
+            "partOfSpeech": "adj.",
+            "definition": "凸的",
+            "example": "The base has a convex shape.",
+            "level": "进阶"
+        },
+        {
+            "word": "tapered",
+            "phonetic": "/tapered/",
+            "partOfSpeech": "adj.",
+            "definition": "锥形的",
+            "example": "The neck tapers gradually.",
+            "level": "进阶"
+        },
+        {
+            "word": "flared",
+            "phonetic": "/flared/",
+            "partOfSpeech": "adj.",
+            "definition": "外展的",
+            "example": "The rim is slightly flared.",
+            "level": "进阶"
+        },
+        {
+            "word": "symmetrical",
+            "phonetic": "/symmetrical/",
+            "partOfSpeech": "adj.",
+            "definition": "对称的",
+            "example": "The form is completely symmetrical.",
+            "level": "进阶"
+        },
+        {
+            "word": "height",
+            "phonetic": "/height/",
+            "partOfSpeech": "n.",
+            "definition": "高度",
+            "example": "The height is 15 centimeters.",
+            "level": "进阶"
+        },
+        {
+            "word": "width",
+            "phonetic": "/width/",
+            "partOfSpeech": "n.",
+            "definition": "宽度",
+            "example": "The width of the mouth is 20 cm.",
+            "level": "进阶"
+        },
+        {
+            "word": "diameter",
+            "phonetic": "/diameter/",
+            "partOfSpeech": "n.",
+            "definition": "直径",
+            "example": "The diameter of the base is 8 cm.",
+            "level": "进阶"
+        },
+        {
+            "word": "depth",
+            "phonetic": "/depth/",
+            "partOfSpeech": "n.",
+            "definition": "深度",
+            "example": "The depth of the bowl is 6 cm.",
+            "level": "进阶"
+        },
+        {
+            "word": "thickness",
+            "phonetic": "/thickness/",
+            "partOfSpeech": "n.",
+            "definition": "厚度",
+            "example": "The wall thickness is only 2 millimeters.",
+            "level": "进阶"
+        },
+        {
+            "word": "circumference",
+            "phonetic": "/circumference/",
+            "partOfSpeech": "n.",
+            "definition": "周长",
+            "example": "Measure the circumference of the rim.",
+            "level": "进阶"
+        },
+        {
+            "word": "proportion",
+            "phonetic": "/proportion/",
+            "partOfSpeech": "n.",
+            "definition": "比例",
+            "example": "The proportions are perfectly balanced.",
+            "level": "进阶"
+        },
+        {
+            "word": "ratio",
+            "phonetic": "/ratio/",
+            "partOfSpeech": "n.",
+            "definition": "比率",
+            "example": "The height-to-width ratio is 1:2.",
+            "level": "进阶"
+        },
+        {
+            "word": "graceful",
+            "phonetic": "/graceful/",
+            "partOfSpeech": "adj.",
+            "definition": "优美的",
+            "example": "The curves are graceful and flowing.",
+            "level": "进阶"
+        },
+        {
+            "word": "delicate",
+            "phonetic": "/delicate/",
+            "partOfSpeech": "adj.",
+            "definition": "精巧的",
+            "example": "This is a delicate piece.",
+            "level": "进阶"
+        },
+        {
+            "word": "sturdy",
+            "phonetic": "/sturdy/",
+            "partOfSpeech": "adj.",
+            "definition": "坚固的",
+            "example": "Despite being thin, it is quite sturdy.",
+            "level": "进阶"
+        },
+        {
+            "word": "balanced",
+            "phonetic": "/balanced/",
+            "partOfSpeech": "adj.",
+            "definition": "平衡的",
+            "example": "The design is perfectly balanced.",
+            "level": "进阶"
+        },
+        {
+            "word": "harmonious",
+            "phonetic": "/harmonious/",
+            "partOfSpeech": "adj.",
+            "definition": "和谐的",
+            "example": "All elements are harmonious.",
+            "level": "进阶"
+        },
+        {
+            "word": "refined",
+            "phonetic": "/refined/",
+            "partOfSpeech": "adj.",
+            "definition": "精致的",
+            "example": "This shows refined craftsmanship.",
+            "level": "进阶"
+        },
+        {
+            "word": "minimalist",
+            "phonetic": "/minimalist/",
+            "partOfSpeech": "adj.",
+            "definition": "极简的",
+            "example": "Ru Ware has a minimalist aesthetic.",
+            "level": "进阶"
+        },
+        {
+            "word": "plain",
+            "phonetic": "/plain/",
+            "partOfSpeech": "adj.",
+            "definition": "朴素的",
+            "example": "The surface is plain without decoration.",
+            "level": "进阶"
+        },
+        {
+            "word": "Preposition",
+            "phonetic": "/preposition/",
+            "partOfSpeech": "n.",
+            "definition": "Usage",
+            "example": "Example",
+            "level": "进阶"
+        },
+        {
+            "word": "at",
+            "phonetic": "/at/",
+            "partOfSpeech": "n.",
+            "definition": "Specific point",
+            "example": "The widest point is at the shoulder.",
+            "level": "进阶"
+        },
+        {
+            "word": "on",
+            "phonetic": "/on/",
+            "partOfSpeech": "n.",
+            "definition": "Surface",
+            "example": "Crackle patterns appear on the surface.",
+            "level": "进阶"
+        },
+        {
+            "word": "in",
+            "phonetic": "/in/",
+            "partOfSpeech": "n.",
+            "definition": "Inside",
+            "example": "There is glaze in the interior.",
+            "level": "进阶"
+        },
+        {
+            "word": "above",
+            "phonetic": "/above/",
+            "partOfSpeech": "n.",
+            "definition": "Higher position",
+            "example": "The rim is above the foot ring.",
+            "level": "进阶"
+        },
+        {
+            "word": "below",
+            "phonetic": "/below/",
+            "partOfSpeech": "n.",
+            "definition": "Lower position",
+            "example": "The foot ring is below the body.",
+            "level": "进阶"
+        },
+        {
+            "word": "between",
+            "phonetic": "/between/",
+            "partOfSpeech": "n.",
+            "definition": "Two points",
+            "example": "The neck is between the mouth and shoulder.",
+            "level": "进阶"
+        },
+        {
+            "word": "around",
+            "phonetic": "/around/",
+            "partOfSpeech": "n.",
+            "definition": "Circular position",
+            "example": "The glaze covers around the entire body.",
+            "level": "进阶"
+        },
+        {
+            "word": "from...to",
+            "phonetic": "/from...to/",
+            "partOfSpeech": "n.",
+            "definition": "Range",
+            "example": "The diameter ranges from 10 to 15 cm.",
+            "level": "进阶"
+        },
+        {
+            "word": "Vessel Type",
+            "phonetic": "/vessel type/",
+            "partOfSpeech": "n.",
+            "definition": "Dimensions & Features",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "1. Water dropper",
+            "phonetic": "/1. water dropper/",
+            "partOfSpeech": "n.",
+            "definition": "A. 20-30 cm diameter, flat, wide rim",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "2. Vase",
+            "phonetic": "/2. vase/",
+            "partOfSpeech": "n.",
+            "definition": "B. 3-5 cm height, very small, spherical",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "3. Large plate",
+            "phonetic": "/3. large plate/",
+            "partOfSpeech": "v.",
+            "definition": "C. 25-35 cm height, narrow neck, wide belly",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "4. Bowl",
+            "phonetic": "/4. bowl/",
+            "partOfSpeech": "n.",
+            "definition": "D. 10-15 cm diameter, curved walls, deep",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "5. Washer",
+            "phonetic": "/5. washer/",
+            "partOfSpeech": "n.",
+            "definition": "E. 15-25 cm diameter, shallow, gentle curves",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can identify different Ru Ware vessel types",
+            "phonetic": "/i can identify different ru ware vessel types/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can name and describe vessel parts",
+            "phonetic": "/i can name and describe vessel parts/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can use prepositions to describe position",
+            "phonetic": "/i can use prepositions to describe position/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can express measurements and proportions",
+            "phonetic": "/i can express measurements and proportions/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can explain form and function relationships",
+            "phonetic": "/i can explain form and function relationships/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I understand the minimalist aesthetic",
+            "phonetic": "/i understand the minimalist aesthetic/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can compare different vessel forms",
+            "phonetic": "/i can compare different vessel forms/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can design vessels following Ru Ware principles",
+            "phonetic": "/i can design vessels following ru ware principles/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "innovation",
+            "phonetic": "/ˌɪnəˈveɪʃn/",
+            "partOfSpeech": "n.",
+            "definition": "创新",
+            "example": "Innovation keeps traditional crafts alive.",
+            "level": "进阶"
+        },
+        {
+            "word": "contemporary",
+            "phonetic": "/contemporary/",
+            "partOfSpeech": "adj.",
+            "definition": "当代的",
+            "example": "Contemporary designers reinterpret Ru Ware.",
+            "level": "进阶"
+        },
+        {
+            "word": "modern",
+            "phonetic": "/modern/",
+            "partOfSpeech": "adj.",
+            "definition": "现代的",
+            "example": "Modern technology aids production.",
+            "level": "进阶"
+        },
+        {
+            "word": "traditional",
+            "phonetic": "/traditional/",
+            "partOfSpeech": "adj.",
+            "definition": "传统的",
+            "example": "Traditional techniques are still valued.",
+            "level": "进阶"
+        },
+        {
+            "word": "inspiration",
+            "phonetic": "/inspiration/",
+            "partOfSpeech": "n.",
+            "definition": "灵感",
+            "example": "Ru Ware provides inspiration for designers.",
+            "level": "进阶"
+        },
+        {
+            "word": "creativity",
+            "phonetic": "/creativity/",
+            "partOfSpeech": "n.",
+            "definition": "创造力",
+            "example": "Designers need creativity and skill.",
+            "level": "进阶"
+        },
+        {
+            "word": "concept",
+            "phonetic": "/concept/",
+            "partOfSpeech": "n.",
+            "definition": "概念",
+            "example": "The design concept honors tradition.",
+            "level": "进阶"
+        },
+        {
+            "word": "trend",
+            "phonetic": "/trend/",
+            "partOfSpeech": "n.",
+            "definition": "趋势",
+            "example": "Minimalism is a current design trend.",
+            "level": "进阶"
+        },
+        {
+            "word": "adaptation",
+            "phonetic": "/adaptation/",
+            "partOfSpeech": "n.",
+            "definition": "改编/适应",
+            "example": "This is an adaptation of a classic form.",
+            "level": "进阶"
+        },
+        {
+            "word": "reinterpretation",
+            "phonetic": "/reinterpretation/",
+            "partOfSpeech": "n.",
+            "definition": "重新诠释",
+            "example": "The piece is a reinterpretation of Ru Ware.",
+            "level": "进阶"
+        },
+        {
+            "word": "fusion",
+            "phonetic": "/fusion/",
+            "partOfSpeech": "n.",
+            "definition": "融合",
+            "example": "The design shows East-West fusion.",
+            "level": "进阶"
+        },
+        {
+            "word": "evolution",
+            "phonetic": "/evolution/",
+            "partOfSpeech": "n.",
+            "definition": "演变",
+            "example": "We see the evolution of Ru Ware aesthetics.",
+            "level": "进阶"
+        },
+        {
+            "word": "technology",
+            "phonetic": "/technology/",
+            "partOfSpeech": "n.",
+            "definition": "技术",
+            "example": "Technology transforms ceramic production.",
+            "level": "进阶"
+        },
+        {
+            "word": "digital",
+            "phonetic": "/digital/",
+            "partOfSpeech": "adj.",
+            "definition": "数字的",
+            "example": "Digital design tools enable precision.",
+            "level": "进阶"
+        },
+        {
+            "word": "software",
+            "phonetic": "/software/",
+            "partOfSpeech": "n.",
+            "definition": "软件",
+            "example": "Designers use CAD software.",
+            "level": "进阶"
+        },
+        {
+            "word": "algorithm",
+            "phonetic": "/algorithm/",
+            "partOfSpeech": "n.",
+            "definition": "算法",
+            "example": "AI algorithms generate designs.",
+            "level": "进阶"
+        },
+        {
+            "word": "3D printing",
+            "phonetic": "/3d printing/",
+            "partOfSpeech": "n.",
+            "definition": "3D打印",
+            "example": "3D printing creates complex forms.",
+            "level": "进阶"
+        },
+        {
+            "word": "artificial intelligence (AI)",
+            "phonetic": "/artificial intelligence (ai)/",
+            "partOfSpeech": "n.",
+            "definition": "人工智能",
+            "example": "AI assists in quality control.",
+            "level": "进阶"
+        },
+        {
+            "word": "automation",
+            "phonetic": "/ˌɔːtəˈmeɪʃn/",
+            "partOfSpeech": "n.",
+            "definition": "自动化",
+            "example": "Automation increases efficiency.",
+            "level": "进阶"
+        },
+        {
+            "word": "virtual reality (VR)",
+            "phonetic": "/virtual reality (vr)/",
+            "partOfSpeech": "n.",
+            "definition": "虚拟现实",
+            "example": "VR lets customers preview designs.",
+            "level": "进阶"
+        },
+        {
+            "word": "sustainable",
+            "phonetic": "/sustainable/",
+            "partOfSpeech": "adj.",
+            "definition": "可持续的",
+            "example": "Sustainable materials reduce impact.",
+            "level": "进阶"
+        },
+        {
+            "word": "renewable",
+            "phonetic": "/renewable/",
+            "partOfSpeech": "adj.",
+            "definition": "可再生的",
+            "example": "Renewable energy powers kilns.",
+            "level": "进阶"
+        },
+        {
+            "word": "brainstorm",
+            "phonetic": "/brainstorm/",
+            "partOfSpeech": "n.",
+            "definition": "头脑风暴",
+            "example": "Designers brainstorm new concepts.",
+            "level": "进阶"
+        },
+        {
+            "word": "sketch",
+            "phonetic": "/sketch/",
+            "partOfSpeech": "n.",
+            "definition": "草图/素描",
+            "example": "Start by sketching rough ideas.",
+            "level": "进阶"
+        },
+        {
+            "word": "prototype",
+            "phonetic": "/prototype/",
+            "partOfSpeech": "n.",
+            "definition": "原型",
+            "example": "Create a prototype to test the design.",
+            "level": "进阶"
+        },
+        {
+            "word": "refine",
+            "phonetic": "/refine/",
+            "partOfSpeech": "n.",
+            "definition": "改进/精炼",
+            "example": "Refine the design based on feedback.",
+            "level": "进阶"
+        },
+        {
+            "word": "experiment",
+            "phonetic": "/experiment/",
+            "partOfSpeech": "n.",
+            "definition": "实验",
+            "example": "Craftsmen experiment with glazes.",
+            "level": "进阶"
+        },
+        {
+            "word": "test",
+            "phonetic": "/test/",
+            "partOfSpeech": "n.",
+            "definition": "测试",
+            "example": "Test the piece for functionality.",
+            "level": "进阶"
+        },
+        {
+            "word": "evaluate",
+            "phonetic": "/evaluate/",
+            "partOfSpeech": "v.",
+            "definition": "评估",
+            "example": "Evaluate whether it meets goals.",
+            "level": "进阶"
+        },
+        {
+            "word": "modify",
+            "phonetic": "/modify/",
+            "partOfSpeech": "v.",
+            "definition": "修改",
+            "example": "Modify the design as needed.",
+            "level": "进阶"
+        },
+        {
+            "word": "produce",
+            "phonetic": "/produce/",
+            "partOfSpeech": "n.",
+            "definition": "生产",
+            "example": "Produce the final version.",
+            "level": "进阶"
+        },
+        {
+            "word": "market",
+            "phonetic": "/market/",
+            "partOfSpeech": "n.",
+            "definition": "营销/市场",
+            "example": "Market the product to consumers.",
+            "level": "进阶"
+        },
+        {
+            "word": "advantage",
+            "phonetic": "/advantage/",
+            "partOfSpeech": "n.",
+            "definition": "优点",
+            "example": "One advantage is efficiency.",
+            "level": "进阶"
+        },
+        {
+            "word": "disadvantage",
+            "phonetic": "/disadvantage/",
+            "partOfSpeech": "n.",
+            "definition": "缺点",
+            "example": "A disadvantage is loss of tradition.",
+            "level": "进阶"
+        },
+        {
+            "word": "benefit",
+            "phonetic": "/ˈbenɪfɪt/",
+            "partOfSpeech": "n.",
+            "definition": "益处",
+            "example": "The benefit is wider accessibility.",
+            "level": "进阶"
+        },
+        {
+            "word": "drawback",
+            "phonetic": "/drawback/",
+            "partOfSpeech": "n.",
+            "definition": "缺点",
+            "example": "A drawback is reduced uniqueness.",
+            "level": "进阶"
+        },
+        {
+            "word": "pros and cons",
+            "phonetic": "/pros and cons/",
+            "partOfSpeech": "n.",
+            "definition": "利弊",
+            "example": "Consider the pros and cons.",
+            "level": "进阶"
+        },
+        {
+            "word": "perspective",
+            "phonetic": "/perspective/",
+            "partOfSpeech": "n.",
+            "definition": "观点/角度",
+            "example": "From this perspective, innovation is good.",
+            "level": "进阶"
+        },
+        {
+            "word": "viewpoint",
+            "phonetic": "/viewpoint/",
+            "partOfSpeech": "n.",
+            "definition": "观点",
+            "example": "Different viewpoints exist.",
+            "level": "进阶"
+        },
+        {
+            "word": "debate",
+            "phonetic": "/debate/",
+            "partOfSpeech": "v.",
+            "definition": "辩论/争论",
+            "example": "There's debate about what counts as Ru Ware.",
+            "level": "进阶"
+        },
+        {
+            "word": "controversy",
+            "phonetic": "/controversy/",
+            "partOfSpeech": "n.",
+            "definition": "争议",
+            "example": "The use of 3D printing causes controversy.",
+            "level": "进阶"
+        },
+        {
+            "word": "balance",
+            "phonetic": "/balance/",
+            "partOfSpeech": "n.",
+            "definition": "平衡",
+            "example": "Balance tradition and innovation.",
+            "level": "进阶"
+        },
+        {
+            "word": "Usage",
+            "phonetic": "/usage/",
+            "partOfSpeech": "n.",
+            "definition": "Example",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Ability",
+            "phonetic": "/ability/",
+            "partOfSpeech": "n.",
+            "definition": "Modern technology can improve production.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Possibility",
+            "phonetic": "/possibility/",
+            "partOfSpeech": "n.",
+            "definition": "AI could revolutionize ceramic design.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Polite suggestion",
+            "phonetic": "/polite suggestion/",
+            "partOfSpeech": "n.",
+            "definition": "We could combine traditional and modern methods.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Advice",
+            "phonetic": "/advice/",
+            "partOfSpeech": "n.",
+            "definition": "Designers should respect traditional aesthetics.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Recommendation",
+            "phonetic": "/recommendation/",
+            "partOfSpeech": "n.",
+            "definition": "We ought to balance innovation with preservation.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Necessity",
+            "phonetic": "/necessity/",
+            "partOfSpeech": "n.",
+            "definition": "We must preserve traditional techniques.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Obligation",
+            "phonetic": "/obligation/",
+            "partOfSpeech": "n.",
+            "definition": "Designers have to consider functionality.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Permission",
+            "phonetic": "/permission/",
+            "partOfSpeech": "n.",
+            "definition": "Designers may experiment with new forms.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Preference",
+            "phonetic": "/preference/",
+            "partOfSpeech": "n.",
+            "definition": "I would prefer a simpler design.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Hypothetical",
+            "phonetic": "/hypothetical/",
+            "partOfSpeech": "n.",
+            "definition": "Traditional craftsmen would not approve.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can discuss Ru Ware innovation in English",
+            "phonetic": "/i can discuss ru ware innovation in english/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can express opinions using modal verbs",
+            "phonetic": "/i can express opinions using modal verbs/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can use conditional sentences correctly",
+            "phonetic": "/i can use conditional sentences correctly/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can make suggestions and proposals",
+            "phonetic": "/i can make suggestions and proposals/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can discuss AI applications in design",
+            "phonetic": "/i can discuss ai applications in design/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can analyze design concepts critically",
+            "phonetic": "/i can analyze design concepts critically/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can create and present my own design ideas",
+            "phonetic": "/i can create and present my own design ideas/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Criterion",
+            "phonetic": "/criterion/",
+            "partOfSpeech": "n.",
+            "definition": "Excellent (9-10)",
+            "example": "Good (7-8)",
+            "level": "进阶"
+        },
+        {
+            "word": "Concept Quality",
+            "phonetic": "/concept quality/",
+            "partOfSpeech": "n.",
+            "definition": "Original, feasible, well-developed",
+            "example": "Clear concept, mostly feasible",
+            "level": "进阶"
+        },
+        {
+            "word": "Tradition/Innovation Balance",
+            "phonetic": "/tradition/innovation balance/",
+            "partOfSpeech": "n.",
+            "definition": "Perfect balance, clear connection",
+            "example": "Good balance, adequate connection",
+            "level": "进阶"
+        },
+        {
+            "word": "Language Quality",
+            "phonetic": "/language quality/",
+            "partOfSpeech": "n.",
+            "definition": "Fluent, accurate, sophisticated",
+            "example": "Clear, mostly accurate",
+            "level": "进阶"
+        },
+        {
+            "word": "Grammar Usage",
+            "phonetic": "/grammar usage/",
+            "partOfSpeech": "n.",
+            "definition": "Perfect modal/conditional use",
+            "example": "Mostly correct usage",
+            "level": "进阶"
+        },
+        {
+            "word": "Presentation",
+            "phonetic": "/presentation/",
+            "partOfSpeech": "n.",
+            "definition": "Professional, engaging, clear",
+            "example": "Well-organized, clear",
+            "level": "进阶"
+        },
+        {
+            "word": "Traditional Workshop",
+            "phonetic": "/traditional workshop/",
+            "partOfSpeech": "n.",
+            "definition": "Smart Factory",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Example: Manual wheel",
+            "phonetic": "/example: manual wheel/",
+            "partOfSpeech": "n.",
+            "definition": "Example: Automated systems",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "1. 3D printer",
+            "phonetic": "/1. 3d printer/",
+            "partOfSpeech": "n.",
+            "definition": "A. Monitors temperature precisely",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "2. Computer vision",
+            "phonetic": "/2. computer vision/",
+            "partOfSpeech": "n.",
+            "definition": "B. Creates complex ceramic forms",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "3. Digital kiln",
+            "phonetic": "/3. digital kiln/",
+            "partOfSpeech": "n.",
+            "definition": "C. Detects defects automatically",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "4. Robotics",
+            "phonetic": "/4. robotics/",
+            "partOfSpeech": "n.",
+            "definition": "D. Moves materials efficiently",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "5. IoT sensors",
+            "phonetic": "/5. iot sensors/",
+            "partOfSpeech": "n.",
+            "definition": "E. Collects real-time production data",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "manufacturing",
+            "phonetic": "/manufacturing/",
+            "partOfSpeech": "n.",
+            "definition": "制造业",
+            "example": "Smart manufacturing uses digital technology.",
+            "level": "进阶"
+        },
+        {
+            "word": "production",
+            "phonetic": "/production/",
+            "partOfSpeech": "n.",
+            "definition": "生产",
+            "example": "Production volume has increased significantly.",
+            "level": "进阶"
+        },
+        {
+            "word": "factory / plant",
+            "phonetic": "/factory / plant/",
+            "partOfSpeech": "n.",
+            "definition": "工厂",
+            "example": "The smart factory operates 24/7.",
+            "level": "进阶"
+        },
+        {
+            "word": "workshop",
+            "phonetic": "/workshop/",
+            "partOfSpeech": "n.",
+            "definition": "作坊",
+            "example": "Traditional workshops were small-scale.",
+            "level": "进阶"
+        },
+        {
+            "word": "assembly line",
+            "phonetic": "/assembly line/",
+            "partOfSpeech": "n.",
+            "definition": "生产线/流水线",
+            "example": "The assembly line increases efficiency.",
+            "level": "进阶"
+        },
+        {
+            "word": "output",
+            "phonetic": "/output/",
+            "partOfSpeech": "n.",
+            "definition": "产量",
+            "example": "Daily output has doubled.",
+            "level": "进阶"
+        },
+        {
+            "word": "capacity",
+            "phonetic": "/capacity/",
+            "partOfSpeech": "n.",
+            "definition": "产能",
+            "example": "The factory operates at full capacity.",
+            "level": "进阶"
+        },
+        {
+            "word": "efficiency",
+            "phonetic": "/efficiency/",
+            "partOfSpeech": "n.",
+            "definition": "效率",
+            "example": "Automation improves efficiency.",
+            "level": "进阶"
+        },
+        {
+            "word": "productivity",
+            "phonetic": "/productivity/",
+            "partOfSpeech": "n.",
+            "definition": "生产力",
+            "example": "Technology boosts productivity.",
+            "level": "进阶"
+        },
+        {
+            "word": "throughput",
+            "phonetic": "/throughput/",
+            "partOfSpeech": "n.",
+            "definition": "生产量/吞吐量",
+            "example": "System throughput is 1000 pieces per day.",
+            "level": "进阶"
+        },
+        {
+            "word": "robotics",
+            "phonetic": "/robotics/",
+            "partOfSpeech": "n.",
+            "definition": "机器人技术",
+            "example": "Robotics handles repetitive tasks.",
+            "level": "进阶"
+        },
+        {
+            "word": "sensor",
+            "phonetic": "/sensor/",
+            "partOfSpeech": "n.",
+            "definition": "传感器",
+            "example": "Sensors monitor temperature continuously.",
+            "level": "进阶"
+        },
+        {
+            "word": "data analytics",
+            "phonetic": "/data analytics/",
+            "partOfSpeech": "n.",
+            "definition": "数据分析",
+            "example": "Data analytics identifies patterns.",
+            "level": "进阶"
+        },
+        {
+            "word": "machine learning",
+            "phonetic": "/machine learning/",
+            "partOfSpeech": "n.",
+            "definition": "机器学习",
+            "example": "Machine learning improves over time.",
+            "level": "进阶"
+        },
+        {
+            "word": "computer vision",
+            "phonetic": "/computer vision/",
+            "partOfSpeech": "n.",
+            "definition": "计算机视觉",
+            "example": "Computer vision detects defects.",
+            "level": "进阶"
+        },
+        {
+            "word": "Internet of Things (IoT)",
+            "phonetic": "/internet of things (iot)/",
+            "partOfSpeech": "n.",
+            "definition": "物联网",
+            "example": "IoT connects all factory equipment.",
+            "level": "进阶"
+        },
+        {
+            "word": "CNC (Computer Numerical Control)",
+            "phonetic": "/cnc (computer numerical control)/",
+            "partOfSpeech": "n.",
+            "definition": "数控",
+            "example": "CNC machines ensure precision.",
+            "level": "进阶"
+        },
+        {
+            "word": "digital twin",
+            "phonetic": "/digital twin/",
+            "partOfSpeech": "n.",
+            "definition": "数字孪生",
+            "example": "Digital twins simulate production.",
+            "level": "进阶"
+        },
+        {
+            "word": "quality control",
+            "phonetic": "/quality control/",
+            "partOfSpeech": "n.",
+            "definition": "质量控制",
+            "example": "Quality control prevents defects.",
+            "level": "进阶"
+        },
+        {
+            "word": "inspection",
+            "phonetic": "/inspection/",
+            "partOfSpeech": "n.",
+            "definition": "检查/检验",
+            "example": "Automated inspection is very accurate.",
+            "level": "进阶"
+        },
+        {
+            "word": "standard",
+            "phonetic": "/standard/",
+            "partOfSpeech": "n.",
+            "definition": "标准",
+            "example": "Products must meet quality standards.",
+            "level": "进阶"
+        },
+        {
+            "word": "consistency",
+            "phonetic": "/consistency/",
+            "partOfSpeech": "n.",
+            "definition": "一致性",
+            "example": "Consistency is crucial for production.",
+            "level": "进阶"
+        },
+        {
+            "word": "precision",
+            "phonetic": "/prɪˈsɪʒn/",
+            "partOfSpeech": "n.",
+            "definition": "精确度",
+            "example": "Digital systems achieve high precision.",
+            "level": "进阶"
+        },
+        {
+            "word": "accuracy",
+            "phonetic": "/accuracy/",
+            "partOfSpeech": "n.",
+            "definition": "准确度",
+            "example": "Measurement accuracy is critical.",
+            "level": "进阶"
+        },
+        {
+            "word": "specification",
+            "phonetic": "/specification/",
+            "partOfSpeech": "n.",
+            "definition": "规格/规范",
+            "example": "Products match exact specifications.",
+            "level": "进阶"
+        },
+        {
+            "word": "grade / rating",
+            "phonetic": "/grade / rating/",
+            "partOfSpeech": "n.",
+            "definition": "等级",
+            "example": "AI systems grade each piece.",
+            "level": "进阶"
+        },
+        {
+            "word": "rejection rate",
+            "phonetic": "/rejection rate/",
+            "partOfSpeech": "v.",
+            "definition": "次品率/废品率",
+            "example": "Automation reduces rejection rates.",
+            "level": "进阶"
+        },
+        {
+            "word": "process",
+            "phonetic": "/process/",
+            "partOfSpeech": "n.",
+            "definition": "过程/工艺",
+            "example": "The manufacturing process is automated.",
+            "level": "进阶"
+        },
+        {
+            "word": "operation",
+            "phonetic": "/operation/",
+            "partOfSpeech": "n.",
+            "definition": "操作/作业",
+            "example": "Operations run continuously.",
+            "level": "进阶"
+        },
+        {
+            "word": "procedure",
+            "phonetic": "/procedure/",
+            "partOfSpeech": "n.",
+            "definition": "程序",
+            "example": "Follow standard procedures carefully.",
+            "level": "进阶"
+        },
+        {
+            "word": "workflow",
+            "phonetic": "/workflow/",
+            "partOfSpeech": "n.",
+            "definition": "工作流程",
+            "example": "The workflow is optimized.",
+            "level": "进阶"
+        },
+        {
+            "word": "system",
+            "phonetic": "/system/",
+            "partOfSpeech": "n.",
+            "definition": "系统",
+            "example": "The production system is integrated.",
+            "level": "进阶"
+        },
+        {
+            "word": "monitor",
+            "phonetic": "/monitor/",
+            "partOfSpeech": "n.",
+            "definition": "监控",
+            "example": "Sensors monitor all conditions.",
+            "level": "进阶"
+        },
+        {
+            "word": "control",
+            "phonetic": "/control/",
+            "partOfSpeech": "n.",
+            "definition": "控制",
+            "example": "Computer systems control parameters.",
+            "level": "进阶"
+        },
+        {
+            "word": "optimize",
+            "phonetic": "/optimize/",
+            "partOfSpeech": "v.",
+            "definition": "优化",
+            "example": "AI optimizes firing schedules.",
+            "level": "进阶"
+        },
+        {
+            "word": "coordinate",
+            "phonetic": "/coordinate/",
+            "partOfSpeech": "v.",
+            "definition": "协调",
+            "example": "Systems coordinate automatically.",
+            "level": "进阶"
+        },
+        {
+            "word": "integrate",
+            "phonetic": "/integrate/",
+            "partOfSpeech": "v.",
+            "definition": "整合",
+            "example": "Technology integrates all stages.",
+            "level": "进阶"
+        },
+        {
+            "word": "parameter",
+            "phonetic": "/parameter/",
+            "partOfSpeech": "n.",
+            "definition": "参数",
+            "example": "Monitor critical parameters constantly.",
+            "level": "进阶"
+        },
+        {
+            "word": "variable",
+            "phonetic": "/variable/",
+            "partOfSpeech": "n.",
+            "definition": "变量",
+            "example": "Temperature is an important variable.",
+            "level": "进阶"
+        },
+        {
+            "word": "metric",
+            "phonetic": "/metric/",
+            "partOfSpeech": "n.",
+            "definition": "指标",
+            "example": "Track key performance metrics.",
+            "level": "进阶"
+        },
+        {
+            "word": "benchmark",
+            "phonetic": "/benchmark/",
+            "partOfSpeech": "n.",
+            "definition": "基准",
+            "example": "Set benchmarks for quality.",
+            "level": "进阶"
+        },
+        {
+            "word": "target",
+            "phonetic": "/target/",
+            "partOfSpeech": "n.",
+            "definition": "目标",
+            "example": "We aim to meet production targets.",
+            "level": "进阶"
+        },
+        {
+            "word": "threshold",
+            "phonetic": "/threshold/",
+            "partOfSpeech": "n.",
+            "definition": "阈值",
+            "example": "Alert when readings exceed thresholds.",
+            "level": "进阶"
+        },
+        {
+            "word": "margin",
+            "phonetic": "/margin/",
+            "partOfSpeech": "n.",
+            "definition": "余量/误差范围",
+            "example": "Operate within acceptable margins.",
+            "level": "进阶"
+        },
+        {
+            "word": "tolerance",
+            "phonetic": "/tolerance/",
+            "partOfSpeech": "n.",
+            "definition": "公差/容许误差",
+            "example": "Maintain tight tolerances.",
+            "level": "进阶"
+        },
+        {
+            "word": "variance",
+            "phonetic": "/variance/",
+            "partOfSpeech": "n.",
+            "definition": "差异/方差",
+            "example": "Minimize variance in products.",
+            "level": "进阶"
+        },
+        {
+            "word": "deviation",
+            "phonetic": "/deviation/",
+            "partOfSpeech": "n.",
+            "definition": "偏差",
+            "example": "Detect any deviation from standards.",
+            "level": "进阶"
+        },
+        {
+            "word": "Word/Phrase",
+            "phonetic": "/word/phrase/",
+            "partOfSpeech": "n.",
+            "definition": "Position",
+            "example": "Example",
+            "level": "进阶"
+        },
+        {
+            "word": "because",
+            "phonetic": "/because/",
+            "partOfSpeech": "n.",
+            "definition": "Middle",
+            "example": "Production increases because automation is efficient.",
+            "level": "进阶"
+        },
+        {
+            "word": "since",
+            "phonetic": "/since/",
+            "partOfSpeech": "n.",
+            "definition": "Beginning/Middle",
+            "example": "Since sensors monitor conditions, quality improves.",
+            "level": "进阶"
+        },
+        {
+            "word": "as",
+            "phonetic": "/as/",
+            "partOfSpeech": "n.",
+            "definition": "Beginning/Middle",
+            "example": "As temperature rises, the glaze melts.",
+            "level": "进阶"
+        },
+        {
+            "word": "because of",
+            "phonetic": "/because of/",
+            "partOfSpeech": "n.",
+            "definition": "Middle",
+            "example": "Quality improves because of better equipment.",
+            "level": "进阶"
+        },
+        {
+            "word": "due to",
+            "phonetic": "/due to/",
+            "partOfSpeech": "n.",
+            "definition": "Middle/Beginning",
+            "example": "Due to AI optimization, costs decrease.",
+            "level": "进阶"
+        },
+        {
+            "word": "owing to",
+            "phonetic": "/owing to/",
+            "partOfSpeech": "n.",
+            "definition": "Beginning/Middle",
+            "example": "Owing to precise control, success rates rise.",
+            "level": "进阶"
+        },
+        {
+            "word": "so",
+            "phonetic": "/so/",
+            "partOfSpeech": "n.",
+            "definition": "Middle",
+            "example": "The system is automated, so efficiency increases.",
+            "level": "进阶"
+        },
+        {
+            "word": "therefore",
+            "phonetic": "/therefore/",
+            "partOfSpeech": "n.",
+            "definition": "Middle",
+            "example": "The process is optimized; therefore, waste reduces.",
+            "level": "进阶"
+        },
+        {
+            "word": "consequently",
+            "phonetic": "/consequently/",
+            "partOfSpeech": "n.",
+            "definition": "Middle/Beginning",
+            "example": "Automation is expensive; consequently, small workshops struggle.",
+            "level": "进阶"
+        },
+        {
+            "word": "as a result",
+            "phonetic": "/as a result/",
+            "partOfSpeech": "n.",
+            "definition": "Middle/Beginning",
+            "example": "AI analyzes data. As a result, processes improve.",
+            "level": "进阶"
+        },
+        {
+            "word": "thus",
+            "phonetic": "/thus/",
+            "partOfSpeech": "n.",
+            "definition": "Middle",
+            "example": "Technology enables precision, thus ensuring quality.",
+            "level": "进阶"
+        },
+        {
+            "word": "hence",
+            "phonetic": "/hence/",
+            "partOfSpeech": "n.",
+            "definition": "Middle",
+            "example": "Costs decrease; hence, products become more affordable.",
+            "level": "进阶"
+        },
+        {
+            "word": "Verb",
+            "phonetic": "/verb/",
+            "partOfSpeech": "n.",
+            "definition": "Pattern",
+            "example": "Example",
+            "level": "进阶"
+        },
+        {
+            "word": "cause",
+            "phonetic": "/cause/",
+            "partOfSpeech": "n.",
+            "definition": "X causes Y",
+            "example": "Automation causes efficiency gains.",
+            "level": "进阶"
+        },
+        {
+            "word": "result in",
+            "phonetic": "/result in/",
+            "partOfSpeech": "n.",
+            "definition": "X results in Y",
+            "example": "Precise control results in better quality.",
+            "level": "进阶"
+        },
+        {
+            "word": "lead to",
+            "phonetic": "/lead to/",
+            "partOfSpeech": "n.",
+            "definition": "X leads to Y",
+            "example": "Technology leads to higher productivity.",
+            "level": "进阶"
+        },
+        {
+            "word": "bring about",
+            "phonetic": "/bring about/",
+            "partOfSpeech": "n.",
+            "definition": "X brings about Y",
+            "example": "Innovation brings about change.",
+            "level": "进阶"
+        },
+        {
+            "word": "contribute to",
+            "phonetic": "/contribute to/",
+            "partOfSpeech": "n.",
+            "definition": "X contributes to Y",
+            "example": "Data analysis contributes to improvement.",
+            "level": "进阶"
+        },
+        {
+            "word": "affect",
+            "phonetic": "/affect/",
+            "partOfSpeech": "n.",
+            "definition": "X affects Y",
+            "example": "Temperature affects glaze color.",
+            "level": "进阶"
+        },
+        {
+            "word": "impact",
+            "phonetic": "/impact/",
+            "partOfSpeech": "n.",
+            "definition": "X impacts Y",
+            "example": "Automation impacts employment.",
+            "level": "进阶"
+        },
+        {
+            "word": "I can describe manufacturing processes in English",
+            "phonetic": "/i can describe manufacturing processes in english/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can explain cause-effect relationships clearly",
+            "phonetic": "/i can explain cause-effect relationships clearly/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can use technical vocabulary accurately",
+            "phonetic": "/i can use technical vocabulary accurately/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I understand smart manufacturing concepts",
+            "phonetic": "/i understand smart manufacturing concepts/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can compare traditional and modern methods",
+            "phonetic": "/i can compare traditional and modern methods/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can discuss quality control systems",
+            "phonetic": "/i can discuss quality control systems/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can analyze production efficiency",
+            "phonetic": "/i can analyze production efficiency/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can design and present manufacturing solutions",
+            "phonetic": "/i can design and present manufacturing solutions/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Technical Design",
+            "phonetic": "/technical design/",
+            "partOfSpeech": "n.",
+            "definition": "Comprehensive, feasible, detailed, innovative",
+            "example": "Well-developed, mostly feasible, good detail",
+            "level": "进阶"
+        },
+        {
+            "word": "Cause-Effect Analysis",
+            "phonetic": "/cause-effect analysis/",
+            "partOfSpeech": "n.",
+            "definition": "Thorough, clear relationships, insightful",
+            "example": "Good analysis, clear relationships",
+            "level": "进阶"
+        },
+        {
+            "word": "Cultural Balance",
+            "phonetic": "/cultural balance/",
+            "partOfSpeech": "n.",
+            "definition": "Thoughtful integration of tradition/technology",
+            "example": "Good consideration of cultural issues",
+            "level": "进阶"
+        },
+        {
+            "word": "marketing",
+            "phonetic": "/ˈmɑːkɪtɪŋ/",
+            "partOfSpeech": "n.",
+            "definition": "营销/市场营销",
+            "example": "Marketing strategies vary by audience.",
+            "level": "进阶"
+        },
+        {
+            "word": "branding",
+            "phonetic": "/ˈbrændɪŋ/",
+            "partOfSpeech": "n.",
+            "definition": "品牌建设",
+            "example": "Strong branding creates value.",
+            "level": "进阶"
+        },
+        {
+            "word": "positioning",
+            "phonetic": "/positioning/",
+            "partOfSpeech": "n.",
+            "definition": "定位",
+            "example": "Market positioning defines target audience.",
+            "level": "进阶"
+        },
+        {
+            "word": "target market",
+            "phonetic": "/target market/",
+            "partOfSpeech": "n.",
+            "definition": "目标市场",
+            "example": "Our target market is collectors.",
+            "level": "进阶"
+        },
+        {
+            "word": "customer segment",
+            "phonetic": "/customer segment/",
+            "partOfSpeech": "n.",
+            "definition": "客户群体",
+            "example": "Different segments need different approaches.",
+            "level": "进阶"
+        },
+        {
+            "word": "promotion",
+            "phonetic": "/promotion/",
+            "partOfSpeech": "n.",
+            "definition": "促销/推广",
+            "example": "Social media promotion reaches global audiences.",
+            "level": "进阶"
+        },
+        {
+            "word": "advertising",
+            "phonetic": "/advertising/",
+            "partOfSpeech": "n.",
+            "definition": "广告",
+            "example": "Advertising in design magazines is expensive.",
+            "level": "进阶"
+        },
+        {
+            "word": "sales pitch",
+            "phonetic": "/sales pitch/",
+            "partOfSpeech": "n.",
+            "definition": "销售话术",
+            "example": "Prepare an effective sales pitch.",
+            "level": "进阶"
+        },
+        {
+            "word": "value proposition",
+            "phonetic": "/value proposition/",
+            "partOfSpeech": "n.",
+            "definition": "价值主张",
+            "example": "Clearly communicate your value proposition.",
+            "level": "进阶"
+        },
+        {
+            "word": "competitive advantage",
+            "phonetic": "/competitive advantage/",
+            "partOfSpeech": "n.",
+            "definition": "竞争优势",
+            "example": "Authenticity is our competitive advantage.",
+            "level": "进阶"
+        },
+        {
+            "word": "handcrafted",
+            "phonetic": "/handcrafted/",
+            "partOfSpeech": "adj.",
+            "definition": "手工制作的",
+            "example": "Each piece is handcrafted by masters.",
+            "level": "进阶"
+        },
+        {
+            "word": "limited edition",
+            "phonetic": "/limited edition/",
+            "partOfSpeech": "n.",
+            "definition": "限量版",
+            "example": "This limited edition sold out quickly.",
+            "level": "进阶"
+        },
+        {
+            "word": "certificate",
+            "phonetic": "/certificate/",
+            "partOfSpeech": "v.",
+            "definition": "证书",
+            "example": "Include a certificate of authenticity.",
+            "level": "进阶"
+        },
+        {
+            "word": "provenance",
+            "phonetic": "/provenance/",
+            "partOfSpeech": "n.",
+            "definition": "出处/来源",
+            "example": "Document the provenance carefully.",
+            "level": "进阶"
+        },
+        {
+            "word": "quality",
+            "phonetic": "/quality/",
+            "partOfSpeech": "n.",
+            "definition": "质量/品质",
+            "example": "Quality is our top priority.",
+            "level": "进阶"
+        },
+        {
+            "word": "exquisite",
+            "phonetic": "/exquisite/",
+            "partOfSpeech": "adj.",
+            "definition": "精美的",
+            "example": "The glaze is exquisite.",
+            "level": "进阶"
+        },
+        {
+            "word": "prestigious",
+            "phonetic": "/prestigious/",
+            "partOfSpeech": "adj.",
+            "definition": "有声望的",
+            "example": "Owning Ru Ware is prestigious.",
+            "level": "进阶"
+        },
+        {
+            "word": "export",
+            "phonetic": "/ɪkˈspɔːt/",
+            "partOfSpeech": "v.",
+            "definition": "出口",
+            "example": "We export to 30 countries.",
+            "level": "进阶"
+        },
+        {
+            "word": "import",
+            "phonetic": "/import/",
+            "partOfSpeech": "n.",
+            "definition": "进口",
+            "example": "Import regulations vary by country.",
+            "level": "进阶"
+        },
+        {
+            "word": "customs",
+            "phonetic": "/customs/",
+            "partOfSpeech": "n.",
+            "definition": "海关",
+            "example": "Products must clear customs.",
+            "level": "进阶"
+        },
+        {
+            "word": "tariff / duty",
+            "phonetic": "/tariff / duty/",
+            "partOfSpeech": "n.",
+            "definition": "关税",
+            "example": "Check tariff rates for your country.",
+            "level": "进阶"
+        },
+        {
+            "word": "shipping",
+            "phonetic": "/shipping/",
+            "partOfSpeech": "n.",
+            "definition": "运输",
+            "example": "International shipping takes 2-3 weeks.",
+            "level": "进阶"
+        },
+        {
+            "word": "logistics",
+            "phonetic": "/logistics/",
+            "partOfSpeech": "n.",
+            "definition": "物流",
+            "example": "We handle logistics efficiently.",
+            "level": "进阶"
+        },
+        {
+            "word": "freight",
+            "phonetic": "/freight/",
+            "partOfSpeech": "n.",
+            "definition": "货运",
+            "example": "Freight costs depend on volume.",
+            "level": "进阶"
+        },
+        {
+            "word": "insurance",
+            "phonetic": "/insurance/",
+            "partOfSpeech": "n.",
+            "definition": "保险",
+            "example": "We recommend shipping insurance.",
+            "level": "进阶"
+        },
+        {
+            "word": "documentation",
+            "phonetic": "/documentation/",
+            "partOfSpeech": "n.",
+            "definition": "文件/单证",
+            "example": "Prepare all required documentation.",
+            "level": "进阶"
+        },
+        {
+            "word": "clearance",
+            "phonetic": "/clearance/",
+            "partOfSpeech": "n.",
+            "definition": "清关",
+            "example": "Customs clearance can cause delays.",
+            "level": "进阶"
+        },
+        {
+            "word": "negotiation",
+            "phonetic": "/negotiation/",
+            "partOfSpeech": "n.",
+            "definition": "谈判/协商",
+            "example": "Negotiation requires patience.",
+            "level": "进阶"
+        },
+        {
+            "word": "offer",
+            "phonetic": "/offer/",
+            "partOfSpeech": "n.",
+            "definition": "报价",
+            "example": "We can make you an offer.",
+            "level": "进阶"
+        },
+        {
+            "word": "quotation",
+            "phonetic": "/quotation/",
+            "partOfSpeech": "n.",
+            "definition": "报价单",
+            "example": "Request a detailed quotation.",
+            "level": "进阶"
+        },
+        {
+            "word": "discount",
+            "phonetic": "/discount/",
+            "partOfSpeech": "n.",
+            "definition": "折扣",
+            "example": "We offer volume discounts.",
+            "level": "进阶"
+        },
+        {
+            "word": "terms",
+            "phonetic": "/terms/",
+            "partOfSpeech": "n.",
+            "definition": "条款/条件",
+            "example": "Let's discuss payment terms.",
+            "level": "进阶"
+        },
+        {
+            "word": "minimum order quantity (MOQ)",
+            "phonetic": "/minimum order quantity (moq)/",
+            "partOfSpeech": "n.",
+            "definition": "最小订单量",
+            "example": "Our MOQ is 100 pieces.",
+            "level": "进阶"
+        },
+        {
+            "word": "lead time",
+            "phonetic": "/lead time/",
+            "partOfSpeech": "n.",
+            "definition": "交货期",
+            "example": "Lead time is approximately 6 weeks.",
+            "level": "进阶"
+        },
+        {
+            "word": "payment terms",
+            "phonetic": "/payment terms/",
+            "partOfSpeech": "n.",
+            "definition": "付款条件",
+            "example": "We accept 30% deposit, 70% on delivery.",
+            "level": "进阶"
+        },
+        {
+            "word": "agreement",
+            "phonetic": "/agreement/",
+            "partOfSpeech": "n.",
+            "definition": "协议",
+            "example": "Reach a mutually beneficial agreement.",
+            "level": "进阶"
+        },
+        {
+            "word": "inquiry",
+            "phonetic": "/inquiry/",
+            "partOfSpeech": "n.",
+            "definition": "询价/询问",
+            "example": "Thank you for your inquiry.",
+            "level": "进阶"
+        },
+        {
+            "word": "proposal",
+            "phonetic": "/proposal/",
+            "partOfSpeech": "n.",
+            "definition": "提案/建议书",
+            "example": "We submitted a detailed proposal.",
+            "level": "进阶"
+        },
+        {
+            "word": "confirmation",
+            "phonetic": "/confirmation/",
+            "partOfSpeech": "n.",
+            "definition": "确认",
+            "example": "We await your confirmation.",
+            "level": "进阶"
+        },
+        {
+            "word": "invoice",
+            "phonetic": "/invoice/",
+            "partOfSpeech": "n.",
+            "definition": "发票",
+            "example": "The invoice includes shipping costs.",
+            "level": "进阶"
+        },
+        {
+            "word": "receipt",
+            "phonetic": "/receipt/",
+            "partOfSpeech": "n.",
+            "definition": "收据",
+            "example": "Keep the receipt for your records.",
+            "level": "进阶"
+        },
+        {
+            "word": "follow-up",
+            "phonetic": "/follow-up/",
+            "partOfSpeech": "n.",
+            "definition": "跟进",
+            "example": "I'm following up on our meeting.",
+            "level": "进阶"
+        },
+        {
+            "word": "attachment",
+            "phonetic": "/attachment/",
+            "partOfSpeech": "n.",
+            "definition": "附件",
+            "example": "Please see the attachment.",
+            "level": "进阶"
+        },
+        {
+            "word": "regards",
+            "phonetic": "/regards/",
+            "partOfSpeech": "n.",
+            "definition": "问候/致意",
+            "example": "Best regards, / Kind regards,",
+            "level": "进阶"
+        },
+        {
+            "word": "sincerely",
+            "phonetic": "/sincerely/",
+            "partOfSpeech": "adv.",
+            "definition": "真诚地",
+            "example": "Yours sincerely, / Sincerely yours,",
+            "level": "进阶"
+        },
+        {
+            "word": "Direct (Too Strong)",
+            "phonetic": "/direct (too strong)/",
+            "partOfSpeech": "n.",
+            "definition": "Polite (Better)",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Send me the catalog.",
+            "phonetic": "/send me the catalog./",
+            "partOfSpeech": "n.",
+            "definition": "Could you send me the catalog?",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "We want a discount.",
+            "phonetic": "/we want a discount./",
+            "partOfSpeech": "n.",
+            "definition": "We would appreciate a volume discount.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "You must decide quickly.",
+            "phonetic": "/you must decide quickly./",
+            "partOfSpeech": "n.",
+            "definition": "We would need your decision by Friday.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Give us better terms.",
+            "phonetic": "/give us better terms./",
+            "partOfSpeech": "n.",
+            "definition": "Would it be possible to discuss payment terms?",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Structure",
+            "phonetic": "/structure/",
+            "partOfSpeech": "n.",
+            "definition": "Example",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "We can offer...",
+            "phonetic": "/we can offer.../",
+            "partOfSpeech": "n.",
+            "definition": "We can offer 15% discount on orders over 500 pieces.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "We would be pleased to...",
+            "phonetic": "/we would be pleased to.../",
+            "partOfSpeech": "n.",
+            "definition": "We would be pleased to customize designs for you.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "We are able to...",
+            "phonetic": "/we are able to.../",
+            "partOfSpeech": "n.",
+            "definition": "We are able to meet your delivery deadline.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "May I suggest...?",
+            "phonetic": "/may i suggest...?/",
+            "partOfSpeech": "n.",
+            "definition": "May I suggest splitting the shipment?",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "How about...?",
+            "phonetic": "/how about...?/",
+            "partOfSpeech": "n.",
+            "definition": "How about 30 days payment terms?",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Too Direct",
+            "phonetic": "/too direct/",
+            "partOfSpeech": "n.",
+            "definition": "Diplomatic",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "We require 50% deposit.",
+            "phonetic": "/we require 50% deposit./",
+            "partOfSpeech": "n.",
+            "definition": "We typically require 50% deposit. / Our standard terms include 50% deposit.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "You must provide certificates.",
+            "phonetic": "/you must provide certificates./",
+            "partOfSpeech": "n.",
+            "definition": "We would need certificates of authenticity.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Send samples immediately.",
+            "phonetic": "/send samples immediately./",
+            "partOfSpeech": "n.",
+            "definition": "Would it be possible to send samples at your earliest convenience?",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Definite",
+            "phonetic": "/definite/",
+            "partOfSpeech": "n.",
+            "definition": "Hedged",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "This is the best quality.",
+            "phonetic": "/this is the best quality./",
+            "partOfSpeech": "n.",
+            "definition": "This is generally considered excellent quality.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Prices won't change.",
+            "phonetic": "/prices won't change./",
+            "partOfSpeech": "n.",
+            "definition": "Prices are unlikely to change in the near term.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Everyone loves this product.",
+            "phonetic": "/everyone loves this product./",
+            "partOfSpeech": "n.",
+            "definition": "Most customers appreciate this product.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "It's impossible.",
+            "phonetic": "/it's impossible./",
+            "partOfSpeech": "n.",
+            "definition": "That might be rather difficult.",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can describe products persuasively in English",
+            "phonetic": "/i can describe products persuasively in english/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can write professional business emails",
+            "phonetic": "/i can write professional business emails/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can negotiate diplomatically",
+            "phonetic": "/i can negotiate diplomatically/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I understand international trade procedures",
+            "phonetic": "/i understand international trade procedures/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can adapt communication across cultures",
+            "phonetic": "/i can adapt communication across cultures/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can handle customer objections professionally",
+            "phonetic": "/i can handle customer objections professionally/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can present products at exhibitions",
+            "phonetic": "/i can present products at exhibitions/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "I can develop marketing strategies",
+            "phonetic": "/i can develop marketing strategies/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "进阶"
+        },
+        {
+            "word": "Market Research",
+            "phonetic": "/market research/",
+            "partOfSpeech": "n.",
+            "definition": "Thorough, insightful, data-driven, highly relevant",
+            "example": "Good research, relevant insights, adequately informed",
+            "level": "进阶"
+        },
+        {
+            "word": "Strategy",
+            "phonetic": "/strategy/",
+            "partOfSpeech": "n.",
+            "definition": "Comprehensive, well-integrated, feasible, innovative",
+            "example": "Clear strategy, mostly integrated, realistic",
+            "level": "进阶"
+        },
+        {
+            "word": "Marketing Content",
+            "phonetic": "/marketing content/",
+            "partOfSpeech": "n.",
+            "definition": "Highly persuasive, culturally appropriate, professionally written",
+            "example": "Persuasive, appropriate, well-written",
+            "level": "进阶"
+        },
+        {
+            "word": "Cultural Adaptation",
+            "phonetic": "/cultural adaptation/",
+            "partOfSpeech": "n.",
+            "definition": "Sophisticated understanding, thoughtful adaptation, authentic",
+            "example": "Good understanding, appropriate adaptation",
+            "level": "进阶"
+        },
+        {
+            "word": "Professional Presentation",
+            "phonetic": "/professional presentation/",
+            "partOfSpeech": "n.",
+            "definition": "Polished, creative, engaging, comprehensive",
+            "example": "Professional, clear, well-organized",
+            "level": "进阶"
+        },
+        {
+            "word": "connoisseur",
+            "phonetic": "/ˌkɒnəˈsɜː(r)/",
+            "partOfSpeech": "n.",
+            "definition": "鉴赏家/行家",
+            "example": "A true connoisseur recognizes subtle differences.",
+            "level": "高级"
+        },
+        {
+            "word": "connoisseurship",
+            "phonetic": "/connoisseurship/",
+            "partOfSpeech": "n.",
+            "definition": "鉴赏力",
+            "example": "Connoisseurship develops through years of study.",
+            "level": "高级"
+        },
+        {
+            "word": "authentication",
+            "phonetic": "/authentication/",
+            "partOfSpeech": "n.",
+            "definition": "鉴定/认证",
+            "example": "Authentication requires multiple methods.",
+            "level": "高级"
+        },
+        {
+            "word": "authenticate",
+            "phonetic": "/authenticate/",
+            "partOfSpeech": "v.",
+            "definition": "鉴定/认证",
+            "example": "Experts authenticate the piece.",
+            "level": "高级"
+        },
+        {
+            "word": "genuine / authentic",
+            "phonetic": "/genuine / authentic/",
+            "partOfSpeech": "adj.",
+            "definition": "真品的/正宗的",
+            "example": "This is a genuine Song Dynasty piece.",
+            "level": "高级"
+        },
+        {
+            "word": "fake / forgery / counterfeit",
+            "phonetic": "/fake / forgery / counterfeit/",
+            "partOfSpeech": "n.",
+            "definition": "赝品/伪造品",
+            "example": "Beware of sophisticated forgeries.",
+            "level": "高级"
+        },
+        {
+            "word": "imitation / reproduction",
+            "phonetic": "/imitation / reproduction/",
+            "partOfSpeech": "n.",
+            "definition": "仿制品/复制品",
+            "example": "This is a modern reproduction.",
+            "level": "高级"
+        },
+        {
+            "word": "attribution",
+            "phonetic": "/attribution/",
+            "partOfSpeech": "n.",
+            "definition": "归属/鉴定",
+            "example": "The attribution to Ru kiln is certain.",
+            "level": "高级"
+        },
+        {
+            "word": "sublime",
+            "phonetic": "/sublime/",
+            "partOfSpeech": "adj.",
+            "definition": "崇高的/卓越的",
+            "example": "The glaze color is sublime.",
+            "level": "高级"
+        },
+        {
+            "word": "understated",
+            "phonetic": "/understated/",
+            "partOfSpeech": "adj.",
+            "definition": "低调的/含蓄的",
+            "example": "The beauty is understated yet powerful.",
+            "level": "高级"
+        },
+        {
+            "word": "timeless",
+            "phonetic": "/timeless/",
+            "partOfSpeech": "adj.",
+            "definition": "永恒的/不朽的",
+            "example": "The design is timeless.",
+            "level": "高级"
+        },
+        {
+            "word": "collection",
+            "phonetic": "/kəˈlekʃn/",
+            "partOfSpeech": "n.",
+            "definition": "收藏/藏品",
+            "example": "The museum has a remarkable collection.",
+            "level": "高级"
+        },
+        {
+            "word": "collector",
+            "phonetic": "/collector/",
+            "partOfSpeech": "n.",
+            "definition": "收藏家",
+            "example": "Serious collectors pursue authenticity.",
+            "level": "高级"
+        },
+        {
+            "word": "acquire / acquisition",
+            "phonetic": "/acquire / acquisition/",
+            "partOfSpeech": "n.",
+            "definition": "获得/收购",
+            "example": "She acquired the piece at auction.",
+            "level": "高级"
+        },
+        {
+            "word": "auction",
+            "phonetic": "/auction/",
+            "partOfSpeech": "n.",
+            "definition": "拍卖",
+            "example": "The piece sold at auction for millions.",
+            "level": "高级"
+        },
+        {
+            "word": "valuation / appraisal",
+            "phonetic": "/valuation / appraisal/",
+            "partOfSpeech": "n.",
+            "definition": "估价/评估",
+            "example": "Professional appraisal is recommended.",
+            "level": "高级"
+        },
+        {
+            "word": "consign / consignment",
+            "phonetic": "/consign / consignment/",
+            "partOfSpeech": "n.",
+            "definition": "委托拍卖",
+            "example": "He consigned the piece to Sotheby's.",
+            "level": "高级"
+        },
+        {
+            "word": "hammer price",
+            "phonetic": "/hammer price/",
+            "partOfSpeech": "n.",
+            "definition": "落槌价",
+            "example": "The hammer price was $2 million.",
+            "level": "高级"
+        },
+        {
+            "word": "buyer's premium",
+            "phonetic": "/buyer's premium/",
+            "partOfSpeech": "n.",
+            "definition": "买家佣金",
+            "example": "Add 25% buyer's premium to hammer price.",
+            "level": "高级"
+        },
+        {
+            "word": "reserve price",
+            "phonetic": "/reserve price/",
+            "partOfSpeech": "n.",
+            "definition": "保留价/底价",
+            "example": "Bidding didn't reach the reserve.",
+            "level": "高级"
+        },
+        {
+            "word": "curator",
+            "phonetic": "/curator/",
+            "partOfSpeech": "n.",
+            "definition": "策展人/馆长",
+            "example": "The curator organized the exhibition.",
+            "level": "高级"
+        },
+        {
+            "word": "curation",
+            "phonetic": "/curation/",
+            "partOfSpeech": "n.",
+            "definition": "策展/管理",
+            "example": "Museum curation requires expertise.",
+            "level": "高级"
+        },
+        {
+            "word": "exhibition",
+            "phonetic": "/exhibition/",
+            "partOfSpeech": "n.",
+            "definition": "展览",
+            "example": "The exhibition features Ru Ware.",
+            "level": "高级"
+        },
+        {
+            "word": "display / showcase",
+            "phonetic": "/display / showcase/",
+            "partOfSpeech": "n.",
+            "definition": "展示",
+            "example": "Pieces are displayed in secure cases.",
+            "level": "高级"
+        },
+        {
+            "word": "conservation",
+            "phonetic": "/ˌkɒnsəˈveɪʃn/",
+            "partOfSpeech": "n.",
+            "definition": "保护/修复",
+            "example": "Conservation prevents deterioration.",
+            "level": "高级"
+        },
+        {
+            "word": "preservation",
+            "phonetic": "/ˌprezəˈveɪʃn/",
+            "partOfSpeech": "n.",
+            "definition": "保存/保护",
+            "example": "Proper preservation is essential.",
+            "level": "高级"
+        },
+        {
+            "word": "interpretation",
+            "phonetic": "/interpretation/",
+            "partOfSpeech": "n.",
+            "definition": "阐释/解读",
+            "example": "The interpretation provides context.",
+            "level": "高级"
+        },
+        {
+            "word": "catalog / catalogue",
+            "phonetic": "/catalog / catalogue/",
+            "partOfSpeech": "n.",
+            "definition": "目录/图录",
+            "example": "The exhibition catalog is scholarly.",
+            "level": "高级"
+        },
+        {
+            "word": "loan",
+            "phonetic": "/loan/",
+            "partOfSpeech": "n.",
+            "definition": "借展",
+            "example": "The museum arranged an international loan.",
+            "level": "高级"
+        },
+        {
+            "word": "permanent collection",
+            "phonetic": "/permanent collection/",
+            "partOfSpeech": "n.",
+            "definition": "永久收藏",
+            "example": "This piece is in the permanent collection.",
+            "level": "高级"
+        },
+        {
+            "word": "Intensifier",
+            "phonetic": "/intensifier/",
+            "partOfSpeech": "n.",
+            "definition": "Strength",
+            "example": "Example",
+            "level": "高级"
+        },
+        {
+            "word": "extremely / exceptionally",
+            "phonetic": "/extremely / exceptionally/",
+            "partOfSpeech": "n.",
+            "definition": "Very strong",
+            "example": "The glaze is exceptionally beautiful.",
+            "level": "高级"
+        },
+        {
+            "word": "remarkably / extraordinarily",
+            "phonetic": "/remarkably / extraordinarily/",
+            "partOfSpeech": "n.",
+            "definition": "Very strong",
+            "example": "The proportions are extraordinarily balanced.",
+            "level": "高级"
+        },
+        {
+            "word": "particularly / especially",
+            "phonetic": "/particularly / especially/",
+            "partOfSpeech": "n.",
+            "definition": "Strong",
+            "example": "The crackle is particularly fine.",
+            "level": "高级"
+        },
+        {
+            "word": "very / quite",
+            "phonetic": "/very / quite/",
+            "partOfSpeech": "n.",
+            "definition": "Moderate",
+            "example": "The form is very elegant.",
+            "level": "高级"
+        },
+        {
+            "word": "rather / fairly",
+            "phonetic": "/rather / fairly/",
+            "partOfSpeech": "n.",
+            "definition": "Mild",
+            "example": "The color is rather pale.",
+            "level": "高级"
+        },
+        {
+            "word": "somewhat / slightly",
+            "phonetic": "/somewhat / slightly/",
+            "partOfSpeech": "n.",
+            "definition": "Weak",
+            "example": "The glaze is somewhat uneven.",
+            "level": "高级"
+        },
+        {
+            "word": "A is more/less [adj] than B",
+            "phonetic": "/a is more/less [adj] than b/",
+            "partOfSpeech": "n.",
+            "definition": "This piece is more refined than that one.",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "A is as [adj] as B",
+            "phonetic": "/a is as [adj] as b/",
+            "partOfSpeech": "n.",
+            "definition": "The color is as beautiful as museum examples.",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "A is not as [adj] as B",
+            "phonetic": "/a is not as [adj] as b/",
+            "partOfSpeech": "n.",
+            "definition": "The form is not as graceful as Song originals.",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "A surpasses B in [noun]",
+            "phonetic": "/a surpasses b in [noun]/",
+            "partOfSpeech": "n.",
+            "definition": "This piece surpasses others in aesthetic quality.",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "A ranks among the [superlative]",
+            "phonetic": "/a ranks among the [superlative]/",
+            "partOfSpeech": "n.",
+            "definition": "It ranks among the finest examples.",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "Certain",
+            "phonetic": "/certain/",
+            "partOfSpeech": "n.",
+            "definition": "Likely",
+            "example": "Uncertain",
+            "level": "高级"
+        },
+        {
+            "word": "This is definitely/certainly authentic.",
+            "phonetic": "/this is definitely/certainly authentic./",
+            "partOfSpeech": "n.",
+            "definition": "This is probably/likely authentic.",
+            "example": "This may/might/could be authentic.",
+            "level": "高级"
+        },
+        {
+            "word": "There's no doubt that...",
+            "phonetic": "/there's no doubt that.../",
+            "partOfSpeech": "n.",
+            "definition": "It's probable that...",
+            "example": "It's possible that...",
+            "level": "高级"
+        },
+        {
+            "word": "Evidence conclusively shows...",
+            "phonetic": "/evidence conclusively shows.../",
+            "partOfSpeech": "n.",
+            "definition": "Evidence suggests...",
+            "example": "Evidence is inconclusive...",
+            "level": "高级"
+        },
+        {
+            "word": "Experts confirm...",
+            "phonetic": "/experts confirm.../",
+            "partOfSpeech": "n.",
+            "definition": "Experts believe...",
+            "example": "Experts debate...",
+            "level": "高级"
+        },
+        {
+            "word": "I can describe Ru Ware aesthetically in English",
+            "phonetic": "/i can describe ru ware aesthetically in english/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I can discuss collecting and the art market",
+            "phonetic": "/i can discuss collecting and the art market/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I can write museum labels and interpretive text",
+            "phonetic": "/i can write museum labels and interpretive text/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I can express aesthetic judgments appropriately",
+            "phonetic": "/i can express aesthetic judgments appropriately/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I understand connoisseurship principles",
+            "phonetic": "/i understand connoisseurship principles/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I can analyze aesthetic quality critically",
+            "phonetic": "/i can analyze aesthetic quality critically/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I can discuss ethical issues in collecting",
+            "phonetic": "/i can discuss ethical issues in collecting/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "cultural heritage",
+            "phonetic": "/cultural heritage/",
+            "partOfSpeech": "n.",
+            "definition": "文化遗产",
+            "example": "Ru Ware is important cultural heritage.",
+            "level": "高级"
+        },
+        {
+            "word": "tradition",
+            "phonetic": "/tradition/",
+            "partOfSpeech": "n.",
+            "definition": "传统",
+            "example": "The tradition continues today.",
+            "level": "高级"
+        },
+        {
+            "word": "ambassador",
+            "phonetic": "/ambassador/",
+            "partOfSpeech": "n.",
+            "definition": "大使/使者",
+            "example": "You are a cultural ambassador.",
+            "level": "高级"
+        },
+        {
+            "word": "bridge",
+            "phonetic": "/bridge/",
+            "partOfSpeech": "n.",
+            "definition": "桥梁",
+            "example": "Culture serves as a bridge.",
+            "level": "高级"
+        },
+        {
+            "word": "dialogue",
+            "phonetic": "/dialogue/",
+            "partOfSpeech": "n.",
+            "definition": "对话",
+            "example": "Encourage cross-cultural dialogue.",
+            "level": "高级"
+        },
+        {
+            "word": "exchange",
+            "phonetic": "/exchange/",
+            "partOfSpeech": "n.",
+            "definition": "交流",
+            "example": "Cultural exchange benefits everyone.",
+            "level": "高级"
+        },
+        {
+            "word": "understanding",
+            "phonetic": "/understanding/",
+            "partOfSpeech": "n.",
+            "definition": "理解",
+            "example": "Promote mutual understanding.",
+            "level": "高级"
+        },
+        {
+            "word": "narrative",
+            "phonetic": "/narrative/",
+            "partOfSpeech": "n.",
+            "definition": "叙述/故事",
+            "example": "Cultural narratives shape perception.",
+            "level": "高级"
+        },
+        {
+            "word": "story / narrative",
+            "phonetic": "/story / narrative/",
+            "partOfSpeech": "n.",
+            "definition": "故事/叙事",
+            "example": "Every artifact has a story.",
+            "level": "高级"
+        },
+        {
+            "word": "character",
+            "phonetic": "/character/",
+            "partOfSpeech": "n.",
+            "definition": "人物",
+            "example": "The craftsman is the main character.",
+            "level": "高级"
+        },
+        {
+            "word": "setting",
+            "phonetic": "/setting/",
+            "partOfSpeech": "n.",
+            "definition": "背景/场景",
+            "example": "The setting is Song Dynasty China.",
+            "level": "高级"
+        },
+        {
+            "word": "plot",
+            "phonetic": "/plot/",
+            "partOfSpeech": "n.",
+            "definition": "情节",
+            "example": "The plot involves challenge and triumph.",
+            "level": "高级"
+        },
+        {
+            "word": "theme",
+            "phonetic": "/theme/",
+            "partOfSpeech": "n.",
+            "definition": "主题",
+            "example": "The theme is perfection through patience.",
+            "level": "高级"
+        },
+        {
+            "word": "conflict",
+            "phonetic": "/conflict/",
+            "partOfSpeech": "n.",
+            "definition": "冲突",
+            "example": "The conflict between tradition and innovation.",
+            "level": "高级"
+        },
+        {
+            "word": "resolution",
+            "phonetic": "/resolution/",
+            "partOfSpeech": "n.",
+            "definition": "解决/结局",
+            "example": "The resolution shows cultural continuity.",
+            "level": "高级"
+        },
+        {
+            "word": "metaphor",
+            "phonetic": "/metaphor/",
+            "partOfSpeech": "n.",
+            "definition": "隐喻/比喻",
+            "example": "Use metaphors to explain concepts.",
+            "level": "高级"
+        },
+        {
+            "word": "analogy",
+            "phonetic": "/analogy/",
+            "partOfSpeech": "n.",
+            "definition": "类比",
+            "example": "Draw analogies to familiar ideas.",
+            "level": "高级"
+        },
+        {
+            "word": "imagery",
+            "phonetic": "/imagery/",
+            "partOfSpeech": "n.",
+            "definition": "意象/形象",
+            "example": "Vivid imagery helps audiences connect.",
+            "level": "高级"
+        },
+        {
+            "word": "diplomacy",
+            "phonetic": "/diplomacy/",
+            "partOfSpeech": "n.",
+            "definition": "外交/策略",
+            "example": "Cultural diplomacy builds relationships.",
+            "level": "高级"
+        },
+        {
+            "word": "sensitivity",
+            "phonetic": "/sensitivity/",
+            "partOfSpeech": "n.",
+            "definition": "敏感性",
+            "example": "Approach sensitive topics carefully.",
+            "level": "高级"
+        },
+        {
+            "word": "respect",
+            "phonetic": "/respect/",
+            "partOfSpeech": "n.",
+            "definition": "尊重",
+            "example": "Show respect for all cultures.",
+            "level": "高级"
+        },
+        {
+            "word": "empathy",
+            "phonetic": "/empathy/",
+            "partOfSpeech": "n.",
+            "definition": "同理心",
+            "example": "Empathy aids cross-cultural communication.",
+            "level": "高级"
+        },
+        {
+            "word": "stereotype",
+            "phonetic": "/stereotype/",
+            "partOfSpeech": "n.",
+            "definition": "刻板印象",
+            "example": "Avoid reinforcing stereotypes.",
+            "level": "高级"
+        },
+        {
+            "word": "assumption",
+            "phonetic": "/assumption/",
+            "partOfSpeech": "n.",
+            "definition": "假设",
+            "example": "Question your cultural assumptions.",
+            "level": "高级"
+        },
+        {
+            "word": "bias",
+            "phonetic": "/bias/",
+            "partOfSpeech": "n.",
+            "definition": "偏见",
+            "example": "Be aware of cultural bias.",
+            "level": "高级"
+        },
+        {
+            "word": "authenticity",
+            "phonetic": "/authenticity/",
+            "partOfSpeech": "n.",
+            "definition": "真实性",
+            "example": "Balance authenticity and accessibility.",
+            "level": "高级"
+        },
+        {
+            "word": "nuance",
+            "phonetic": "/nuance/",
+            "partOfSpeech": "n.",
+            "definition": "细微差别",
+            "example": "Capture cultural nuance.",
+            "level": "高级"
+        },
+        {
+            "word": "complexity",
+            "phonetic": "/complexity/",
+            "partOfSpeech": "n.",
+            "definition": "复杂性",
+            "example": "Acknowledge cultural complexity.",
+            "level": "高级"
+        },
+        {
+            "word": "philosophy",
+            "phonetic": "/philosophy/",
+            "partOfSpeech": "n.",
+            "definition": "哲学",
+            "example": "Understand the philosophy behind Ru Ware.",
+            "level": "高级"
+        },
+        {
+            "word": "aesthetics",
+            "phonetic": "/aesthetics/",
+            "partOfSpeech": "n.",
+            "definition": "美学",
+            "example": "Chinese aesthetics value simplicity.",
+            "level": "高级"
+        },
+        {
+            "word": "harmony",
+            "phonetic": "/harmony/",
+            "partOfSpeech": "n.",
+            "definition": "和谐",
+            "example": "Harmony is a central value.",
+            "level": "高级"
+        },
+        {
+            "word": "virtue",
+            "phonetic": "/virtue/",
+            "partOfSpeech": "n.",
+            "definition": "美德",
+            "example": "Craftsmanship reflects virtue.",
+            "level": "高级"
+        },
+        {
+            "word": "wisdom",
+            "phonetic": "/wisdom/",
+            "partOfSpeech": "n.",
+            "definition": "智慧",
+            "example": "Traditional wisdom remains relevant.",
+            "level": "高级"
+        },
+        {
+            "word": "spirituality",
+            "phonetic": "/spirituality/",
+            "partOfSpeech": "n.",
+            "definition": "精神性",
+            "example": "Ceramics carry spiritual meaning.",
+            "level": "高级"
+        },
+        {
+            "word": "mindfulness",
+            "phonetic": "/mindfulness/",
+            "partOfSpeech": "n.",
+            "definition": "正念/专注",
+            "example": "Craftsmanship requires mindfulness.",
+            "level": "高级"
+        },
+        {
+            "word": "legacy",
+            "phonetic": "/legacy/",
+            "partOfSpeech": "n.",
+            "definition": "遗产/传承",
+            "example": "We preserve this legacy.",
+            "level": "高级"
+        },
+        {
+            "word": "continuity",
+            "phonetic": "/continuity/",
+            "partOfSpeech": "n.",
+            "definition": "连续性",
+            "example": "Cultural continuity across generations.",
+            "level": "高级"
+        },
+        {
+            "word": "Simple Past",
+            "phonetic": "/simple past/",
+            "partOfSpeech": "n.",
+            "definition": "Main events",
+            "example": "The emperor commissioned new ceramics.",
+            "level": "高级"
+        },
+        {
+            "word": "Past Continuous",
+            "phonetic": "/past continuous/",
+            "partOfSpeech": "n.",
+            "definition": "Background/ongoing actions",
+            "example": "Craftsmen were working in the imperial kiln.",
+            "level": "高级"
+        },
+        {
+            "word": "Past Perfect",
+            "phonetic": "/past perfect/",
+            "partOfSpeech": "n.",
+            "definition": "Earlier past events",
+            "example": "The techniques had been developed over centuries.",
+            "level": "高级"
+        },
+        {
+            "word": "Past Perfect Continuous",
+            "phonetic": "/past perfect continuous/",
+            "partOfSpeech": "n.",
+            "definition": "Duration before past event",
+            "example": "They had been experimenting for years when they finally succeeded.",
+            "level": "高级"
+        },
+        {
+            "word": "Beginning",
+            "phonetic": "/beginning/",
+            "partOfSpeech": "n.",
+            "definition": "Middle",
+            "example": "End",
+            "level": "高级"
+        },
+        {
+            "word": "Once upon a time...",
+            "phonetic": "/once upon a time.../",
+            "partOfSpeech": "n.",
+            "definition": "Then... / Next...",
+            "example": "Finally...",
+            "level": "高级"
+        },
+        {
+            "word": "Long ago...",
+            "phonetic": "/long ago.../",
+            "partOfSpeech": "n.",
+            "definition": "After that...",
+            "example": "In the end...",
+            "level": "高级"
+        },
+        {
+            "word": "During the Song Dynasty...",
+            "phonetic": "/during the song dynasty.../",
+            "partOfSpeech": "n.",
+            "definition": "Meanwhile...",
+            "example": "Eventually...",
+            "level": "高级"
+        },
+        {
+            "word": "At that time...",
+            "phonetic": "/at that time.../",
+            "partOfSpeech": "n.",
+            "definition": "Subsequently...",
+            "example": "At last...",
+            "level": "高级"
+        },
+        {
+            "word": "In those days...",
+            "phonetic": "/in those days.../",
+            "partOfSpeech": "n.",
+            "definition": "As a result...",
+            "example": "Ultimately...",
+            "level": "高级"
+        },
+        {
+            "word": "Direct",
+            "phonetic": "/direct/",
+            "partOfSpeech": "n.",
+            "definition": "Diplomatic",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "That's wrong.",
+            "phonetic": "/that's wrong./",
+            "partOfSpeech": "n.",
+            "definition": "That's one perspective, though others might see it differently.",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "You don't understand.",
+            "phonetic": "/you don't understand./",
+            "partOfSpeech": "n.",
+            "definition": "That's a common interpretation, but there are nuances worth considering.",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "Chinese culture is superior.",
+            "phonetic": "/chinese culture is superior./",
+            "partOfSpeech": "n.",
+            "definition": "Chinese culture offers unique contributions to world civilization.",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "Western views are biased.",
+            "phonetic": "/western views are biased./",
+            "partOfSpeech": "n.",
+            "definition": "Different cultural perspectives sometimes lead to different interpretations.",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I can tell compelling stories about Ru Ware",
+            "phonetic": "/i can tell compelling stories about ru ware/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I can handle difficult cross-cultural questions",
+            "phonetic": "/i can handle difficult cross-cultural questions/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I understand cultural diplomacy principles",
+            "phonetic": "/i understand cultural diplomacy principles/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I can adapt communication for different audiences",
+            "phonetic": "/i can adapt communication for different audiences/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I can present Chinese culture without stereotypes",
+            "phonetic": "/i can present chinese culture without stereotypes/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I feel confident as a cultural ambassador",
+            "phonetic": "/i feel confident as a cultural ambassador/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "Damage Type",
+            "phonetic": "/damage type/",
+            "partOfSpeech": "n.",
+            "definition": "Description",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "1. Crack",
+            "phonetic": "/1. crack/",
+            "partOfSpeech": "n.",
+            "definition": "A. Surface layer wearing away",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "2. Chip",
+            "phonetic": "/2. chip/",
+            "partOfSpeech": "n.",
+            "definition": "B. Linear break, pieces still together",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "3. Break",
+            "phonetic": "/3. break/",
+            "partOfSpeech": "n.",
+            "definition": "C. Small piece missing from edge or surface",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "4. Abrasion",
+            "phonetic": "/4. abrasion/",
+            "partOfSpeech": "n.",
+            "definition": "D. Complete separation into multiple pieces",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "5. Stain",
+            "phonetic": "/5. stain/",
+            "partOfSpeech": "n.",
+            "definition": "E. Discoloration from foreign substances",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "conservator",
+            "phonetic": "/conservator/",
+            "partOfSpeech": "n.",
+            "definition": "文物修复师",
+            "example": "The conservator examined the piece carefully.",
+            "level": "高级"
+        },
+        {
+            "word": "restoration",
+            "phonetic": "/ˌrestəˈreɪʃn/",
+            "partOfSpeech": "n.",
+            "definition": "修复/复原",
+            "example": "Restoration aims to return objects to original state.",
+            "level": "高级"
+        },
+        {
+            "word": "treatment",
+            "phonetic": "/treatment/",
+            "partOfSpeech": "n.",
+            "definition": "处理/治疗",
+            "example": "The treatment stabilized the cracks.",
+            "level": "高级"
+        },
+        {
+            "word": "intervention",
+            "phonetic": "/intervention/",
+            "partOfSpeech": "n.",
+            "definition": "干预",
+            "example": "Minimal intervention is preferred.",
+            "level": "高级"
+        },
+        {
+            "word": "stabilization",
+            "phonetic": "/stabilization/",
+            "partOfSpeech": "v.",
+            "definition": "稳定化",
+            "example": "Stabilization prevents further damage.",
+            "level": "高级"
+        },
+        {
+            "word": "reversible",
+            "phonetic": "/reversible/",
+            "partOfSpeech": "adj.",
+            "definition": "可逆的",
+            "example": "Use reversible materials when possible.",
+            "level": "高级"
+        },
+        {
+            "word": "ethical",
+            "phonetic": "/ethical/",
+            "partOfSpeech": "adj.",
+            "definition": "伦理的",
+            "example": "Consider ethical implications.",
+            "level": "高级"
+        },
+        {
+            "word": "damage",
+            "phonetic": "/damage/",
+            "partOfSpeech": "n.",
+            "definition": "损坏",
+            "example": "The piece shows extensive damage.",
+            "level": "高级"
+        },
+        {
+            "word": "crack",
+            "phonetic": "/crack/",
+            "partOfSpeech": "n.",
+            "definition": "裂缝/裂纹",
+            "example": "A hairline crack runs through the body.",
+            "level": "高级"
+        },
+        {
+            "word": "break",
+            "phonetic": "/break/",
+            "partOfSpeech": "n.",
+            "definition": "断裂",
+            "example": "The piece broke into three fragments.",
+            "level": "高级"
+        },
+        {
+            "word": "chip",
+            "phonetic": "/chip/",
+            "partOfSpeech": "n.",
+            "definition": "缺口/豁口",
+            "example": "There's a small chip on the rim.",
+            "level": "高级"
+        },
+        {
+            "word": "loss",
+            "phonetic": "/loss/",
+            "partOfSpeech": "n.",
+            "definition": "缺失",
+            "example": "Significant losses affect the foot ring.",
+            "level": "高级"
+        },
+        {
+            "word": "abrasion",
+            "phonetic": "/abrasion/",
+            "partOfSpeech": "n.",
+            "definition": "磨损",
+            "example": "Surface abrasion removed some glaze.",
+            "level": "高级"
+        },
+        {
+            "word": "stain",
+            "phonetic": "/stain/",
+            "partOfSpeech": "n.",
+            "definition": "污渍/斑点",
+            "example": "Iron staining discolors the surface.",
+            "level": "高级"
+        },
+        {
+            "word": "deterioration",
+            "phonetic": "/deterioration/",
+            "partOfSpeech": "v.",
+            "definition": "退化/恶化",
+            "example": "Prevent further deterioration.",
+            "level": "高级"
+        },
+        {
+            "word": "degradation",
+            "phonetic": "/degradation/",
+            "partOfSpeech": "n.",
+            "definition": "降解",
+            "example": "Material degradation threatens stability.",
+            "level": "高级"
+        },
+        {
+            "word": "fracture",
+            "phonetic": "/fracture/",
+            "partOfSpeech": "n.",
+            "definition": "断裂",
+            "example": "Multiple fractures weaken the structure.",
+            "level": "高级"
+        },
+        {
+            "word": "examination",
+            "phonetic": "/examination/",
+            "partOfSpeech": "n.",
+            "definition": "检查",
+            "example": "Begin with thorough examination.",
+            "level": "高级"
+        },
+        {
+            "word": "analysis",
+            "phonetic": "/analysis/",
+            "partOfSpeech": "n.",
+            "definition": "分析",
+            "example": "Scientific analysis identifies materials.",
+            "level": "高级"
+        },
+        {
+            "word": "cleaning",
+            "phonetic": "/cleaning/",
+            "partOfSpeech": "n.",
+            "definition": "清洁",
+            "example": "Careful cleaning removed dirt.",
+            "level": "高级"
+        },
+        {
+            "word": "consolidation",
+            "phonetic": "/consolidation/",
+            "partOfSpeech": "n.",
+            "definition": "加固/巩固",
+            "example": "Consolidation strengthens fragile areas.",
+            "level": "高级"
+        },
+        {
+            "word": "adhesion / bonding",
+            "phonetic": "/adhesion / bonding/",
+            "partOfSpeech": "n.",
+            "definition": "粘合",
+            "example": "Proper adhesion requires clean surfaces.",
+            "level": "高级"
+        },
+        {
+            "word": "filling",
+            "phonetic": "/filling/",
+            "partOfSpeech": "n.",
+            "definition": "填补",
+            "example": "Filling losses improves stability.",
+            "level": "高级"
+        },
+        {
+            "word": "inpainting",
+            "phonetic": "/inpainting/",
+            "partOfSpeech": "n.",
+            "definition": "补绘/修色",
+            "example": "Inpainting matches surrounding glaze.",
+            "level": "高级"
+        },
+        {
+            "word": "coating",
+            "phonetic": "/coating/",
+            "partOfSpeech": "n.",
+            "definition": "涂层",
+            "example": "A protective coating may be applied.",
+            "level": "高级"
+        },
+        {
+            "word": "assembly",
+            "phonetic": "/assembly/",
+            "partOfSpeech": "n.",
+            "definition": "组装",
+            "example": "Fragment assembly requires patience.",
+            "level": "高级"
+        },
+        {
+            "word": "reintegration",
+            "phonetic": "/reintegration/",
+            "partOfSpeech": "n.",
+            "definition": "重新整合",
+            "example": "Visual reintegration improves appearance.",
+            "level": "高级"
+        },
+        {
+            "word": "adhesive",
+            "phonetic": "/adhesive/",
+            "partOfSpeech": "n.",
+            "definition": "粘合剂",
+            "example": "Select appropriate adhesive.",
+            "level": "高级"
+        },
+        {
+            "word": "consolidant",
+            "phonetic": "/consolidant/",
+            "partOfSpeech": "n.",
+            "definition": "加固剂",
+            "example": "Apply consolidant to fragile areas.",
+            "level": "高级"
+        },
+        {
+            "word": "solvent",
+            "phonetic": "/solvent/",
+            "partOfSpeech": "n.",
+            "definition": "溶剂",
+            "example": "Use solvents carefully.",
+            "level": "高级"
+        },
+        {
+            "word": "filler / fill material",
+            "phonetic": "/filler / fill material/",
+            "partOfSpeech": "n.",
+            "definition": "填充材料",
+            "example": "Choose stable fill materials.",
+            "level": "高级"
+        },
+        {
+            "word": "resin",
+            "phonetic": "/resin/",
+            "partOfSpeech": "n.",
+            "definition": "树脂",
+            "example": "Acrylic resins are commonly used.",
+            "level": "高级"
+        },
+        {
+            "word": "pigment",
+            "phonetic": "/pigment/",
+            "partOfSpeech": "n.",
+            "definition": "颜料",
+            "example": "Mix pigments to match colors.",
+            "level": "高级"
+        },
+        {
+            "word": "scalpel",
+            "phonetic": "/scalpel/",
+            "partOfSpeech": "n.",
+            "definition": "手术刀",
+            "example": "A scalpel removes old adhesive precisely.",
+            "level": "高级"
+        },
+        {
+            "word": "microscope",
+            "phonetic": "/microscope/",
+            "partOfSpeech": "n.",
+            "definition": "显微镜",
+            "example": "Examine under microscope.",
+            "level": "高级"
+        },
+        {
+            "word": "clamp / support",
+            "phonetic": "/clamp / support/",
+            "partOfSpeech": "n.",
+            "definition": "夹具/支撑",
+            "example": "Use clamps during adhesive curing.",
+            "level": "高级"
+        },
+        {
+            "word": "X-ray / radiography",
+            "phonetic": "/x-ray / radiography/",
+            "partOfSpeech": "n.",
+            "definition": "X射线/放射线检查",
+            "example": "X-rays reveal internal structure.",
+            "level": "高级"
+        },
+        {
+            "word": "microscopy",
+            "phonetic": "/microscopy/",
+            "partOfSpeech": "n.",
+            "definition": "显微镜检查",
+            "example": "Microscopy shows surface details.",
+            "level": "高级"
+        },
+        {
+            "word": "spectroscopy",
+            "phonetic": "/spectroscopy/",
+            "partOfSpeech": "n.",
+            "definition": "光谱学",
+            "example": "Spectroscopy identifies materials.",
+            "level": "高级"
+        },
+        {
+            "word": "sample",
+            "phonetic": "/sample/",
+            "partOfSpeech": "n.",
+            "definition": "样品",
+            "example": "Take a tiny sample for analysis.",
+            "level": "高级"
+        },
+        {
+            "word": "element",
+            "phonetic": "/element/",
+            "partOfSpeech": "n.",
+            "definition": "元素",
+            "example": "Identify elemental composition.",
+            "level": "高级"
+        },
+        {
+            "word": "compound",
+            "phonetic": "/compound/",
+            "partOfSpeech": "n.",
+            "definition": "化合物",
+            "example": "Determine chemical compounds present.",
+            "level": "高级"
+        },
+        {
+            "word": "magnification",
+            "phonetic": "/magnification/",
+            "partOfSpeech": "n.",
+            "definition": "放大",
+            "example": "Examine at 40x magnification.",
+            "level": "高级"
+        },
+        {
+            "word": "imaging",
+            "phonetic": "/imaging/",
+            "partOfSpeech": "n.",
+            "definition": "成像",
+            "example": "Advanced imaging reveals hidden details.",
+            "level": "高级"
+        },
+        {
+            "word": "non-destructive",
+            "phonetic": "/non-destructive/",
+            "partOfSpeech": "adj.",
+            "definition": "非破坏性的",
+            "example": "Use non-destructive methods when possible.",
+            "level": "高级"
+        },
+        {
+            "word": "Active",
+            "phonetic": "/active/",
+            "partOfSpeech": "n.",
+            "definition": "Passive (Preferred in Technical Writing)",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "The conservator cleaned the surface.",
+            "phonetic": "/the conservator cleaned the surface./",
+            "partOfSpeech": "n.",
+            "definition": "The surface was cleaned.",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "We removed old adhesive.",
+            "phonetic": "/we removed old adhesive./",
+            "partOfSpeech": "n.",
+            "definition": "Old adhesive was removed.",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "The team will fill losses.",
+            "phonetic": "/the team will fill losses./",
+            "partOfSpeech": "n.",
+            "definition": "Losses will be filled.",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "has/have + past participle",
+            "phonetic": "/has/have + past participle/",
+            "partOfSpeech": "n.",
+            "definition": "The rim has been chipped.",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "has/have been + past participle",
+            "phonetic": "/has/have been + past participle/",
+            "partOfSpeech": "n.",
+            "definition": "The glaze has been abraded.",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "Strength",
+            "phonetic": "/strength/",
+            "partOfSpeech": "n.",
+            "definition": "Structure",
+            "example": "Example",
+            "level": "高级"
+        },
+        {
+            "word": "Strong",
+            "phonetic": "/strong/",
+            "partOfSpeech": "n.",
+            "definition": "must / should",
+            "example": "The piece must be stabilized before display.",
+            "level": "高级"
+        },
+        {
+            "word": "Moderate",
+            "phonetic": "/moderate/",
+            "partOfSpeech": "v.",
+            "definition": "ought to / it is advisable to",
+            "example": "The cracks ought to be monitored regularly.",
+            "level": "高级"
+        },
+        {
+            "word": "Suggestion",
+            "phonetic": "/suggestion/",
+            "partOfSpeech": "n.",
+            "definition": "could / might / may",
+            "example": "Losses could be filled to improve aesthetics.",
+            "level": "高级"
+        },
+        {
+            "word": "Conditional",
+            "phonetic": "/conditional/",
+            "partOfSpeech": "n.",
+            "definition": "would recommend if",
+            "example": "We would recommend inpainting if institutional policy allows.",
+            "level": "高级"
+        },
+        {
+            "word": "Problem",
+            "phonetic": "/problem/",
+            "partOfSpeech": "n.",
+            "definition": "Treatment",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "1. Dirty surface",
+            "phonetic": "/1. dirty surface/",
+            "partOfSpeech": "n.",
+            "definition": "A. Consolidation",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "2. Broken into pieces",
+            "phonetic": "/2. broken into pieces/",
+            "partOfSpeech": "n.",
+            "definition": "B. Gap filling",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "3. Flaking glaze",
+            "phonetic": "/3. flaking glaze/",
+            "partOfSpeech": "n.",
+            "definition": "C. Cleaning",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "4. Separated fragments",
+            "phonetic": "/4. separated fragments/",
+            "partOfSpeech": "n.",
+            "definition": "D. Adhesion",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "5. Small gaps between joins",
+            "phonetic": "/5. small gaps between joins/",
+            "partOfSpeech": "n.",
+            "definition": "E. Environmental control",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "6. Active deterioration from humidity",
+            "phonetic": "/6. active deterioration from humidity/",
+            "partOfSpeech": "n.",
+            "definition": "F. Removal of old repair",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I can identify types of ceramic damage",
+            "phonetic": "/i can identify types of ceramic damage/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I understand conservation vs. restoration",
+            "phonetic": "/i understand conservation vs. restoration/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I can write technical condition reports",
+            "phonetic": "/i can write technical condition reports/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I can describe treatment procedures",
+            "phonetic": "/i can describe treatment procedures/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I understand conservation ethics",
+            "phonetic": "/i understand conservation ethics/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I can use technical vocabulary correctly",
+            "phonetic": "/i can use technical vocabulary correctly/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I can evaluate treatment options critically",
+            "phonetic": "/i can evaluate treatment options critically/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        },
+        {
+            "word": "I understand conservation careers",
+            "phonetic": "/i understand conservation careers/",
+            "partOfSpeech": "n.",
+            "definition": "___/5",
+            "example": "",
+            "level": "高级"
+        }
+    ]
+}
