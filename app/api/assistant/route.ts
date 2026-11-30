@@ -1,11 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server'
 import OpenAI from 'openai'
 
-// Initialize OpenAI client
-// Note: API key should be set in environment variable OPENAI_API_KEY
-const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY || '',
-})
+function extractJsonObject(raw: string): Record<string, unknown> {
+    const cleaned = raw
+        .trim()
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/\s*```$/i, '')
+        .trim()
+    try {
+        return JSON.parse(cleaned)
+    } catch {
+        const match = cleaned.match(/\{[\s\S]*\}/)
+        if (match) {
+            return JSON.parse(match[0])
+        }
+        throw new Error('AI 返回格式解析失败，请重试')
+    }
+}
 
 export async function POST(request: NextRequest) {
     try {
@@ -18,34 +29,42 @@ export async function POST(request: NextRequest) {
             )
         }
 
-        // Check if API key is configured
-        if (!process.env.OPENAI_API_KEY) {
+        const apiKey = process.env.OPENAI_API_KEY
+        if (!apiKey) {
             return NextResponse.json(
                 {
                     error: 'API key not configured. Please set OPENAI_API_KEY in your environment variables.',
                     improvedSentence: sentence,
-                    explanation: '请在 .env.local 文件中配置 OPENAI_API_KEY 环境变量。'
+                    explanation: '请在环境变量或 .env.local 文件中配置 OPENAI_API_KEY。',
                 },
                 { status: 503 }
             )
         }
 
-        // Call OpenAI API
+        const baseURL =
+            process.env.OPENAI_BASE_URL || 'https://discovery-api.intern-ai.org.cn/v1'
+        const model = process.env.OPENAI_MODEL || 'qwen3.8-27b'
+
+        const openai = new OpenAI({
+            apiKey,
+            baseURL,
+        })
+
         const completion = await openai.chat.completions.create({
-            model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
+            model,
             messages: [
                 {
                     role: 'system',
-                    content: `You are an expert English language tutor specializing in helping Chinese students improve their English expressions, particularly in the context of Chinese ceramics and Ru ware (汝瓷). 
+                    content: `You are an expert English language tutor specializing in helping Chinese students improve their English expressions, particularly in the context of Chinese ceramics and Ru ware (汝瓷).
 
 Your task is to:
 1. Analyze the student's English sentence
 2. Provide a more natural, idiomatic version if needed
 3. Explain why your version is better (in Chinese)
-4. Highlight any grammar points that need attention
-5. Suggest vocabulary improvements
+4. Highlight any grammar points that need attention (in Chinese)
+5. Suggest vocabulary improvements (in Chinese)
 
-Format your response as JSON with the following structure:
+Return ONLY a valid JSON object (no markdown fences) with the following structure:
 {
   "improvedSentence": "The improved English sentence",
   "explanation": "Detailed explanation in Chinese of why this is better",
@@ -53,41 +72,40 @@ Format your response as JSON with the following structure:
   "vocabularyTips": ["Vocabulary tip 1", "Vocabulary tip 2"]
 }
 
-If the original sentence is already perfect, use it as the improvedSentence and explain that it's already well-written.`
+If the original sentence is already perfect, use it as the improvedSentence and explain that it's already well-written.`,
                 },
                 {
                     role: 'user',
-                    content: sentence
-                }
+                    content: sentence,
+                },
             ],
             temperature: 0.7,
-            max_tokens: 1000,
-            response_format: { type: 'json_object' }
+            max_tokens: 1500,
         })
 
         const responseContent = completion.choices[0]?.message?.content
-
         if (!responseContent) {
-            throw new Error('No response from OpenAI')
+            throw new Error('No response from AI model')
         }
 
-        const parsedResponse = JSON.parse(responseContent)
+        const parsedResponse = extractJsonObject(responseContent)
 
         return NextResponse.json({
-            improvedSentence: parsedResponse.improvedSentence || sentence,
-            explanation: parsedResponse.explanation || '无法生成解释',
-            grammarPoints: parsedResponse.grammarPoints || [],
-            vocabularyTips: parsedResponse.vocabularyTips || []
+            improvedSentence:
+                (parsedResponse.improvedSentence as string) || sentence,
+            explanation: (parsedResponse.explanation as string) || '无法生成解释',
+            grammarPoints: Array.isArray(parsedResponse.grammarPoints)
+                ? parsedResponse.grammarPoints
+                : [],
+            vocabularyTips: Array.isArray(parsedResponse.vocabularyTips)
+                ? parsedResponse.vocabularyTips
+                : [],
         })
-
     } catch (error) {
         console.error('Error in assistant API:', error)
 
         if (error instanceof Error) {
-            return NextResponse.json(
-                { error: error.message },
-                { status: 500 }
-            )
+            return NextResponse.json({ error: error.message }, { status: 500 })
         }
 
         return NextResponse.json(
