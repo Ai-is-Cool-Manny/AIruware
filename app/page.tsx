@@ -106,16 +106,16 @@ export default function HomePage() {
 
                         {/* Right Museum Product Showcase */}
                         <div className="lg:col-span-5 flex justify-center">
-                            <div className="relative w-64 sm:w-76 lg:w-[320px] aspect-[4/5] rounded-[28px] overflow-hidden ring-1 ring-black/[0.08] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.22)] bg-[#07090b]">
+                            <div className="relative w-64 sm:w-76 lg:w-[320px] aspect-[4/5] rounded-[28px] overflow-hidden ring-1 ring-[#c4dfe8] shadow-[0_20px_50px_-15px_rgba(76,135,157,0.22)] bg-gradient-to-b from-[#f5fafc] to-[#e1eef4]">
                                 <img
-                                    src="/images/ru-ware-vase.jpg"
+                                    src="/images/ru-ware-vase-light.jpg"
                                     alt="宋代汝窑天青釉玉壶春瓶"
                                     className="w-full h-full object-cover object-center"
                                 />
-                                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/80 to-transparent" />
-                                <div className="absolute bottom-4 inset-x-5 flex items-center justify-between text-[11px] text-white/80">
+                                <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#e1eef4]/90 to-transparent" />
+                                <div className="absolute bottom-4 inset-x-5 flex items-center justify-between text-[11px] font-medium text-[#1d1d1f]/75">
                                     <span>北宋 · 汝窑天青釉</span>
-                                    <span className="text-[#9fd3e3]">Sky-Blue Celadon</span>
+                                    <span className="text-[#4c879d]">Sky-Blue Celadon</span>
                                 </div>
                             </div>
                         </div>
@@ -273,20 +273,20 @@ export default function HomePage() {
             </section>
 
             {/* Closing Banner */}
-            <section className="py-20 bg-[#1d1d1f] text-white">
+            <section className="py-20 bg-gradient-to-b from-[#f3f9fb] to-[#e6f1f5] text-[#1d1d1f] border-t border-black/[0.05]">
                 <div className="container-custom text-center max-w-3xl mx-auto">
-                    <p className="text-xs uppercase tracking-[0.22em] text-[#86c5da] mb-4">
+                    <p className="text-xs uppercase tracking-[0.22em] text-[#4c879d] font-semibold mb-4">
                         Start Your Journey
                     </p>
-                    <h2 className="text-3xl lg:text-4xl font-semibold tracking-tight mb-4">
+                    <h2 className="text-3xl lg:text-4xl font-semibold tracking-tight text-[#1d1d1f] mb-4">
                         一抹天青传千载 · 万象雅言通四海
                     </h2>
-                    <p className="text-base text-[#a1a1a6] mb-8">
+                    <p className="text-base text-[#6e6e73] mb-8">
                         在 AI 时代，用优雅地道的英语讲述中国宋瓷故事
                     </p>
                     <Link
                         href="/course"
-                        className="inline-flex items-center px-8 py-3.5 rounded-full bg-white text-[#1d1d1f] hover:bg-[#f5f5f7] text-sm font-semibold transition-all"
+                        className="inline-flex items-center px-8 py-3.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-sm font-medium transition-all shadow-md shadow-[#0071e3]/20"
                     >
                         立即进入课程 ›
                     </Link>
