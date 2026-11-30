@@ -1,13 +1,13 @@
 ---
 chapter: 3
 title: Ru Ware Craftsmanship
-titleCN: Ru Ware Craftsmanship (CN)
-description: Learn about Ru Ware Craftsmanship
-level: 初级
-duration: 6-8 hours
+titleCN: 汝瓷工艺
+description: 学习汝瓷的精湛工艺，掌握传统制瓷技术的英文表达
+level: 中级
+duration: 5周
 lessons: 10
-color: from-cyan-500 to-blue-500
-icon: 🏺
+color: from-green-500 to-emerald-500
+icon: ⚒️
 ---
 # Unit 3: Ru Ware Craftsmanship
 
@@ -820,24 +820,6 @@ Write in your learning journal (80-100 words):
 3. The skills are perfected by time and practice
 
 ---
-
-## Teacher's Notes
-
-**Teaching Tips:**
-
-1. **Demonstration**: If possible, bring clay to class or show live pottery videos. Students understand better when they can see the process.
-
-2. **Hands-on Activity**: Arrange a field trip to a local pottery studio or invite a ceramicist to demonstrate. Even working with playdough helps students understand forming and trimming.
-
-3. **Process Focus**: Emphasize that understanding the process helps students appreciate the final product more deeply.
-
-4. **Grammar Integration**: Use process descriptions from other subjects (chemistry experiments, cooking, etc.) to practice passive voice before focusing on Ru Ware.
-
-5. **Cultural Connection**: Discuss how the artisan spirit applies to students' own studies and future careers.
-
-**Common Student Errors:**
-
-- Mixing active an
 
 ## Teacher's Notes
 

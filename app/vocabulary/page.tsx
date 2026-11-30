@@ -1,235 +1,221 @@
 'use client'
 
-import { useState } from 'react'
-import VocabularyCard from '@/components/VocabularyCard'
+import { useState, useEffect, useMemo } from 'react'
+import Link from 'next/link'
+
+interface VocabularyItem {
+    word: string
+    chinese: string
+    example: string
+    chapter: number
+    chapterTitleCN: string
+    level: string
+    category?: string
+}
 
 export default function VocabularyPage() {
+    const [vocabularyData, setVocabularyData] = useState<VocabularyItem[]>([])
+    const [loading, setLoading] = useState(true)
     const [searchQuery, setSearchQuery] = useState('')
     const [selectedLevel, setSelectedLevel] = useState('全部')
-    const [selectedPartOfSpeech, setSelectedPartOfSpeech] = useState('全部')
+    const [selectedChapter, setSelectedChapter] = useState<number>(0)
 
-    const levels = ['全部', '基础', '进阶', '高级']
-    const partsOfSpeech = ['全部', 'n.', 'v.', 'adj.', 'adv.', 'prep.']
+    const levels = ['全部', '初级', '中级', '高级']
 
-    const vocabularyData = [
-        {
-            word: 'accomplish',
-            phonetic: '/əˈkʌmplɪʃ/',
-            partOfSpeech: 'v.',
-            definition: '完成；实现；达到',
-            example: 'She accomplished her goal of running a marathon.',
-            level: '进阶',
-        },
-        {
-            word: 'benefit',
-            phonetic: '/ˈbenɪfɪt/',
-            partOfSpeech: 'n.',
-            definition: '利益；好处；优势',
-            example: 'Regular exercise has many health benefits.',
-            level: '基础',
-        },
-        {
-            word: 'challenge',
-            phonetic: '/ˈtʃælɪndʒ/',
-            partOfSpeech: 'n.',
-            definition: '挑战；难题',
-            example: 'Learning a new language is always a challenge.',
-            level: '基础',
-        },
-        {
-            word: 'determine',
-            phonetic: '/dɪˈtɜːmɪn/',
-            partOfSpeech: 'v.',
-            definition: '决定；确定；测定',
-            example: 'We need to determine the best course of action.',
-            level: '进阶',
-        },
-        {
-            word: 'efficient',
-            phonetic: '/ɪˈfɪʃnt/',
-            partOfSpeech: 'adj.',
-            definition: '效率高的；有能力的',
-            example: 'This is a very efficient way to solve the problem.',
-            level: '进阶',
-        },
-        {
-            word: 'fundamental',
-            phonetic: '/ˌfʌndəˈmentl/',
-            partOfSpeech: 'adj.',
-            definition: '基本的；根本的；重要的',
-            example: 'These are the fundamental principles of physics.',
-            level: '高级',
-        },
-        {
-            word: 'gradually',
-            phonetic: '/ˈɡrædʒuəli/',
-            partOfSpeech: 'adv.',
-            definition: '逐渐地；渐渐地',
-            example: 'The weather gradually improved throughout the day.',
-            level: '进阶',
-        },
-        {
-            word: 'hypothesis',
-            phonetic: '/haɪˈpɒθəsɪs/',
-            partOfSpeech: 'n.',
-            definition: '假说；假设',
-            example: 'Scientists tested their hypothesis through experiments.',
-            level: '高级',
-        },
-        {
-            word: 'implement',
-            phonetic: '/ˈɪmplɪment/',
-            partOfSpeech: 'v.',
-            definition: '实施；执行；贯彻',
-            example: 'The company will implement the new policy next month.',
-            level: '高级',
-        },
-    ]
+    useEffect(() => {
+        fetch('/api/vocabulary')
+            .then(res => res.json())
+            .then(data => {
+                setVocabularyData(data.vocabulary || [])
+                setLoading(false)
+            })
+            .catch(() => {
+                setLoading(false)
+            })
+    }, [])
 
-    const filteredVocabulary = vocabularyData.filter(item => {
-        const matchesSearch = item.word.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            item.definition.includes(searchQuery)
-        const matchesLevel = selectedLevel === '全部' || item.level === selectedLevel
-        const matchesPartOfSpeech = selectedPartOfSpeech === '全部' || item.partOfSpeech === selectedPartOfSpeech
-        return matchesSearch && matchesLevel && matchesPartOfSpeech
-    })
+    const chapterOptions = useMemo(() => {
+        const map = new Map<number, string>()
+        for (const item of vocabularyData) {
+            if (item.chapter && !map.has(item.chapter)) {
+                map.set(item.chapter, item.chapterTitleCN || `Unit ${item.chapter}`)
+            }
+        }
+        return Array.from(map.entries()).sort((a, b) => a[0] - b[0])
+    }, [vocabularyData])
+
+    const filteredVocabulary = useMemo(() => {
+        const q = searchQuery.trim().toLowerCase()
+        return vocabularyData.filter(item => {
+            const matchesSearch =
+                !q ||
+                item.word.toLowerCase().includes(q) ||
+                item.chinese.toLowerCase().includes(q) ||
+                item.example.toLowerCase().includes(q)
+            const matchesLevel = selectedLevel === '全部' || item.level === selectedLevel
+            const matchesChapter = selectedChapter === 0 || item.chapter === selectedChapter
+            return matchesSearch && matchesLevel && matchesChapter
+        })
+    }, [vocabularyData, searchQuery, selectedLevel, selectedChapter])
+
+    const speakWord = (text: string) => {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+            window.speechSynthesis.cancel()
+            const utterance = new SpeechSynthesisUtterance(text)
+            utterance.lang = 'en-US'
+            utterance.rate = 0.9
+            window.speechSynthesis.speak(utterance)
+        }
+    }
 
     return (
-        <div className="py-12">
+        <div className="min-h-screen bg-ruware-clay-100 py-12">
             <div className="container-custom">
                 {/* Header */}
-                <div className="text-center mb-12">
-                    <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-                        词汇库
+                <div className="text-center mb-10">
+                    <div className="inline-flex items-center gap-2 bg-ruware-sky-100 text-ruware-sky-700 px-3 py-1.5 rounded-full text-sm font-medium mb-4">
+                        <span>🔤</span>
+                        <span>教材同步词汇库</span>
+                    </div>
+                    <h1 className="text-3xl lg:text-4xl font-bold text-ruware-kiln-800 mb-3">
+                        汝瓷英语专业词汇库
                     </h1>
-                    <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                        精选高频词汇，配合音标、例句和发音，助您高效记忆
+                    <p className="text-lg text-ruware-kiln-600">
+                        自动提取自全书 10 个单元核心词汇表，共收录 {vocabularyData.length} 个专业词条
                     </p>
                 </div>
 
-                {/* Search and Filters */}
-                <div className="bg-white rounded-2xl shadow-md p-6 mb-8">
-                    {/* Search Bar */}
-                    <div className="mb-6">
-                        <div className="relative">
+                {/* Search & Filters */}
+                <div className="card p-6 mb-8 space-y-5">
+                    <div className="grid md:grid-cols-3 gap-4">
+                        <div className="md:col-span-2 relative">
                             <input
                                 type="text"
-                                placeholder="搜索单词或释义..."
+                                placeholder="搜索英文词汇、中文释义或例句..."
                                 value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full px-12 py-4 rounded-xl border-2 border-gray-200 focus:border-primary-500 focus:outline-none transition-colors text-lg"
+                                onChange={e => setSearchQuery(e.target.value)}
+                                className="w-full pl-11 pr-4 py-3 border border-ruware-clay-300 rounded-xl focus:ring-2 focus:ring-ruware-sky-500 focus:border-transparent outline-none bg-white"
                             />
                             <svg
-                                className="absolute left-4 top-1/2 transform -translate-y-1/2 w-6 h-6 text-gray-400"
+                                className="w-5 h-5 text-ruware-kiln-400 absolute left-3.5 top-1/2 -translate-y-1/2"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
                             >
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                                />
                             </svg>
-                            {searchQuery && (
+                        </div>
+
+                        <select
+                            value={selectedChapter}
+                            onChange={e => setSelectedChapter(Number(e.target.value))}
+                            className="px-4 py-3 border border-ruware-clay-300 rounded-xl bg-white text-ruware-kiln-700 outline-none focus:ring-2 focus:ring-ruware-sky-500"
+                        >
+                            <option value={0}>全部单元 (Unit 1-10)</option>
+                            {chapterOptions.map(([num, title]) => (
+                                <option key={num} value={num}>
+                                    Unit {num}: {title}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                        <div className="flex flex-wrap gap-2">
+                            {levels.map(level => (
                                 <button
-                                    onClick={() => setSearchQuery('')}
-                                    className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                                    key={level}
+                                    onClick={() => setSelectedLevel(level)}
+                                    className={
+                                        selectedLevel === level ? 'btn-pill-active' : 'btn-pill'
+                                    }
                                 >
-                                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                                    </svg>
+                                    {level}
                                 </button>
-                            )}
+                            ))}
                         </div>
+                        <span className="text-sm text-ruware-kiln-500">
+                            当前显示 <strong className="text-ruware-sky-600">{filteredVocabulary.length}</strong> 个词汇
+                        </span>
                     </div>
-
-                    <div className="grid md:grid-cols-2 gap-6">
-                        {/* Level Filter */}
-                        <div>
-                            <label className="block text-sm font-semibold text-gray-700 mb-3">
-                                难度等级
-                            </label>
-                            <div className="flex flex-wrap gap-2">
-                                {levels.map((level) => (
-                                    <button
-                                        key={level}
-                                        onClick={() => setSelectedLevel(level)}
-                                        className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 ${selectedLevel === level
-                                                ? 'bg-gradient-to-r from-primary-600 to-secondary-600 text-white shadow-lg'
-                                                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                                            }`}
-                                    >
-                                        {level}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* Part of Speech Filter */}
-                        <div>
-                            <label className="block text-sm font-semibold text-gray-700 mb-3">
-                                词性
-                            </label>
-                            <div className="flex flex-wrap gap-2">
-                                {partsOfSpeech.map((pos) => (
-                                    <button
-                                        key={pos}
-                                        onClick={() => setSelectedPartOfSpeech(pos)}
-                                        className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 ${selectedPartOfSpeech === pos
-                                                ? 'bg-gradient-to-r from-primary-600 to-secondary-600 text-white shadow-lg'
-                                                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                                            }`}
-                                    >
-                                        {pos === '全部' ? '全部' : pos}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Stats */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                    <div className="bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl p-6 text-white">
-                        <div className="text-3xl font-bold mb-1">{vocabularyData.length}</div>
-                        <div className="text-sm opacity-90">总词汇量</div>
-                    </div>
-                    <div className="bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl p-6 text-white">
-                        <div className="text-3xl font-bold mb-1">156</div>
-                        <div className="text-sm opacity-90">已掌握</div>
-                    </div>
-                    <div className="bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl p-6 text-white">
-                        <div className="text-3xl font-bold mb-1">28</div>
-                        <div className="text-sm opacity-90">本周新学</div>
-                    </div>
-                    <div className="bg-gradient-to-br from-orange-500 to-red-500 rounded-xl p-6 text-white">
-                        <div className="text-3xl font-bold mb-1">45</div>
-                        <div className="text-sm opacity-90">待复习</div>
-                    </div>
-                </div>
-
-                {/* Results Count */}
-                <div className="mb-6">
-                    <p className="text-gray-600">
-                        找到 <span className="font-semibold text-primary-600">{filteredVocabulary.length}</span> 个单词
-                    </p>
                 </div>
 
                 {/* Vocabulary Grid */}
-                {filteredVocabulary.length > 0 ? (
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {loading ? (
+                    <div className="flex justify-center py-16">
+                        <div className="w-12 h-12 border-4 border-ruware-sky-200 border-t-ruware-sky-500 rounded-full animate-spin"></div>
+                    </div>
+                ) : filteredVocabulary.length > 0 ? (
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
                         {filteredVocabulary.map((item, index) => (
-                            <VocabularyCard key={index} {...item} />
+                            <div
+                                key={`${item.chapter}-${item.word}-${index}`}
+                                className="card p-6 hover:shadow-soft-lg transition-all flex flex-col justify-between"
+                            >
+                                <div>
+                                    <div className="flex items-start justify-between gap-2 mb-2">
+                                        <div>
+                                            <h3 className="text-xl font-bold text-ruware-kiln-800">
+                                                {item.word}
+                                            </h3>
+                                            <div className="text-base font-medium text-ruware-sky-700 mt-0.5">
+                                                {item.chinese}
+                                            </div>
+                                        </div>
+                                        <button
+                                            onClick={() => speakWord(item.word)}
+                                            title="朗读单词"
+                                            className="p-2 rounded-lg bg-ruware-sky-50 text-ruware-sky-600 hover:bg-ruware-sky-100 transition-colors"
+                                        >
+                                            🔊
+                                        </button>
+                                    </div>
+
+                                    {item.example && (
+                                        <p className="text-sm text-ruware-kiln-600 mt-3 leading-relaxed bg-ruware-clay-50 p-3 rounded-xl">
+                                            {item.example}
+                                        </p>
+                                    )}
+                                </div>
+
+                                <div className="flex items-center justify-between mt-4 pt-3 border-t border-ruware-clay-200 text-xs text-ruware-kiln-500">
+                                    <span>
+                                        Unit {item.chapter} · {item.chapterTitleCN}
+                                    </span>
+                                    <span className="px-2 py-0.5 rounded bg-ruware-clay-100">
+                                        {item.level}
+                                    </span>
+                                </div>
+                            </div>
                         ))}
                     </div>
                 ) : (
-                    <div className="text-center py-20">
-                        <div className="text-6xl mb-4">🔍</div>
-                        <h3 className="text-2xl font-semibold text-gray-900 mb-2">
-                            未找到匹配的单词
-                        </h3>
-                        <p className="text-gray-600">
-                            请尝试调整搜索条件或筛选选项
-                        </p>
+                    <div className="card p-12 text-center">
+                        <div className="text-4xl mb-3">🔍</div>
+                        <p className="text-ruware-kiln-600 mb-4">没有找到匹配的词汇</p>
+                        <button
+                            onClick={() => {
+                                setSearchQuery('')
+                                setSelectedLevel('全部')
+                                setSelectedChapter(0)
+                            }}
+                            className="btn-secondary text-sm"
+                        >
+                            重置筛选条件
+                        </button>
                     </div>
                 )}
+
+                <div className="mt-10 text-center">
+                    <Link href="/course" className="btn-primary inline-block">
+                        返回课程目录学习课文
+                    </Link>
+                </div>
             </div>
         </div>
     )

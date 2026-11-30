@@ -1,13 +1,13 @@
 ---
 chapter: 9
 title: Ru Ware Culture and Cross-Cultural Communication
-titleCN: Ru Ware Culture and Cross-Cultural Communication (CN)
-description: Learn about Ru Ware Culture and Cross-Cultural Communication
-level: 初级
-duration: 6-8 hours
+titleCN: 汝瓷文化与跨文化交流
+description: 汝瓷文化与跨文化交流，提升文化传播能力
+level: 高级
+duration: 5周
 lessons: 10
-color: from-cyan-500 to-blue-500
-icon: 🏺
+color: from-violet-500 to-purple-500
+icon: 🤝
 ---
 # Unit 9: Ru Ware Culture and Cross-Cultural Communication
 

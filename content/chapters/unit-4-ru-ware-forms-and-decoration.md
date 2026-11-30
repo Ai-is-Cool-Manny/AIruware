@@ -1,13 +1,13 @@
 ---
 chapter: 4
 title: Ru Ware Forms and Decoration
-titleCN: Ru Ware Forms and Decoration (CN)
-description: Learn about Ru Ware Forms and Decoration
-level: 初级
-duration: 6-8 hours
+titleCN: 汝瓷造型与装饰
+description: 探索汝瓷的造型与装饰艺术，了解器型设计的美学原则
+level: 中级
+duration: 5周
 lessons: 10
-color: from-cyan-500 to-blue-500
-icon: 🏺
+color: from-purple-500 to-pink-500
+icon: ✨
 ---
 # Unit 4: Ru Ware Forms and Decoration
 

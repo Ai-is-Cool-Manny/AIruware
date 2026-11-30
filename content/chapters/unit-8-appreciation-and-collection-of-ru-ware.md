@@ -1,13 +1,13 @@
 ---
 chapter: 8
 title: Appreciation and Collection of Ru Ware
-titleCN: Appreciation and Collection of Ru Ware (CN)
-description: Learn about Appreciation and Collection of Ru Ware
-level: 初级
-duration: 6-8 hours
+titleCN: 汝瓷鉴赏与收藏
+description: 汝瓷鉴赏与收藏知识，学习艺术品评价的专业术语
+level: 高级
+duration: 5周
 lessons: 10
-color: from-cyan-500 to-blue-500
-icon: 🏺
+color: from-teal-500 to-green-500
+icon: 🔍
 ---
 # Unit 8: Appreciation and Collection of Ru Ware
 

@@ -1,5 +1,8 @@
-import { getChapterBySlug, getAdjacentChapters } from '@/lib/content'
-import { marked } from 'marked'
+import {
+    getChapterBySlug,
+    getAdjacentChapters,
+    renderMarkdownWithIds,
+} from '@/lib/content'
 import { NextResponse } from 'next/server'
 
 export async function GET(
@@ -14,13 +17,20 @@ export async function GET(
             return NextResponse.json({ error: 'Chapter not found' }, { status: 404 })
         }
 
-        const htmlContent = await marked.parse(chapter.content)
+        const htmlContent = await renderMarkdownWithIds(chapter.content)
+        const structuredSections = await Promise.all(
+            chapter.structuredSections.map(async sec => ({
+                ...sec,
+                htmlContent: await renderMarkdownWithIds(sec.fullMarkdown),
+            }))
+        )
         const adjacent = getAdjacentChapters(chapter.frontmatter.chapter)
 
         return NextResponse.json({
             ...chapter,
             htmlContent,
-            adjacent
+            structuredSections,
+            adjacent,
         })
     } catch (error) {
         console.error('Error fetching chapter:', error)

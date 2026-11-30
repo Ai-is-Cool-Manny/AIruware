@@ -53,11 +53,18 @@ export default function ExercisesPage() {
             })
     }, [])
 
-    const currentExercise = exercises[currentIndex]
-
     const filteredExercises = selectedChapter
         ? exercises.filter(ex => ex.chapterId === selectedChapter)
         : exercises
+
+    const currentExercise = filteredExercises[currentIndex]
+
+    useEffect(() => {
+        setCurrentIndex(0)
+        setSelectedAnswer(null)
+        setMatchingAnswers({})
+        setShowExplanation(false)
+    }, [selectedChapter])
 
     const handleMultipleChoiceAnswer = (optionId: string) => {
         if (showExplanation) return

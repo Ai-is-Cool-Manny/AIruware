@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
 
         // Call OpenAI API
         const completion = await openai.chat.completions.create({
-            model: 'gpt-4',
+            model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
             messages: [
                 {
                     role: 'system',

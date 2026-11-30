@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 
 interface QuizQuestion {
@@ -11,6 +11,17 @@ interface QuizQuestion {
     explanation: string
 }
 
+interface RawExercise {
+    id: number
+    chapterId: number
+    type: 'multiple-choice' | 'matching'
+    question: string
+    questionCN: string
+    options?: { id: string; text: string; correct: boolean }[]
+    explanation: string
+    explanationCN: string
+}
+
 export default function PracticePage() {
     const [selectedExercise, setSelectedExercise] = useState<string | null>(null)
     const [currentQuestion, setCurrentQuestion] = useState(0)
@@ -18,39 +29,69 @@ export default function PracticePage() {
     const [showResult, setShowResult] = useState(false)
     const [score, setScore] = useState(0)
     const [quizCompleted, setQuizCompleted] = useState(false)
+    const [bankQuestions, setBankQuestions] = useState<QuizQuestion[]>([])
+    const [totalBankCount, setTotalBankCount] = useState(0)
+    const [completedCount, setCompletedCount] = useState(0)
+
+    useEffect(() => {
+        const savedCount = localStorage.getItem('ruware_practice_completed')
+        if (savedCount) {
+            setCompletedCount(parseInt(savedCount, 10) || 0)
+        }
+        fetch('/data/questions.json')
+            .then(res => res.json())
+            .then(data => {
+                const all: RawExercise[] = data.exercises || []
+                setTotalBankCount(all.length)
+                const mcQuestions: QuizQuestion[] = all
+                    .filter(ex => ex.type === 'multiple-choice' && ex.options && ex.options.length > 0)
+                    .map(ex => ({
+                        id: ex.id,
+                        question: `${ex.question}${ex.questionCN ? ` (${ex.questionCN})` : ''}`,
+                        options: ex.options!.map(o => o.text),
+                        correctAnswer: Math.max(0, ex.options!.findIndex(o => o.correct)),
+                        explanation: ex.explanationCN || ex.explanation,
+                    }))
+                setBankQuestions(mcQuestions)
+            })
+            .catch(() => {})
+    }, [])
 
     const exercises = [
         {
             id: 'ruware',
-            title: '汝瓷英语练习',
-            description: '专业汝瓷词汇与文化练习',
+            title: '汝瓷英语综合测验',
+            description: '覆盖全书核心文化与工艺选择题',
             icon: '🏺',
-            questions: 10,
+            questions: bankQuestions.length || 4,
         },
         {
             id: 'vocabulary',
-            title: '词汇选择',
-            description: '测试您的词汇掌握程度',
+            title: '专业词汇与配对',
+            description: '前往互动题库（含连线配对题）',
             icon: '📚',
-            questions: 10,
+            questions: totalBankCount || 10,
+            href: '/practice/exercises',
         },
         {
             id: 'grammar',
-            title: '语法练习',
-            description: '强化语法知识点',
+            title: '分单元语法与阅读',
+            description: '进入课程按单元学习语法要点',
             icon: '✍️',
-            questions: 8,
+            questions: 10,
+            href: '/course',
         },
         {
-            id: 'reading',
-            title: '阅读理解',
-            description: '增强阅读能力',
-            icon: '📖',
-            questions: 5,
+            id: 'ai',
+            title: 'AI 句型润色训练',
+            description: '使用 AI 助教实时批改英语表达',
+            icon: '🤖',
+            questions: 1,
+            href: '/assistant',
         },
     ]
 
-    const quizQuestions: QuizQuestion[] = [
+    const fallbackQuestions: QuizQuestion[] = [
         {
             id: 1,
             question: 'Ru Ware is one of the _____ great kilns of the Song Dynasty.',
@@ -81,6 +122,8 @@ export default function PracticePage() {
         },
     ]
 
+    const quizQuestions = bankQuestions.length > 0 ? bankQuestions : fallbackQuestions
+
     const handleAnswerSelect = (answerIndex: number) => {
         if (!showResult) {
             setSelectedAnswer(answerIndex)
@@ -102,6 +145,9 @@ export default function PracticePage() {
             setSelectedAnswer(null)
             setShowResult(false)
         } else {
+            const nextCount = completedCount + quizQuestions.length
+            setCompletedCount(nextCount)
+            localStorage.setItem('ruware_practice_completed', String(nextCount))
             setQuizCompleted(true)
         }
     }
@@ -306,20 +352,20 @@ export default function PracticePage() {
                 <div className="container-custom">
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                         <div className="card-warm p-5 text-center">
-                            <div className="text-2xl font-bold text-ruware-sky-600">156</div>
-                            <div className="text-sm text-ruware-kiln-600">已完成练习</div>
+                            <div className="text-2xl font-bold text-ruware-sky-600">{completedCount}</div>
+                            <div className="text-sm text-ruware-kiln-600">已完成练习题</div>
                         </div>
                         <div className="card-warm p-5 text-center">
-                            <div className="text-2xl font-bold text-green-600">89%</div>
-                            <div className="text-sm text-ruware-kiln-600">平均正确率</div>
+                            <div className="text-2xl font-bold text-green-600">{totalBankCount || 10}</div>
+                            <div className="text-sm text-ruware-kiln-600">题库总题数</div>
                         </div>
                         <div className="card-warm p-5 text-center">
-                            <div className="text-2xl font-bold text-purple-600">12</div>
-                            <div className="text-sm text-ruware-kiln-600">连续学习天数</div>
+                            <div className="text-2xl font-bold text-purple-600">10</div>
+                            <div className="text-sm text-ruware-kiln-600">覆盖课程单元</div>
                         </div>
                         <div className="card-warm p-5 text-center">
-                            <div className="text-2xl font-bold text-orange-600">45</div>
-                            <div className="text-sm text-ruware-kiln-600">本周练习题</div>
+                            <div className="text-2xl font-bold text-orange-600">{bankQuestions.length || 4}</div>
+                            <div className="text-sm text-ruware-kiln-600">在线选择题</div>
                         </div>
                     </div>
                 </div>
@@ -330,26 +376,47 @@ export default function PracticePage() {
                 <div className="container-custom">
                     <h2 className="text-xl font-bold text-ruware-kiln-800 mb-6">选择练习类型</h2>
                     <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {exercises.map((exercise) => (
-                            <button
-                                key={exercise.id}
-                                onClick={() => setSelectedExercise(exercise.id)}
-                                className="card card-hover p-8 text-center group cursor-pointer"
-                            >
-                                <div className="w-16 h-16 bg-ruware-sky-100 rounded-2xl flex items-center justify-center text-4xl mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
-                                    {exercise.icon}
-                                </div>
-                                <h3 className="text-lg font-bold text-ruware-kiln-800 mb-2">
-                                    {exercise.title}
-                                </h3>
-                                <p className="text-ruware-kiln-600 text-sm mb-4">
-                                    {exercise.description}
-                                </p>
-                                <div className="text-xs text-ruware-kiln-500">
-                                    {exercise.questions} 道练习题
-                                </div>
-                            </button>
-                        ))}
+                        {exercises.map((exercise) =>
+                            exercise.href ? (
+                                <Link
+                                    key={exercise.id}
+                                    href={exercise.href}
+                                    className="card card-hover p-8 text-center group cursor-pointer block"
+                                >
+                                    <div className="w-16 h-16 bg-ruware-sky-100 rounded-2xl flex items-center justify-center text-4xl mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                                        {exercise.icon}
+                                    </div>
+                                    <h3 className="text-lg font-bold text-ruware-kiln-800 mb-2">
+                                        {exercise.title}
+                                    </h3>
+                                    <p className="text-ruware-kiln-600 text-sm mb-4">
+                                        {exercise.description}
+                                    </p>
+                                    <div className="text-xs text-ruware-sky-600 font-medium">
+                                        前往学习 →
+                                    </div>
+                                </Link>
+                            ) : (
+                                <button
+                                    key={exercise.id}
+                                    onClick={() => setSelectedExercise(exercise.id)}
+                                    className="card card-hover p-8 text-center group cursor-pointer"
+                                >
+                                    <div className="w-16 h-16 bg-ruware-sky-100 rounded-2xl flex items-center justify-center text-4xl mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                                        {exercise.icon}
+                                    </div>
+                                    <h3 className="text-lg font-bold text-ruware-kiln-800 mb-2">
+                                        {exercise.title}
+                                    </h3>
+                                    <p className="text-ruware-kiln-600 text-sm mb-4">
+                                        {exercise.description}
+                                    </p>
+                                    <div className="text-xs text-ruware-kiln-500">
+                                        {exercise.questions} 道练习题
+                                    </div>
+                                </button>
+                            )
+                        )}
                     </div>
 
                     {/* Daily Challenge */}
@@ -360,13 +427,16 @@ export default function PracticePage() {
                                     🏆 每日挑战
                                 </div>
                                 <h2 className="text-2xl font-bold mb-2">
-                                    完成今日挑战，赢取奖励积分
+                                    完成今日挑战，检验汝瓷英语掌握度
                                 </h2>
                                 <p className="opacity-90">
-                                    每天完成挑战可获得额外积分和成就徽章
+                                    立即开始综合测验或前往互动题库完成配对练习
                                 </p>
                             </div>
-                            <button className="bg-white text-ruware-sky-600 px-8 py-4 rounded-xl font-semibold hover:bg-ruware-clay-100 transition-colors duration-200 shadow-lg whitespace-nowrap">
+                            <button
+                                onClick={() => setSelectedExercise('ruware')}
+                                className="bg-white text-ruware-sky-600 px-8 py-4 rounded-xl font-semibold hover:bg-ruware-clay-100 transition-colors duration-200 shadow-lg whitespace-nowrap cursor-pointer"
+                            >
                                 接受挑战
                             </button>
                         </div>
