@@ -16,6 +16,15 @@ export interface ChapterFrontmatter {
     icon?: string
 }
 
+export interface ChapterSection {
+    id: string
+    title: string
+    level: number // h2 = 2, h3 = 3, etc.
+    content: string
+    startLine: number
+    endLine: number
+}
+
 export interface Chapter {
     slug: string
     frontmatter: ChapterFrontmatter
@@ -23,6 +32,78 @@ export interface Chapter {
 
 export interface ChapterWithContent extends Chapter {
     content: string
+    sections: ChapterSection[]
+}
+
+/**
+ * Parse markdown content into sections based on headings
+ */
+function parseMarkdownSections(content: string): ChapterSection[] {
+    const lines = content.split('\n')
+    const sections: ChapterSection[] = []
+    let currentSectionData: ChapterSection | null = null
+    let contentBuffer: string[] = []
+
+    for (let index = 0; index < lines.length; index++) {
+        const line = lines[index]
+        // Match h2 or h3 headings
+        const h2Match = line.match(/^## (.+)$/)
+        const h3Match = line.match(/^### (.+)$/)
+
+        if (h2Match || h3Match) {
+            // Save previous section if exists
+            if (currentSectionData !== null) {
+                const updatedSection: ChapterSection = {
+                    ...currentSectionData,
+                    content: contentBuffer.join('\n').trim(),
+                    endLine: index - 1
+                }
+                sections.push(updatedSection)
+            }
+
+            const title = h2Match ? h2Match[1] : (h3Match ? h3Match[1] : '')
+            const level = h2Match ? 2 : 3
+            const id = title
+                .toLowerCase()
+                .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, '-')
+                .replace(/^-|-$/g, '')
+
+            currentSectionData = {
+                id,
+                title,
+                level,
+                content: '',
+                startLine: index,
+                endLine: index
+            }
+            contentBuffer = []
+        } else if (currentSectionData !== null) {
+            contentBuffer.push(line)
+        }
+    }
+
+    // Don't forget the last section
+    if (currentSectionData !== null) {
+        const finalSection: ChapterSection = {
+            ...currentSectionData,
+            content: contentBuffer.join('\n').trim(),
+            endLine: lines.length - 1
+        }
+        sections.push(finalSection)
+    }
+
+    return sections
+}
+
+/**
+ * Extract main parts (Part 1, Part 2, etc.) from sections
+ */
+export function getChapterParts(sections: ChapterSection[]): ChapterSection[] {
+    return sections.filter(section =>
+        section.level === 2 &&
+        (section.title.toLowerCase().startsWith('part ') ||
+            section.title.match(/^Part \d+/i))
+    )
 }
 
 /**
@@ -65,7 +146,7 @@ export function getAllChapters(): Chapter[] {
 
 /**
  * Get a specific chapter by its slug
- * Returns the chapter with full markdown content
+ * Returns the chapter with full markdown content and parsed sections
  * @param slug - The slug of the chapter (filename without .md extension)
  */
 export function getChapterBySlug(slug: string): ChapterWithContent | null {
@@ -82,11 +163,13 @@ export function getChapterBySlug(slug: string): ChapterWithContent | null {
 
         // Parse frontmatter and content
         const { data, content } = matter(fileContents)
+        const sections = parseMarkdownSections(content)
 
         return {
             slug,
             frontmatter: data as ChapterFrontmatter,
-            content
+            content,
+            sections
         }
     } catch (error) {
         console.error(`Error reading chapter ${slug}:`, error)
@@ -157,4 +240,31 @@ export function searchChapters(query: string): Chapter[] {
 
         return titleMatch || titleCNMatch || descMatch
     })
+}
+
+/**
+ * Generate a summary from chapter content
+ * Returns the first few paragraphs or learning objectives
+ */
+export function generateChapterSummary(content: string, maxLength: number = 500): string {
+    // Try to find learning objectives section
+    const objectivesMatch = content.match(/## Learning Objectives[\s\S]*?(?=\n## |\n---|\n\*\*Time)/i)
+    if (objectivesMatch) {
+        const objectives = objectivesMatch[0]
+            .replace(/## Learning Objectives\s*/i, '')
+            .replace(/By the end of this unit, you will be able to:/i, '')
+            .trim()
+        if (objectives.length > 0) {
+            return objectives.slice(0, maxLength)
+        }
+    }
+
+    // Fallback: return first paragraphs
+    const paragraphs = content
+        .split('\n\n')
+        .filter(p => p.trim() && !p.startsWith('#') && !p.startsWith('-'))
+        .slice(0, 3)
+        .join('\n\n')
+
+    return paragraphs.slice(0, maxLength)
 }

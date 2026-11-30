@@ -1,42 +1,365 @@
+/* Google Fonts Import - Must be at the very top */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --border: 214.3 31.8% 91.4%;
+    --background: 30 20% 98%;
+    --foreground: 220 13% 18%;
+    --border: 30 15% 90%;
+
+    /* 汝瓷主题色变量 */
+    --ruware-sky: 182 28% 52%;
+    --ruware-clay: 35 30% 90%;
+    --ruware-kiln: 215 14% 34%;
+    --ruware-gold: 42 52% 58%;
   }
 
   * {
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-gradient-to-br from-blue-50 via-white to-purple-50 text-foreground;
+    @apply bg-ruware-clay-100 text-ruware-kiln-700;
     font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* 改进的排版样式 */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display text-ruware-kiln-800;
+  }
+
+  /* 阅读模式专用样式 */
+  .prose-ruware {
+    @apply text-ruware-kiln-700 leading-relaxed;
+  }
+
+  .prose-ruware h1 {
+    @apply text-3xl font-bold text-ruware-kiln-800 mb-6 mt-8;
+  }
+
+  .prose-ruware h2 {
+    @apply text-2xl font-bold text-ruware-kiln-800 mb-4 mt-8 pb-2 border-b border-ruware-sky-200;
+  }
+
+  .prose-ruware h3 {
+    @apply text-xl font-semibold text-ruware-kiln-700 mb-3 mt-6;
+  }
+
+  .prose-ruware h4 {
+    @apply text-lg font-semibold text-ruware-kiln-700 mb-2 mt-4;
+  }
+
+  .prose-ruware p {
+    @apply mb-4 text-base leading-7;
+  }
+
+  .prose-ruware ul,
+  .prose-ruware ol {
+    @apply mb-4 ml-6;
+  }
+
+  .prose-ruware li {
+    @apply mb-2 leading-7;
+  }
+
+  .prose-ruware ul li {
+    @apply list-disc;
+  }
+
+  .prose-ruware ol li {
+    @apply list-decimal;
+  }
+
+  .prose-ruware strong {
+    @apply font-semibold text-ruware-kiln-800;
+  }
+
+  .prose-ruware blockquote {
+    @apply border-l-4 border-ruware-sky-400 pl-4 py-2 my-4 bg-ruware-sky-50 rounded-r-lg italic;
+  }
+
+  .prose-ruware code {
+    @apply bg-ruware-clay-200 text-ruware-sky-700 px-1.5 py-0.5 rounded text-sm font-mono;
+  }
+
+  .prose-ruware pre {
+    @apply bg-ruware-kiln-800 text-gray-100 p-4 rounded-xl overflow-x-auto my-4;
+  }
+
+  .prose-ruware pre code {
+    @apply bg-transparent text-gray-100 p-0;
+  }
+
+  .prose-ruware table {
+    @apply w-full border-collapse my-4 text-sm;
+  }
+
+  .prose-ruware th {
+    @apply bg-ruware-sky-100 text-ruware-kiln-800 font-semibold text-left p-3 border border-ruware-sky-200;
+  }
+
+  .prose-ruware td {
+    @apply p-3 border border-ruware-clay-300;
+  }
+
+  .prose-ruware tr:hover td {
+    @apply bg-ruware-sky-50;
+  }
+
+  .prose-ruware a {
+    @apply text-ruware-sky-600 hover:text-ruware-sky-700 underline underline-offset-2;
+  }
+
+  .prose-ruware hr {
+    @apply my-8 border-ruware-clay-300;
+  }
+
+  .prose-ruware img {
+    @apply rounded-xl shadow-soft my-4;
   }
 }
 
 @layer components {
+
+  /* 容器 */
   .container-custom {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
+  .container-narrow {
+    @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-reading {
+    @apply max-w-3xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* 主按钮 - 天青色填充 */
   .btn-primary {
-    @apply bg-gradient-to-r from-primary-600 to-primary-700 text-white px-6 py-3 rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200;
+    @apply bg-ruware-sky-500 text-white px-6 py-3 rounded-xl font-semibold shadow-soft hover:bg-ruware-sky-600 hover:shadow-soft-lg transform hover:-translate-y-0.5 transition-all duration-200;
   }
 
+  /* 次按钮 - 透明边框 */
   .btn-secondary {
-    @apply bg-white text-primary-700 px-6 py-3 rounded-lg font-semibold border-2 border-primary-200 hover:border-primary-400 hover:bg-primary-50 transition-all duration-200;
+    @apply bg-white text-ruware-sky-600 px-6 py-3 rounded-xl font-semibold border-2 border-ruware-sky-200 hover:border-ruware-sky-400 hover:bg-ruware-sky-50 transition-all duration-200;
   }
 
+  /* 胶囊标签按钮 */
+  .btn-pill {
+    @apply bg-ruware-clay-200 text-ruware-kiln-600 px-4 py-2 rounded-full font-medium text-sm hover:bg-ruware-clay-300 transition-all duration-200;
+  }
+
+  .btn-pill-active {
+    @apply bg-ruware-sky-500 text-white px-4 py-2 rounded-full font-medium text-sm shadow-soft;
+  }
+
+  /* 卡片样式 */
   .card {
-    @apply bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden;
+    @apply bg-white rounded-3xl shadow-soft transition-all duration-300 overflow-hidden;
   }
 
   .card-hover {
-    @apply transform hover:-translate-y-1 transition-all duration-300;
+    @apply hover:shadow-soft-lg hover:-translate-y-1 transition-all duration-300;
+  }
+
+  .card-interactive {
+    @apply bg-white rounded-3xl shadow-soft hover:shadow-soft-lg transform hover:-translate-y-1 transition-all duration-300 cursor-pointer;
+  }
+
+  /* 瓷土色背景卡片 */
+  .card-warm {
+    @apply bg-ruware-clay-100 rounded-3xl border border-ruware-clay-200;
+  }
+
+  /* 选项卡样式 */
+  .tab-item {
+    @apply px-5 py-3 text-sm font-medium text-ruware-kiln-500 hover:text-ruware-sky-600 border-b-2 border-transparent hover:border-ruware-sky-300 transition-all duration-200;
+  }
+
+  .tab-item-active {
+    @apply px-5 py-3 text-sm font-medium text-ruware-sky-600 border-b-2 border-ruware-sky-500 bg-ruware-sky-50;
+  }
+
+  /* 侧边栏目录项 */
+  .toc-item {
+    @apply flex items-center gap-3 px-4 py-3 text-sm text-ruware-kiln-600 rounded-xl hover:bg-ruware-sky-50 hover:text-ruware-sky-700 transition-all duration-200 cursor-pointer;
+  }
+
+  .toc-item-active {
+    @apply flex items-center gap-3 px-4 py-3 text-sm font-medium text-ruware-sky-700 bg-ruware-sky-100 rounded-xl;
+  }
+
+  /* 进度条 */
+  .progress-bar {
+    @apply h-2 bg-ruware-clay-200 rounded-full overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-ruware-sky-400 to-ruware-sky-500 rounded-full transition-all duration-500;
+  }
+
+  /* 难度标签 */
+  .level-badge {
+    @apply px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .level-beginner {
+    @apply bg-green-100 text-green-700 border border-green-200;
+  }
+
+  .level-intermediate {
+    @apply bg-blue-100 text-blue-700 border border-blue-200;
+  }
+
+  .level-advanced {
+    @apply bg-purple-100 text-purple-700 border border-purple-200;
+  }
+
+  /* 模式选项卡图标 */
+  .mode-tab {
+    @apply flex flex-col items-center gap-1 px-4 py-3 rounded-xl text-ruware-kiln-500 hover:bg-ruware-clay-100 transition-all duration-200 cursor-pointer min-w-[80px];
+  }
+
+  .mode-tab-active {
+    @apply flex flex-col items-center gap-1 px-4 py-3 rounded-xl text-ruware-sky-600 bg-ruware-sky-50 font-medium border-2 border-ruware-sky-200;
+  }
+
+  /* 章节导航卡片 */
+  .chapter-nav-card {
+    @apply block p-4 rounded-2xl border-2 border-ruware-clay-200 hover:border-ruware-sky-300 hover:bg-ruware-sky-50 transition-all duration-200;
+  }
+
+  /* 课程章节卡片 */
+  .unit-card {
+    @apply bg-white rounded-3xl shadow-soft overflow-hidden hover:shadow-soft-lg transform hover:-translate-y-1 transition-all duration-300;
+  }
+
+  .unit-card-header {
+    @apply p-6 text-white relative overflow-hidden;
+  }
+
+  .unit-card-body {
+    @apply p-6;
+  }
+
+  /* 学习工具卡片 */
+  .tool-card {
+    @apply block p-4 bg-white rounded-2xl hover:shadow-soft transition-all duration-200 border border-ruware-clay-200 hover:border-ruware-sky-200;
+  }
+
+  /* 复选框样式 */
+  .checkbox-custom {
+    @apply w-5 h-5 rounded border-2 border-ruware-clay-300 flex items-center justify-center transition-all duration-200 cursor-pointer hover:border-ruware-sky-400;
+  }
+
+  .checkbox-custom-checked {
+    @apply w-5 h-5 rounded bg-ruware-sky-500 border-2 border-ruware-sky-500 flex items-center justify-center;
+  }
+
+  /* 浮动提示 */
+  .tooltip {
+    @apply absolute z-50 px-3 py-2 text-sm text-white bg-ruware-kiln-700 rounded-lg shadow-lg opacity-0 invisible transition-all duration-200;
+  }
+
+  /* Hero 区域有机背景 */
+  .hero-organic-bg {
+    background-image:
+      radial-gradient(ellipse at 30% 20%, rgba(126, 182, 184, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 80%, rgba(232, 222, 209, 0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(95, 168, 170, 0.1) 0%, transparent 70%);
+  }
+
+  /* 开片纹理背景 */
+  .crackle-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 50 L30 45 L50 60 L70 40 L100 55' stroke='%23d4e6e7' stroke-width='0.5' fill='none'/%3E%3Cpath d='M20 0 L25 30 L15 60 L30 100' stroke='%23d4e6e7' stroke-width='0.5' fill='none'/%3E%3Cpath d='M80 0 L75 40 L85 70 L70 100' stroke='%23d4e6e7' stroke-width='0.5' fill='none'/%3E%3C/svg%3E");
+    background-size: 100px 100px;
+  }
+}
+
+@layer utilities {
+
+  /* 文本渐变 */
+  .text-gradient-ruware {
+    @apply bg-gradient-to-r from-ruware-sky-600 to-ruware-sky-400 bg-clip-text text-transparent;
+  }
+
+  /* 淡入动画 */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  /* 滚动条样式 */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #b8d5d6 transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #b8d5d6;
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: #9cc4c5;
+  }
+
+  /* 隐藏滚动条 */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Keyframes - Must be outside @layer */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

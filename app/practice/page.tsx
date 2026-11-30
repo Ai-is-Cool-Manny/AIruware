@@ -25,15 +25,13 @@ export default function PracticePage() {
             title: '汝瓷英语练习',
             description: '专业汝瓷词汇与文化练习',
             icon: '🏺',
-            color: 'from-cyan-500 to-blue-500',
-            link: '/practice/exercises',
+            questions: 10,
         },
         {
             id: 'vocabulary',
             title: '词汇选择',
             description: '测试您的词汇掌握程度',
             icon: '📚',
-            color: 'from-blue-500 to-cyan-500',
             questions: 10,
         },
         {
@@ -41,46 +39,45 @@ export default function PracticePage() {
             title: '语法练习',
             description: '强化语法知识点',
             icon: '✍️',
-            color: 'from-purple-500 to-pink-500',
-        },
-        {
-            id: 'listening',
-            title: '听力理解',
-            description: '提升听力技能',
-            icon: '👂',
-            color: 'from-green-500 to-emerald-500',
+            questions: 8,
         },
         {
             id: 'reading',
             title: '阅读理解',
             description: '增强阅读能力',
             icon: '📖',
-            color: 'from-orange-500 to-red-500',
+            questions: 5,
         },
     ]
-
 
     const quizQuestions: QuizQuestion[] = [
         {
             id: 1,
-            question: 'The company decided to _____ a new marketing strategy.',
-            options: ['implement', 'imply', 'implicate', 'implicit'],
-            correctAnswer: 0,
-            explanation: '"implement" 意为"实施、执行"，符合句意。',
+            question: 'Ru Ware is one of the _____ great kilns of the Song Dynasty.',
+            options: ['three', 'four', 'five', 'six'],
+            correctAnswer: 2,
+            explanation: '宋代五大名窑：汝、官、哥、钧、定。',
         },
         {
             id: 2,
-            question: 'She spoke _____ about her achievements.',
-            options: ['modest', 'modestly', 'modesty', 'modernly'],
-            correctAnswer: 1,
-            explanation: '需要副词修饰动词 "spoke"，所以选择 "modestly"。',
+            question: 'The characteristic glaze color of Ru Ware is described as _____.',
+            options: ['sky-blue', 'jade-green', 'ivory-white', 'deep-purple'],
+            correctAnswer: 0,
+            explanation: '汝瓷以"天青色"（sky-blue）釉色著称，形容为"雨过天青云破处"。',
         },
         {
             id: 3,
-            question: 'The research provides _____ evidence for the theory.',
-            options: ['compelling', 'compelled', 'compel', 'compulsion'],
+            question: 'The special ingredient added to Ru Ware glaze was _____.',
+            options: ['gold', 'silver', 'agate', 'jade'],
+            correctAnswer: 2,
+            explanation: '汝瓷釉料中加入了玛瑙（agate），使釉面更加温润。',
+        },
+        {
+            id: 4,
+            question: 'The crackle patterns on Ru Ware are also called _____.',
+            options: ['ice crackle', 'fire lines', 'water marks', 'wind traces'],
             correctAnswer: 0,
-            explanation: '"compelling" 作形容词，意为"令人信服的"，修饰名词 "evidence"。',
+            explanation: '汝瓷表面的开片纹理被称为"冰裂纹"（ice crackle）。',
         },
     ]
 
@@ -121,20 +118,20 @@ export default function PracticePage() {
     if (quizCompleted) {
         const percentage = Math.round((score / quizQuestions.length) * 100)
         return (
-            <div className="py-12">
+            <div className="min-h-screen bg-ruware-clay-100 py-12">
                 <div className="container-custom">
                     <div className="max-w-2xl mx-auto">
                         <div className="card p-12 text-center">
                             <div className="text-6xl mb-6">
                                 {percentage >= 80 ? '🎉' : percentage >= 60 ? '👍' : '💪'}
                             </div>
-                            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+                            <h2 className="text-3xl font-bold text-ruware-kiln-800 mb-4">
                                 练习完成！
                             </h2>
-                            <div className="text-6xl font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent mb-6">
+                            <div className="text-6xl font-bold text-gradient-ruware mb-6">
                                 {percentage}%
                             </div>
-                            <p className="text-xl text-gray-600 mb-8">
+                            <p className="text-xl text-ruware-kiln-600 mb-8">
                                 您答对了 {score} / {quizQuestions.length} 题
                             </p>
                             <div className="space-y-3">
@@ -168,22 +165,22 @@ export default function PracticePage() {
         const question = quizQuestions[currentQuestion]
 
         return (
-            <div className="py-12">
+            <div className="min-h-screen bg-ruware-clay-100 py-12">
                 <div className="container-custom">
                     <div className="max-w-3xl mx-auto">
                         {/* Progress Bar */}
                         <div className="mb-8">
                             <div className="flex justify-between items-center mb-2">
-                                <span className="text-sm font-semibold text-gray-700">
+                                <span className="text-sm font-semibold text-ruware-kiln-700">
                                     问题 {currentQuestion + 1} / {quizQuestions.length}
                                 </span>
-                                <span className="text-sm font-semibold text-primary-600">
+                                <span className="text-sm font-semibold text-ruware-sky-600">
                                     得分: {score}
                                 </span>
                             </div>
-                            <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className="progress-bar">
                                 <div
-                                    className="bg-gradient-to-r from-primary-500 to-secondary-500 h-2 rounded-full transition-all duration-300"
+                                    className="progress-fill"
                                     style={{ width: `${((currentQuestion + 1) / quizQuestions.length) * 100}%` }}
                                 ></div>
                             </div>
@@ -191,7 +188,7 @@ export default function PracticePage() {
 
                         {/* Question Card */}
                         <div className="card p-8 mb-6">
-                            <h2 className="text-2xl font-bold text-gray-900 mb-8">
+                            <h2 className="text-2xl font-bold text-ruware-kiln-800 mb-8">
                                 {question.question}
                             </h2>
 
@@ -212,12 +209,12 @@ export default function PracticePage() {
                                                 : showIncorrect
                                                     ? 'border-red-500 bg-red-50'
                                                     : isSelected
-                                                        ? 'border-primary-500 bg-primary-50'
-                                                        : 'border-gray-200 hover:border-primary-300 hover:bg-gray-50'
+                                                        ? 'border-ruware-sky-500 bg-ruware-sky-50'
+                                                        : 'border-ruware-clay-200 hover:border-ruware-sky-300 hover:bg-ruware-clay-50'
                                                 } ${showResult ? 'cursor-not-allowed' : 'cursor-pointer'}`}
                                         >
                                             <div className="flex items-center justify-between">
-                                                <span className="font-medium text-gray-900">{option}</span>
+                                                <span className="font-medium text-ruware-kiln-800">{option}</span>
                                                 {showCorrect && (
                                                     <svg className="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -235,7 +232,7 @@ export default function PracticePage() {
                             </div>
 
                             {showResult && (
-                                <div className={`mt-6 p-4 rounded-lg ${selectedAnswer === question.correctAnswer
+                                <div className={`mt-6 p-4 rounded-xl ${selectedAnswer === question.correctAnswer
                                     ? 'bg-green-50 border-2 border-green-200'
                                     : 'bg-red-50 border-2 border-red-200'
                                     }`}>
@@ -245,7 +242,7 @@ export default function PracticePage() {
                                         }`}>
                                         {selectedAnswer === question.correctAnswer ? '✓ 回答正确！' : '✗ 回答错误'}
                                     </p>
-                                    <p className="text-gray-700">{question.explanation}</p>
+                                    <p className="text-ruware-kiln-700">{question.explanation}</p>
                                 </div>
                             )}
                         </div>
@@ -263,7 +260,7 @@ export default function PracticePage() {
                                     onClick={handleSubmitAnswer}
                                     disabled={selectedAnswer === null}
                                     className={`flex-1 ${selectedAnswer === null
-                                        ? 'bg-gray-300 text-gray-500 cursor-not-allowed px-6 py-3 rounded-lg font-semibold'
+                                        ? 'bg-ruware-clay-300 text-ruware-kiln-500 cursor-not-allowed px-6 py-3 rounded-xl font-semibold'
                                         : 'btn-primary'
                                         }`}
                                 >
@@ -285,105 +282,97 @@ export default function PracticePage() {
     }
 
     return (
-        <div className="py-12">
-            <div className="container-custom">
-                {/* Header */}
-                <div className="text-center mb-12">
-                    <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-                        互动练习
-                    </h1>
-                    <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                        通过多样化的练习形式，巩固所学知识，提升英语能力
-                    </p>
-                </div>
-
-                {/* Stats */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-                    <div className="card p-6 text-center">
-                        <div className="text-3xl font-bold text-primary-600 mb-1">156</div>
-                        <div className="text-sm text-gray-600">已完成练习</div>
-                    </div>
-                    <div className="card p-6 text-center">
-                        <div className="text-3xl font-bold text-green-600 mb-1">89%</div>
-                        <div className="text-sm text-gray-600">平均正确率</div>
-                    </div>
-                    <div className="card p-6 text-center">
-                        <div className="text-3xl font-bold text-purple-600 mb-1">12</div>
-                        <div className="text-sm text-gray-600">连续学习天数</div>
-                    </div>
-                    <div className="card p-6 text-center">
-                        <div className="text-3xl font-bold text-orange-600 mb-1">45</div>
-                        <div className="text-sm text-gray-600">本周练习题</div>
+        <div className="min-h-screen bg-ruware-clay-100">
+            {/* Header */}
+            <section className="py-12 bg-white border-b border-ruware-clay-200">
+                <div className="container-custom">
+                    <div className="max-w-3xl">
+                        <div className="inline-flex items-center gap-2 bg-ruware-sky-100 text-ruware-sky-700 px-3 py-1.5 rounded-full text-sm font-medium mb-4">
+                            <span>📝</span>
+                            <span>互动练习</span>
+                        </div>
+                        <h1 className="text-3xl lg:text-4xl font-bold text-ruware-kiln-800 mb-4">
+                            练习中心
+                        </h1>
+                        <p className="text-lg text-ruware-kiln-600">
+                            通过多样化的练习形式，巩固所学知识，提升英语能力
+                        </p>
                     </div>
                 </div>
+            </section>
 
-                {/* Exercise Types */}
-                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {exercises.map((exercise) => {
-                        const CardContent = (
-                            <>
-                                <div className={`w-20 h-20 bg-gradient-to-br ${exercise.color} rounded-2xl flex items-center justify-center text-4xl mx-auto mb-4 transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300`}>
-                                    {exercise.icon}
-                                </div>
-                                <h3 className="text-xl font-bold text-gray-900 mb-2">
-                                    {exercise.title}
-                                </h3>
-                                <p className="text-gray-600 text-sm mb-4">
-                                    {exercise.description}
-                                </p>
-                                <div className="inline-flex items-center text-primary-600 font-semibold text-sm group-hover:translate-x-1 transition-transform duration-200">
-                                    开始练习
-                                    <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                                    </svg>
-                                </div>
-                            </>
-                        )
+            {/* Stats */}
+            <section className="py-8">
+                <div className="container-custom">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div className="card-warm p-5 text-center">
+                            <div className="text-2xl font-bold text-ruware-sky-600">156</div>
+                            <div className="text-sm text-ruware-kiln-600">已完成练习</div>
+                        </div>
+                        <div className="card-warm p-5 text-center">
+                            <div className="text-2xl font-bold text-green-600">89%</div>
+                            <div className="text-sm text-ruware-kiln-600">平均正确率</div>
+                        </div>
+                        <div className="card-warm p-5 text-center">
+                            <div className="text-2xl font-bold text-purple-600">12</div>
+                            <div className="text-sm text-ruware-kiln-600">连续学习天数</div>
+                        </div>
+                        <div className="card-warm p-5 text-center">
+                            <div className="text-2xl font-bold text-orange-600">45</div>
+                            <div className="text-sm text-ruware-kiln-600">本周练习题</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-                        if (exercise.link) {
-                            return (
-                                <Link
-                                    key={exercise.id}
-                                    href={exercise.link}
-                                    className="card card-hover p-8 text-center group cursor-pointer block"
-                                >
-                                    {CardContent}
-                                </Link>
-                            )
-                        }
-
-                        return (
+            {/* Exercise Types */}
+            <section className="py-8 pb-16">
+                <div className="container-custom">
+                    <h2 className="text-xl font-bold text-ruware-kiln-800 mb-6">选择练习类型</h2>
+                    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {exercises.map((exercise) => (
                             <button
                                 key={exercise.id}
                                 onClick={() => setSelectedExercise(exercise.id)}
                                 className="card card-hover p-8 text-center group cursor-pointer"
                             >
-                                {CardContent}
+                                <div className="w-16 h-16 bg-ruware-sky-100 rounded-2xl flex items-center justify-center text-4xl mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                                    {exercise.icon}
+                                </div>
+                                <h3 className="text-lg font-bold text-ruware-kiln-800 mb-2">
+                                    {exercise.title}
+                                </h3>
+                                <p className="text-ruware-kiln-600 text-sm mb-4">
+                                    {exercise.description}
+                                </p>
+                                <div className="text-xs text-ruware-kiln-500">
+                                    {exercise.questions} 道练习题
+                                </div>
                             </button>
-                        )
-                    })}
-                </div>
+                        ))}
+                    </div>
 
-                {/* Daily Challenge */}
-                <div className="mt-12 bg-gradient-to-br from-primary-600 via-purple-600 to-secondary-600 rounded-3xl p-8 text-white">
-                    <div className="flex flex-col md:flex-row items-center justify-between">
-                        <div className="mb-6 md:mb-0">
-                            <div className="inline-block bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold mb-3">
-                                🏆 每日挑战
+                    {/* Daily Challenge */}
+                    <div className="mt-12 card bg-gradient-to-br from-ruware-sky-500 to-ruware-sky-600 p-8 text-white">
+                        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                            <div>
+                                <div className="inline-block bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold mb-3">
+                                    🏆 每日挑战
+                                </div>
+                                <h2 className="text-2xl font-bold mb-2">
+                                    完成今日挑战，赢取奖励积分
+                                </h2>
+                                <p className="opacity-90">
+                                    每天完成挑战可获得额外积分和成就徽章
+                                </p>
                             </div>
-                            <h2 className="text-3xl font-bold mb-2">
-                                完成今日挑战，赢取奖励积分
-                            </h2>
-                            <p className="text-lg opacity-90">
-                                每天完成挑战可获得额外积分和成就徽章
-                            </p>
+                            <button className="bg-white text-ruware-sky-600 px-8 py-4 rounded-xl font-semibold hover:bg-ruware-clay-100 transition-colors duration-200 shadow-lg whitespace-nowrap">
+                                接受挑战
+                            </button>
                         </div>
-                        <button className="bg-white text-primary-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200 shadow-lg whitespace-nowrap">
-                            接受挑战
-                        </button>
                     </div>
                 </div>
-            </div>
+            </section>
         </div>
     )
 }
