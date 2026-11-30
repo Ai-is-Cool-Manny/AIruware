@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import ContinueLearningBanner from '@/components/ContinueLearningBanner'
+import UnitBadgeIcon from '@/components/UnitBadgeIcon'
 
 interface Chapter {
     slug: string
@@ -168,19 +169,24 @@ export default function HomePage() {
                                     className="group bg-white rounded-3xl p-7 border border-black/[0.04] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
                                 >
                                     <div>
-                                        <div className="flex items-center justify-between mb-5">
-                                            <span className="text-xs font-semibold tracking-wider uppercase text-[#0071e3]">
-                                                Unit {chapter.frontmatter.chapter}
-                                            </span>
-                                            {chapter.frontmatter.level && (
-                                                <span
-                                                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium ${getLevelBadgeClass(
-                                                        chapter.frontmatter.level
-                                                    )}`}
-                                                >
-                                                    {chapter.frontmatter.level}
-                                                </span>
-                                            )}
+                                        <div className="flex items-start justify-between gap-3 mb-5">
+                                            <div className="flex items-center gap-3">
+                                                <UnitBadgeIcon unit={chapter.frontmatter.chapter} size="md" />
+                                                <div>
+                                                    <span className="text-xs font-semibold tracking-wider uppercase text-[#0071e3] block">
+                                                        Unit {chapter.frontmatter.chapter}
+                                                    </span>
+                                                    {chapter.frontmatter.level && (
+                                                        <span
+                                                            className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium ${getLevelBadgeClass(
+                                                                chapter.frontmatter.level
+                                                            )}`}
+                                                        >
+                                                            {chapter.frontmatter.level}
+                                                        </span>
+                                                    )}
+                                                </div>
+                                            </div>
                                         </div>
 
                                         <h3 className="text-xl font-semibold text-[#1d1d1f] mb-1.5 group-hover:text-[#0071e3] transition-colors">

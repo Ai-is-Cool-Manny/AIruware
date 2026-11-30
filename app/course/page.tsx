@@ -1,6 +1,7 @@
 import { getAllChapters } from '@/lib/content'
 import Link from 'next/link'
 import ContinueLearningBanner from '@/components/ContinueLearningBanner'
+import UnitBadgeIcon from '@/components/UnitBadgeIcon'
 
 export default function CoursePage() {
     const chapters = getAllChapters()
@@ -91,12 +92,10 @@ export default function CoursePage() {
                                 >
                                     <div className="flex flex-col md:flex-row md:items-center gap-6 p-6 md:p-8">
                                         {/* Chapter Icon */}
-                                        <div className="w-20 h-20 flex-shrink-0 bg-gradient-to-br from-ruware-sky-100 to-ruware-sky-200 rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
-                                            <div className="text-center">
-                                                <div className="text-3xl">{chapter.frontmatter.icon || '📖'}</div>
-                                                <div className="text-xs text-ruware-sky-700 font-medium mt-1">
-                                                    Unit {chapter.frontmatter.chapter}
-                                                </div>
+                                        <div className="flex flex-col items-center gap-1.5 flex-shrink-0">
+                                            <UnitBadgeIcon unit={chapter.frontmatter.chapter} size="md" />
+                                            <div className="text-xs text-ruware-sky-700 font-medium">
+                                                Unit {chapter.frontmatter.chapter}
                                             </div>
                                         </div>
 
