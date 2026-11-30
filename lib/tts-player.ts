@@ -1,6 +1,11 @@
 'use client'
 
-export type VoiceId = 'en-US-JennyNeural' | 'en-US-GuyNeural' | 'en-GB-SoniaNeural'
+export type VoiceId =
+    | 'en-US-AvaMultilingualNeural'
+    | 'en-US-AndrewMultilingualNeural'
+    | 'en-US-JennyNeural'
+    | 'en-US-GuyNeural'
+    | 'en-GB-SoniaNeural'
 
 export interface TtsState {
     status: 'idle' | 'loading' | 'playing'
@@ -156,7 +161,7 @@ export async function playNaturalSpeech(
     stopNaturalSpeech()
     activeStopFlag = false
 
-    const voice: VoiceId = options?.voice || 'en-US-JennyNeural'
+    const voice: VoiceId = options?.voice || 'en-US-AvaMultilingualNeural'
     const rate = options?.rate || 1.0
     const onStateChange = options?.onStateChange
 

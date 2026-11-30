@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local version snapshots
 /versions/
+
+# pre-generated large MP3 audio (hosted on CDN/relay, keep manifest.json)
+/public/audio/**/*.mp3

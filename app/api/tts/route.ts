@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts'
 
 const ALLOWED_VOICES = new Set([
+    'en-US-AvaMultilingualNeural',
+    'en-US-AndrewMultilingualNeural',
     'en-US-JennyNeural',
     'en-US-GuyNeural',
     'en-GB-SoniaNeural',
@@ -20,7 +22,7 @@ export async function POST(request: NextRequest) {
         const text = typeof body?.text === 'string' ? body.text.trim() : ''
         const voice = ALLOWED_VOICES.has(body?.voice)
             ? body.voice
-            : 'en-US-JennyNeural'
+            : 'en-US-AvaMultilingualNeural'
         const rate = formatRate(Number(body?.rate) || 1.0)
 
         if (!text) {

@@ -3,13 +3,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
-import {
-    playNaturalSpeech,
-    stopNaturalSpeech,
-    extractEnglishForSpeech,
-    type VoiceId,
-    type TtsState,
-} from '@/lib/tts-player'
+import SectionAudioPlayer from '@/components/SectionAudioPlayer'
 
 interface SubSection {
     id: string
@@ -95,19 +89,20 @@ export default function ChapterPage() {
     const [activeSectionId, setActiveSectionId] = useState<string | null>(null)
     const [mobileTocOpen, setMobileTocOpen] = useState(false)
     const [completedSections, setCompletedSections] = useState<Set<string>>(new Set())
-    const [ttsState, setTtsState] = useState<TtsState>({
-        status: 'idle',
-        currentChunk: 0,
-        totalChunks: 0,
-    })
-    const [speechVoice, setSpeechVoice] = useState<VoiceId>('en-US-JennyNeural')
-    const [speechRate, setSpeechRate] = useState(1.0)
+    const [audioManifest, setAudioManifest] = useState<Record<string, string[]>>({})
     const [revealAnswerKey, setRevealAnswerKey] = useState(false)
 
     // Chapter-specific exercises state
     const [chapterExercises, setChapterExercises] = useState<ChapterExercise[]>([])
     const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({})
     const [revealedAnswers, setRevealedAnswers] = useState<Record<number, boolean>>({})
+
+    useEffect(() => {
+        fetch('/audio/manifest.json')
+            .then(r => (r.ok ? r.json() : {}))
+            .then(m => setAudioManifest(m || {}))
+            .catch(() => {})
+    }, [])
 
     useEffect(() => {
         if (!slug) return
@@ -143,6 +138,13 @@ export default function ChapterPage() {
                 setLoading(false)
             })
     }, [slug])
+
+    useEffect(() => {
+        fetch('/audio/manifest.json')
+            .then(r => (r.ok ? r.json() : {}))
+            .then(m => setAudioManifest(m || {}))
+            .catch(() => {})
+    }, [])
 
     useEffect(() => {
         if (!slug) return
@@ -210,32 +212,6 @@ export default function ChapterPage() {
         }
     }, [chapter, currentSection])
 
-    useEffect(() => {
-        return () => {
-            stopNaturalSpeech()
-        }
-    }, [])
-
-    const toggleSpeakSection = () => {
-        if (ttsState.status !== 'idle') {
-            stopNaturalSpeech()
-            setTtsState({ status: 'idle', currentChunk: 0, totalChunks: 0 })
-            return
-        }
-        const sourceMd =
-            readingView === 'section' && currentSection
-                ? currentSection.fullMarkdown
-                : chapter?.content || ''
-        const cleanEnglish = extractEnglishForSpeech(sourceMd)
-        if (!cleanEnglish) return
-
-        playNaturalSpeech(cleanEnglish, {
-            voice: speechVoice,
-            rate: speechRate,
-            onStateChange: setTtsState,
-        })
-    }
-
     const progressPercent =
         trackableSections.length > 0
             ? Math.round(
@@ -246,8 +222,6 @@ export default function ChapterPage() {
             : 0
 
     const handleSelectSection = (sectionId: string, subId?: string) => {
-        stopNaturalSpeech()
-        setTtsState({ status: 'idle', currentChunk: 0, totalChunks: 0 })
         setRevealAnswerKey(false)
         setActiveSectionId(sectionId)
         setActiveMode('reading')
@@ -606,43 +580,22 @@ export default function ChapterPage() {
                                         </div>
 
                                         <div className="flex flex-wrap items-center gap-2">
-                                            {/* Neural TTS Audio Reader */}
-                                            <div className="flex flex-wrap items-center gap-1 bg-ruware-clay-100 p-1 rounded-xl">
-                                                <button
-                                                    onClick={toggleSpeakSection}
-                                                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                                                        ttsState.status !== 'idle'
-                                                            ? 'bg-red-500 text-white'
-                                                            : 'bg-white text-ruware-kiln-700 hover:text-ruware-sky-600 shadow-sm'
-                                                    }`}
-                                                >
-                                                    {ttsState.status === 'loading'
-                                                        ? `⏳ 合成语音 (${ttsState.currentChunk}/${ttsState.totalChunks}) · 停止`
-                                                        : ttsState.status === 'playing'
-                                                          ? `⏹ 朗读中 (${ttsState.currentChunk}/${ttsState.totalChunks})`
-                                                          : '🎙️ 自然人声朗读'}
-                                                </button>
-                                                <select
-                                                    value={speechVoice}
-                                                    onChange={e => setSpeechVoice(e.target.value as VoiceId)}
-                                                    className="bg-transparent text-xs text-ruware-kiln-600 px-1.5 py-1 outline-none"
-                                                    title="朗读音色"
-                                                >
-                                                    <option value="en-US-JennyNeural">美式女声</option>
-                                                    <option value="en-US-GuyNeural">美式男声</option>
-                                                    <option value="en-GB-SoniaNeural">英式女声</option>
-                                                </select>
-                                                <select
-                                                    value={speechRate}
-                                                    onChange={e => setSpeechRate(Number(e.target.value))}
-                                                    className="bg-transparent text-xs text-ruware-kiln-600 px-1.5 py-1 outline-none"
-                                                    title="朗读语速"
-                                                >
-                                                    <option value={0.8}>0.8x</option>
-                                                    <option value={1.0}>1.0x</option>
-                                                    <option value={1.2}>1.2x</option>
-                                                </select>
-                                            </div>
+                                            <SectionAudioPlayer
+                                                slug={chapter.slug}
+                                                sectionId={currentSection?.id || ''}
+                                                hasPreGenerated={
+                                                    readingView === 'section' &&
+                                                    !!currentSection &&
+                                                    (audioManifest[chapter.slug] || []).includes(
+                                                        currentSection.id
+                                                    )
+                                                }
+                                                fallbackMarkdown={
+                                                    readingView === 'section' && currentSection
+                                                        ? currentSection.fullMarkdown
+                                                        : chapter.content
+                                                }
+                                            />
 
                                             {readingView === 'section' && currentSection && (
                                                 <button
