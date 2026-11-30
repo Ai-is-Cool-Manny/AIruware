@@ -26,7 +26,6 @@ export default function HomePage() {
     const levels = ['全部', '初级', '中级', '高级']
 
     useEffect(() => {
-        // Fetch chapters from API
         fetch('/api/chapters')
             .then(res => res.json())
             .then(data => {
@@ -45,235 +44,247 @@ export default function HomePage() {
 
     const getLevelBadgeClass = (level?: string) => {
         switch (level) {
-            case '初级': return 'level-badge level-beginner'
-            case '中级': return 'level-badge level-intermediate'
-            case '高级': return 'level-badge level-advanced'
-            default: return 'level-badge bg-gray-100 text-gray-600'
+            case '初级':
+                return 'bg-emerald-50 text-emerald-700 border border-emerald-200/80'
+            case '中级':
+                return 'bg-sky-50 text-sky-700 border border-sky-200/80'
+            case '高级':
+                return 'bg-purple-50 text-purple-700 border border-purple-200/80'
+            default:
+                return 'bg-gray-100 text-gray-600'
         }
     }
 
     return (
-        <div className="min-h-screen">
-            {/* Hero Section */}
-            <section className="relative py-20 lg:py-32 overflow-hidden hero-organic-bg">
-                <div className="container-custom relative z-10">
-                    <div className="max-w-4xl mx-auto text-center">
-                        {/* Badge */}
-                        <div className="inline-flex items-center gap-2 bg-ruware-sky-100 text-ruware-sky-700 px-4 py-2 rounded-full text-sm font-medium mb-8">
-                            <span className="text-lg">🏺</span>
-                            <span>重新定义电子教材的学习体验</span>
+        <div className="min-h-screen bg-white text-[#1d1d1f]">
+            {/* Apple-style Flagship Dark Hero Section */}
+            <section className="relative bg-[#07090b] text-white overflow-hidden">
+                {/* Subtle sky-blue ambient glow behind vase */}
+                <div
+                    className="pointer-events-none absolute inset-0 opacity-40"
+                    style={{
+                        background:
+                            'radial-gradient(circle at 70% 50%, rgba(125, 196, 219, 0.22) 0%, rgba(7, 9, 11, 0) 58%)',
+                    }}
+                />
+
+                <div className="container-custom relative z-10 py-16 lg:py-24">
+                    <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                        {/* Left Typography */}
+                        <div className="lg:col-span-7 text-center lg:text-left">
+                            <p className="text-xs sm:text-sm uppercase tracking-[0.22em] text-[#86c5da] font-medium mb-4">
+                                Ru Ware English · Intelligent Learning
+                            </p>
+
+                            <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-semibold tracking-tight leading-[1.12] mb-5">
+                                AI时代汝瓷英语
+                                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#a7dce8] via-[#d7eff6] to-[#86c5da] mt-1">
+                                    智能教学平台
+                                </span>
+                            </h1>
+
+                            <p className="text-base sm:text-xl text-[#a1a1a6] max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed font-normal">
+                                一抹天青釉色，一场跨越千年的双语对话。融合宋代汝瓷美学、真人级语音伴读与 AI 情景教学。
+                            </p>
+
+                            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                                <Link
+                                    href="/course"
+                                    className="inline-flex items-center px-7 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-sm font-medium transition-all shadow-lg shadow-[#0071e3]/20"
+                                >
+                                    开始探索课程
+                                </Link>
+                                <Link
+                                    href="/assistant"
+                                    className="inline-flex items-center gap-1 px-5 py-3 text-[#2997ff] hover:text-[#5fb3ff] text-sm font-medium transition-colors group"
+                                >
+                                    <span>体验 AI 助教</span>
+                                    <span className="group-hover:translate-x-0.5 transition-transform">›</span>
+                                </Link>
+                            </div>
                         </div>
 
-                        {/* Main Title */}
-                        <h1 className="text-4xl lg:text-6xl font-bold text-ruware-kiln-800 mb-6 leading-tight">
-                            AI时代汝瓷英语
-                        </h1>
-
-                        {/* Subtitle */}
-                        <p className="text-xl lg:text-2xl text-ruware-sky-600 font-medium mb-6">
-                            Ru Ware English in the AI Era
-                        </p>
-
-                        {/* Description */}
-                        <p className="text-lg text-ruware-kiln-600 max-w-2xl mx-auto mb-10 leading-relaxed">
-                            融合中国传统汝瓷文化与现代英语教学，通过AI技术和多模式学习，
-                            打造沉浸式的电子教材体验
-                        </p>
-
-                        {/* CTA Buttons */}
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <Link
-                                href="/course"
-                                className="btn-primary text-lg px-8"
-                            >
-                                探索课程内容
-                            </Link>
-                            <Link
-                                href="#features"
-                                className="btn-secondary text-lg px-8"
-                            >
-                                了解更多
-                            </Link>
+                        {/* Right Museum Product Showcase */}
+                        <div className="lg:col-span-5 flex justify-center">
+                            <div className="relative w-64 sm:w-80 lg:w-[340px] aspect-[4/5] rounded-3xl overflow-hidden ring-1 ring-white/10 shadow-2xl bg-[#07090b]">
+                                <img
+                                    src="/images/ru-ware-vase.jpg"
+                                    alt="宋代汝窑天青釉玉壶春瓶"
+                                    className="w-full h-full object-cover object-center"
+                                />
+                                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#07090b] to-transparent" />
+                                <div className="absolute bottom-4 inset-x-4 flex items-center justify-between text-[11px] text-[#a1a1a6]">
+                                    <span>北宋 · 汝窑天青釉</span>
+                                    <span className="text-[#86c5da]">Sky-Blue Celadon</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-
-                {/* Decorative Elements */}
-                <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-ruware-clay-100 to-transparent"></div>
             </section>
 
-            {/* Course Filter Section */}
-            <section className="py-16 bg-ruware-clay-100">
+            {/* Course Showcase Section - Apple Light Neutral Surface */}
+            <section className="py-20 bg-[#f5f5f7]">
                 <div className="container-custom">
-                    {/* Section Header */}
                     <div className="text-center mb-10">
-                        <h2 className="text-3xl lg:text-4xl font-bold text-ruware-kiln-800 mb-4">
-                            课程章节
+                        <h2 className="text-3xl lg:text-4xl font-semibold tracking-tight text-[#1d1d1f] mb-3">
+                            十单元系统课程
                         </h2>
-                        <p className="text-lg text-ruware-kiln-600">
-                            10个单元，全面覆盖汝瓷文化与英语学习
+                        <p className="text-base sm:text-lg text-[#6e6e73]">
+                            从历史釉色到鉴赏修复，循序渐进掌握汝瓷专业英语
                         </p>
                     </div>
 
-                    {/* Level Filter Pills */}
-                    <div className="flex flex-wrap justify-center gap-3 mb-12">
-                        {levels.map((level) => (
-                            <button
-                                key={level}
-                                onClick={() => setSelectedLevel(level)}
-                                className={selectedLevel === level ? 'btn-pill-active' : 'btn-pill'}
-                            >
-                                {level}
-                            </button>
-                        ))}
+                    {/* Apple-style Segmented Filter Pills */}
+                    <div className="flex justify-center mb-10">
+                        <div className="inline-flex flex-wrap justify-center gap-1.5 bg-black/[0.05] p-1.5 rounded-full">
+                            {levels.map(level => (
+                                <button
+                                    key={level}
+                                    onClick={() => setSelectedLevel(level)}
+                                    className={`px-5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
+                                        selectedLevel === level
+                                            ? 'bg-white text-[#1d1d1f] shadow-sm'
+                                            : 'text-[#6e6e73] hover:text-[#1d1d1f]'
+                                    }`}
+                                >
+                                    {level}
+                                </button>
+                            ))}
+                        </div>
                     </div>
 
                     <ContinueLearningBanner />
 
-                    {/* Course Cards Grid */}
                     {loading ? (
                         <div className="flex justify-center py-12">
-                            <div className="w-12 h-12 border-4 border-ruware-sky-200 border-t-ruware-sky-500 rounded-full animate-spin"></div>
+                            <div className="w-10 h-10 border-4 border-black/10 border-t-[#0071e3] rounded-full animate-spin"></div>
                         </div>
                     ) : filteredChapters.length > 0 ? (
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {filteredChapters.map((chapter) => (
+                            {filteredChapters.map(chapter => (
                                 <Link
                                     key={chapter.slug}
                                     href={`/course/${chapter.slug}`}
-                                    className="unit-card group"
+                                    className="group bg-white rounded-3xl p-7 border border-black/[0.04] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
                                 >
-                                    {/* Card Header */}
-                                    <div className="p-6 bg-gradient-to-br from-ruware-sky-50 to-white border-b border-ruware-clay-200">
-                                        <div className="flex items-start gap-4">
-                                            <div className="w-14 h-14 bg-ruware-sky-100 rounded-2xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">
-                                                {chapter.frontmatter.icon || '📖'}
-                                            </div>
-                                            <div className="flex-1">
-                                                <div className="text-sm font-medium text-ruware-sky-600 mb-1">
-                                                    Unit {chapter.frontmatter.chapter}
-                                                </div>
-                                                <h3 className="text-lg font-bold text-ruware-kiln-800 group-hover:text-ruware-sky-600 transition-colors">
-                                                    {chapter.frontmatter.title}
-                                                </h3>
-                                            </div>
+                                    <div>
+                                        <div className="flex items-center justify-between mb-5">
+                                            <span className="text-xs font-semibold tracking-wider uppercase text-[#0071e3]">
+                                                Unit {chapter.frontmatter.chapter}
+                                            </span>
+                                            {chapter.frontmatter.level && (
+                                                <span
+                                                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium ${getLevelBadgeClass(
+                                                        chapter.frontmatter.level
+                                                    )}`}
+                                                >
+                                                    {chapter.frontmatter.level}
+                                                </span>
+                                            )}
                                         </div>
-                                    </div>
 
-                                    {/* Card Body */}
-                                    <div className="p-6">
-                                        <p className="text-ruware-kiln-700 font-medium mb-3">
+                                        <h3 className="text-xl font-semibold text-[#1d1d1f] mb-1.5 group-hover:text-[#0071e3] transition-colors">
                                             {chapter.frontmatter.titleCN}
+                                        </h3>
+                                        <p className="text-xs font-medium text-[#86868b] mb-3">
+                                            {chapter.frontmatter.title}
                                         </p>
+
                                         {chapter.frontmatter.description && (
-                                            <p className="text-sm text-ruware-kiln-500 mb-4 line-clamp-2">
+                                            <p className="text-sm text-[#6e6e73] line-clamp-2 leading-relaxed">
                                                 {chapter.frontmatter.description}
                                             </p>
                                         )}
+                                    </div>
 
-                                        {/* Meta Info */}
-                                        <div className="flex items-center justify-between">
-                                            <div className="flex items-center gap-3">
-                                                {chapter.frontmatter.level && (
-                                                    <span className={getLevelBadgeClass(chapter.frontmatter.level)}>
-                                                        {chapter.frontmatter.level}
-                                                    </span>
-                                                )}
-                                                {chapter.frontmatter.lessons && (
-                                                    <span className="text-xs text-ruware-kiln-500">
-                                                        {chapter.frontmatter.lessons} 部分
-                                                    </span>
-                                                )}
-                                            </div>
-                                            <svg className="w-5 h-5 text-ruware-sky-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                                            </svg>
-                                        </div>
+                                    <div className="mt-6 pt-4 border-t border-black/[0.05] flex items-center justify-between text-xs text-[#6e6e73]">
+                                        <span>{chapter.frontmatter.lessons || 10} 个学习模块</span>
+                                        <span className="text-[#0071e3] font-medium inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                                            进入学习 <span>›</span>
+                                        </span>
                                     </div>
                                 </Link>
                             ))}
                         </div>
                     ) : (
-                        <div className="text-center py-12">
-                            <div className="text-4xl mb-4">📚</div>
-                            <p className="text-ruware-kiln-600">暂无该难度等级的课程</p>
+                        <div className="text-center py-12 bg-white rounded-3xl border border-black/[0.04]">
+                            <p className="text-[#6e6e73]">暂无该难度等级的课程</p>
                         </div>
                     )}
                 </div>
             </section>
 
-            {/* Features Section */}
-            <section id="features" className="py-20 bg-white">
+            {/* Apple-style Bento Features Section */}
+            <section className="py-20 bg-white">
                 <div className="container-custom">
-                    <div className="text-center mb-16">
-                        <h2 className="text-3xl lg:text-4xl font-bold text-ruware-kiln-800 mb-4">
-                            为什么选择我们
+                    <div className="text-center mb-14">
+                        <h2 className="text-3xl lg:text-4xl font-semibold tracking-tight text-[#1d1d1f] mb-3">
+                            为深度学习而设计
                         </h2>
-                        <p className="text-lg text-ruware-kiln-600 max-w-2xl mx-auto">
-                            AI驱动 × 文化传承，打造独特的英语学习体验
+                        <p className="text-base sm:text-lg text-[#6e6e73]">
+                            将阅读、听力、词库、测验与 AI 对话融为一体
                         </p>
                     </div>
 
-                    <div className="grid md:grid-cols-3 gap-8">
-                        {/* Feature 1 */}
-                        <div className="card-warm p-8 text-center group hover:shadow-soft transition-all duration-300">
-                            <div className="w-16 h-16 bg-ruware-sky-100 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-6 group-hover:scale-110 transition-transform">
-                                📖
+                    <div className="grid md:grid-cols-3 gap-6">
+                        <div className="bg-[#f5f5f7] rounded-3xl p-8">
+                            <div className="text-xs font-semibold uppercase tracking-wider text-[#0071e3] mb-3">
+                                Natural Audio
                             </div>
-                            <h3 className="text-xl font-bold text-ruware-kiln-800 mb-3">
-                                多模式学习
+                            <h3 className="text-xl font-semibold text-[#1d1d1f] mb-3">
+                                预存真人级语音伴读
                             </h3>
-                            <p className="text-ruware-kiln-600">
-                                全文阅读、摘要、思维导图、练习题、AI助教，多种方式呈现同一内容
+                            <p className="text-sm text-[#6e6e73] leading-relaxed">
+                                全书 100 节精选英文课文预存神经网络语音，点击即播，支持进度条拖动与多倍速精听。
                             </p>
                         </div>
 
-                        {/* Feature 2 */}
-                        <div className="card-warm p-8 text-center group hover:shadow-soft transition-all duration-300">
-                            <div className="w-16 h-16 bg-ruware-sky-100 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-6 group-hover:scale-110 transition-transform">
-                                🤖
+                        <div className="bg-[#f5f5f7] rounded-3xl p-8">
+                            <div className="text-xs font-semibold uppercase tracking-wider text-[#0071e3] mb-3">
+                                AI Tutor
                             </div>
-                            <h3 className="text-xl font-bold text-ruware-kiln-800 mb-3">
-                                AI智能辅导
+                            <h3 className="text-xl font-semibold text-[#1d1d1f] mb-3">
+                                四模式智能导览陪练
                             </h3>
-                            <p className="text-ruware-kiln-600">
-                                每个单元配备AI助教，提供发音练习、语法检查和个性化学习反馈
+                            <p className="text-sm text-[#6e6e73] leading-relaxed">
+                                涵盖表达润色、中译英批改、博物馆英文导览角色扮演与知识点答疑，按单元上下文精准辅导。
                             </p>
                         </div>
 
-                        {/* Feature 3 */}
-                        <div className="card-warm p-8 text-center group hover:shadow-soft transition-all duration-300">
-                            <div className="w-16 h-16 bg-ruware-sky-100 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-6 group-hover:scale-110 transition-transform">
-                                🏺
+                        <div className="bg-[#f5f5f7] rounded-3xl p-8">
+                            <div className="text-xs font-semibold uppercase tracking-wider text-[#0071e3] mb-3">
+                                Mastery Loop
                             </div>
-                            <h3 className="text-xl font-bold text-ruware-kiln-800 mb-3">
-                                文化融合
+                            <h3 className="text-xl font-semibold text-[#1d1d1f] mb-3">
+                                生词本与错题闭环
                             </h3>
-                            <p className="text-ruware-kiln-600">
-                                深度融合汝瓷文化，在学习英语的同时了解中国传统陶瓷艺术精髓
+                            <p className="text-sm text-[#6e6e73] leading-relaxed">
+                                自动提取全书汝瓷专业词汇，配备 30 道分单元题库、生词收藏夹与错题专项复习。
                             </p>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* CTA Section */}
-            <section className="py-16 bg-gradient-to-br from-ruware-sky-500 to-ruware-sky-600">
-                <div className="container-custom">
-                    <div className="max-w-3xl mx-auto text-center text-white">
-                        <h2 className="text-3xl lg:text-4xl font-bold mb-6">
-                            开始您的汝瓷英语学习之旅
-                        </h2>
-                        <p className="text-lg opacity-90 mb-8">
-                            传承千年文化，掌握国际语言
-                        </p>
-                        <Link
-                            href="/course"
-                            className="inline-block bg-white text-ruware-sky-600 px-8 py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all"
-                        >
-                            立即开始学习
-                        </Link>
-                    </div>
+            {/* Closing Banner */}
+            <section className="py-20 bg-[#1d1d1f] text-white">
+                <div className="container-custom text-center max-w-3xl mx-auto">
+                    <p className="text-xs uppercase tracking-[0.22em] text-[#86c5da] mb-4">
+                        Start Your Journey
+                    </p>
+                    <h2 className="text-3xl lg:text-4xl font-semibold tracking-tight mb-4">
+                        一抹天青传千载 · 万象雅言通四海
+                    </h2>
+                    <p className="text-base text-[#a1a1a6] mb-8">
+                        在 AI 时代，用优雅地道的英语讲述中国宋瓷故事
+                    </p>
+                    <Link
+                        href="/course"
+                        className="inline-flex items-center px-8 py-3.5 rounded-full bg-white text-[#1d1d1f] hover:bg-[#f5f5f7] text-sm font-semibold transition-all"
+                    >
+                        立即进入课程 ›
+                    </Link>
                 </div>
             </section>
         </div>
