@@ -108,9 +108,9 @@ export default function HomePage() {
                         <div className="lg:col-span-5 flex justify-center">
                             <div className="relative w-64 sm:w-76 lg:w-[320px] aspect-[4/5] rounded-[28px] overflow-hidden ring-1 ring-[#c4dfe8] shadow-[0_20px_50px_-15px_rgba(76,135,157,0.22)] bg-gradient-to-b from-[#f5fafc] to-[#e1eef4]">
                                 <img
-                                    src="/images/ru-ware-vase-light.jpg"
+                                    src="/images/ru-ware-vase-cutout.png"
                                     alt="宋代汝窑天青釉玉壶春瓶"
-                                    className="w-full h-full object-cover object-center"
+                                    className="w-full h-full object-contain p-4 drop-shadow-[0_18px_28px_rgba(30,58,72,0.18)]"
                                 />
                                 <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#e1eef4]/90 to-transparent" />
                                 <div className="absolute bottom-4 inset-x-5 flex items-center justify-between text-[11px] font-medium text-[#1d1d1f]/75">
@@ -128,7 +128,7 @@ export default function HomePage() {
                 <div className="container-custom">
                     <div className="text-center mb-10">
                         <h2 className="text-3xl lg:text-4xl font-semibold tracking-tight text-[#1d1d1f] mb-3">
-                            十单元系统课程
+                            《AI时代汝瓷英语》电子教材
                         </h2>
                         <p className="text-base sm:text-lg text-[#6e6e73]">
                             从历史釉色到鉴赏修复，循序渐进掌握汝瓷专业英语
