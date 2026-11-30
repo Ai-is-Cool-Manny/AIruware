@@ -200,10 +200,10 @@ export default function UnitBadgeIcon({ unit, size = 'md' }: UnitBadgeIconProps)
             className={`${dim} bg-gradient-to-br from-[#f3f9fb] to-[#dceef4] border border-[#c4dfe8] flex items-center justify-center flex-shrink-0 shadow-sm`}
         >
             <svg
-                viewBox="0 0 32 32"
+                viewBox="4 4 24 24"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                className="w-6 h-6"
+                className={size === 'sm' ? 'w-7 h-7' : 'w-8 h-8'}
             >
                 {renderGlyph()}
             </svg>

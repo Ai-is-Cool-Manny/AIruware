@@ -114,7 +114,7 @@ export default function CoursePage() {
                                             <h2 className="text-xl font-bold text-ruware-kiln-800 mb-1 group-hover:text-ruware-sky-600 transition-colors">
                                                 {chapter.frontmatter.title}
                                             </h2>
-                                            <h3 className="text-lg text-ruware-kiln-700 mb-3">
+                                            <h3 className="text-base font-medium text-ruware-sky-700 mb-3">
                                                 {chapter.frontmatter.titleCN}
                                             </h3>
 

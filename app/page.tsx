@@ -189,11 +189,11 @@ export default function HomePage() {
                                             </div>
                                         </div>
 
-                                        <h3 className="text-xl font-semibold text-[#1d1d1f] mb-1.5 group-hover:text-[#0071e3] transition-colors">
-                                            {chapter.frontmatter.titleCN}
-                                        </h3>
-                                        <p className="text-xs font-medium text-[#86868b] mb-3">
+                                        <h3 className="text-lg sm:text-xl font-semibold text-[#1d1d1f] mb-1.5 group-hover:text-[#0071e3] transition-colors leading-snug">
                                             {chapter.frontmatter.title}
+                                        </h3>
+                                        <p className="text-sm font-medium text-[#4c879d] mb-3">
+                                            {chapter.frontmatter.titleCN}
                                         </p>
 
                                         {chapter.frontmatter.description && (
