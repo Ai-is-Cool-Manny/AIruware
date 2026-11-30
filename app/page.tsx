@@ -57,46 +57,45 @@ export default function HomePage() {
 
     return (
         <div className="min-h-screen bg-white text-[#1d1d1f]">
-            {/* Apple-style Flagship Dark Hero Section */}
-            <section className="relative bg-[#07090b] text-white overflow-hidden">
-                {/* Subtle sky-blue ambient glow behind vase */}
+            {/* Apple-style Bright Alabaster Flagship Hero Section */}
+            <section className="relative bg-[#fbfbfd] text-[#1d1d1f] border-b border-black/[0.05] overflow-hidden">
                 <div
-                    className="pointer-events-none absolute inset-0 opacity-40"
+                    className="pointer-events-none absolute inset-0"
                     style={{
                         background:
-                            'radial-gradient(circle at 70% 50%, rgba(125, 196, 219, 0.22) 0%, rgba(7, 9, 11, 0) 58%)',
+                            'radial-gradient(circle at 72% 48%, rgba(134, 197, 218, 0.16) 0%, rgba(251, 251, 253, 0) 55%)',
                     }}
                 />
 
-                <div className="container-custom relative z-10 py-16 lg:py-24">
-                    <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                <div className="container-custom relative z-10 py-14 lg:py-22">
+                    <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                         {/* Left Typography */}
                         <div className="lg:col-span-7 text-center lg:text-left">
-                            <p className="text-xs sm:text-sm uppercase tracking-[0.22em] text-[#86c5da] font-medium mb-4">
+                            <p className="text-xs sm:text-sm uppercase tracking-[0.22em] text-[#4c879d] font-semibold mb-4">
                                 Ru Ware English · Intelligent Learning
                             </p>
 
-                            <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-semibold tracking-tight leading-[1.12] mb-5">
+                            <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-semibold tracking-tight leading-[1.14] text-[#1d1d1f] mb-5">
                                 AI时代汝瓷英语
-                                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#a7dce8] via-[#d7eff6] to-[#86c5da] mt-1">
+                                <span className="block text-[#0071e3] mt-1.5">
                                     智能教学平台
                                 </span>
                             </h1>
 
-                            <p className="text-base sm:text-xl text-[#a1a1a6] max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed font-normal">
+                            <p className="text-base sm:text-xl text-[#6e6e73] max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed font-normal">
                                 一抹天青釉色，一场跨越千年的双语对话。融合宋代汝瓷美学、真人级语音伴读与 AI 情景教学。
                             </p>
 
                             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
                                 <Link
                                     href="/course"
-                                    className="inline-flex items-center px-7 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-sm font-medium transition-all shadow-lg shadow-[#0071e3]/20"
+                                    className="inline-flex items-center px-7 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-sm font-medium transition-all shadow-md shadow-[#0071e3]/20"
                                 >
                                     开始探索课程
                                 </Link>
                                 <Link
                                     href="/assistant"
-                                    className="inline-flex items-center gap-1 px-5 py-3 text-[#2997ff] hover:text-[#5fb3ff] text-sm font-medium transition-colors group"
+                                    className="inline-flex items-center gap-1 px-5 py-3 text-[#0071e3] hover:text-[#005bb5] text-sm font-medium transition-colors group"
                                 >
                                     <span>体验 AI 助教</span>
                                     <span className="group-hover:translate-x-0.5 transition-transform">›</span>
@@ -106,16 +105,16 @@ export default function HomePage() {
 
                         {/* Right Museum Product Showcase */}
                         <div className="lg:col-span-5 flex justify-center">
-                            <div className="relative w-64 sm:w-80 lg:w-[340px] aspect-[4/5] rounded-3xl overflow-hidden ring-1 ring-white/10 shadow-2xl bg-[#07090b]">
+                            <div className="relative w-64 sm:w-76 lg:w-[320px] aspect-[4/5] rounded-[28px] overflow-hidden ring-1 ring-black/[0.08] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.22)] bg-[#07090b]">
                                 <img
                                     src="/images/ru-ware-vase.jpg"
                                     alt="宋代汝窑天青釉玉壶春瓶"
                                     className="w-full h-full object-cover object-center"
                                 />
-                                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#07090b] to-transparent" />
-                                <div className="absolute bottom-4 inset-x-4 flex items-center justify-between text-[11px] text-[#a1a1a6]">
+                                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/80 to-transparent" />
+                                <div className="absolute bottom-4 inset-x-5 flex items-center justify-between text-[11px] text-white/80">
                                     <span>北宋 · 汝窑天青釉</span>
-                                    <span className="text-[#86c5da]">Sky-Blue Celadon</span>
+                                    <span className="text-[#9fd3e3]">Sky-Blue Celadon</span>
                                 </div>
                             </div>
                         </div>

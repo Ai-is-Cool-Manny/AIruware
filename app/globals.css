@@ -1,6 +1,3 @@
-/* Google Fonts Import - Must be at the very top */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -40,7 +37,7 @@
   h4,
   h5,
   h6 {
-    @apply font-display text-ruware-kiln-800;
+    @apply font-display;
   }
 
   /* 阅读模式专用样式 */
