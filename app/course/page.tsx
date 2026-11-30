@@ -1,5 +1,6 @@
 import { getAllChapters } from '@/lib/content'
 import Link from 'next/link'
+import ContinueLearningBanner from '@/components/ContinueLearningBanner'
 
 export default function CoursePage() {
     const chapters = getAllChapters()
@@ -68,6 +69,7 @@ export default function CoursePage() {
             {/* Course List */}
             <section className="py-12">
                 <div className="container-custom">
+                    <ContinueLearningBanner />
                     {chapters.length === 0 ? (
                         <div className="card p-12 text-center">
                             <div className="text-5xl mb-4">📚</div>

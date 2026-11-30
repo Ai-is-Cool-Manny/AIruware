@@ -1,245 +1,455 @@
 {
-    "exercises": [
-        {
-            "id": 1,
-            "chapterId": 1,
-            "type": "multiple-choice",
-            "question": "What is the characteristic color of Ru ware glaze?",
-            "questionCN": "汝瓷釉色的特征颜色是什么？",
-            "options": [
-                {
-                    "id": "a",
-                    "text": "Sky-blue (天青色)",
-                    "correct": true
-                },
-                {
-                    "id": "b",
-                    "text": "Pure white (纯白色)",
-                    "correct": false
-                },
-                {
-                    "id": "c",
-                    "text": "Deep green (深绿色)",
-                    "correct": false
-                },
-                {
-                    "id": "d",
-                    "text": "Golden yellow (金黄色)",
-                    "correct": false
-                }
-            ],
-            "explanation": "Ru ware is famous for its sky-blue celadon glaze, which resembles the clear sky after rain.",
-            "explanationCN": "汝瓷以其天青色釉而闻名，釉色如雨过天青。"
-        },
-        {
-            "id": 2,
-            "chapterId": 1,
-            "type": "multiple-choice",
-            "question": "During which dynasty was Ru ware primarily produced?",
-            "questionCN": "汝瓷主要在哪个朝代生产？",
-            "options": [
-                {
-                    "id": "a",
-                    "text": "Tang Dynasty (唐朝)",
-                    "correct": false
-                },
-                {
-                    "id": "b",
-                    "text": "Song Dynasty (宋朝)",
-                    "correct": true
-                },
-                {
-                    "id": "c",
-                    "text": "Ming Dynasty (明朝)",
-                    "correct": false
-                },
-                {
-                    "id": "d",
-                    "text": "Qing Dynasty (清朝)",
-                    "correct": false
-                }
-            ],
-            "explanation": "Ru ware was one of the five famous kilns of the Song Dynasty.",
-            "explanationCN": "汝窑是宋代五大名窑之一。"
-        },
-        {
-            "id": 3,
-            "chapterId": 1,
-            "type": "matching",
-            "question": "Match the English terms with their Chinese meanings",
-            "questionCN": "将英文术语与中文含义匹配",
-            "pairs": [
-                {
-                    "id": 1,
-                    "english": "kiln",
-                    "chinese": "窑",
-                    "phonetic": "/kɪln/"
-                },
-                {
-                    "id": 2,
-                    "english": "glaze",
-                    "chinese": "釉",
-                    "phonetic": "/ɡleɪz/"
-                },
-                {
-                    "id": 3,
-                    "english": "crackle",
-                    "chinese": "开片",
-                    "phonetic": "/ˈkrækl/"
-                },
-                {
-                    "id": 4,
-                    "english": "celadon",
-                    "chinese": "青瓷",
-                    "phonetic": "/ˈselədɑːn/"
-                },
-                {
-                    "id": 5,
-                    "english": "porcelain",
-                    "chinese": "瓷器",
-                    "phonetic": "/ˈpɔːrsəlɪn/"
-                }
-            ],
-            "explanation": "These are essential vocabulary terms for discussing Ru ware ceramics.",
-            "explanationCN": "这些是讨论汝瓷时的核心词汇。"
-        },
-        {
-            "id": 4,
-            "chapterId": 2,
-            "type": "multiple-choice",
-            "question": "What creates the crackle pattern on Ru ware?",
-            "questionCN": "汝瓷上的开片纹理是如何形成的？",
-            "options": [
-                {
-                    "id": "a",
-                    "text": "Manual carving (手工雕刻)",
-                    "correct": false
-                },
-                {
-                    "id": "b",
-                    "text": "Different expansion rates of glaze and body (釉与胎体膨胀率不同)",
-                    "correct": true
-                },
-                {
-                    "id": "c",
-                    "text": "Chemical reaction (化学反应)",
-                    "correct": false
-                },
-                {
-                    "id": "d",
-                    "text": "Natural aging (自然老化)",
-                    "correct": false
-                }
-            ],
-            "explanation": "The crackle pattern forms due to different thermal expansion rates between the glaze and the ceramic body.",
-            "explanationCN": "开片纹理是由于釉和陶瓷胎体的热膨胀率不同而形成的。"
-        },
-        {
-            "id": 5,
-            "chapterId": 2,
-            "type": "matching",
-            "question": "Match the glaze characteristics with their descriptions",
-            "questionCN": "将釉色特征与其描述匹配",
-            "pairs": [
-                {
-                    "id": 1,
-                    "english": "sky-blue",
-                    "chinese": "天青色",
-                    "phonetic": ""
-                },
-                {
-                    "id": 2,
-                    "english": "jade-like",
-                    "chinese": "如玉般温润",
-                    "phonetic": ""
-                },
-                {
-                    "id": 3,
-                    "english": "translucent",
-                    "chinese": "半透明",
-                    "phonetic": "/trænsˈluːsnt/"
-                },
-                {
-                    "id": 4,
-                    "english": "lustrous",
-                    "chinese": "有光泽的",
-                    "phonetic": "/ˈlʌstrəs/"
-                }
-            ],
-            "explanation": "These terms describe the unique aesthetic qualities of Ru ware glaze.",
-            "explanationCN": "这些术语描述了汝瓷釉色的独特美学品质。"
-        },
-        {
-            "id": 6,
-            "chapterId": 3,
-            "type": "multiple-choice",
-            "question": "What is the primary clay material used in Ru ware production?",
-            "questionCN": "汝瓷生产中使用的主要粘土材料是什么？",
-            "options": [
-                {
-                    "id": "a",
-                    "text": "Kaolin clay (高岭土)",
-                    "correct": true
-                },
-                {
-                    "id": "b",
-                    "text": "Red clay (红土)",
-                    "correct": false
-                },
-                {
-                    "id": "c",
-                    "text": "Black clay (黑土)",
-                    "correct": false
-                },
-                {
-                    "id": "d",
-                    "text": "Yellow clay (黄土)",
-                    "correct": false
-                }
-            ],
-            "explanation": "Kaolin clay is the primary material used for making high-quality porcelain including Ru ware.",
-            "explanationCN": "高岭土是制作包括汝瓷在内的高品质瓷器的主要材料。"
-        },
-        {
-            "id": 7,
-            "chapterId": 3,
-            "type": "matching",
-            "question": "Match the craftsmanship terms with their meanings",
-            "questionCN": "将工艺术语与其含义匹配",
-            "pairs": [
-                {
-                    "id": 1,
-                    "english": "throwing",
-                    "chinese": "拉坯",
-                    "phonetic": "/ˈθroʊɪŋ/"
-                },
-                {
-                    "id": 2,
-                    "english": "trimming",
-                    "chinese": "修坯",
-                    "phonetic": "/ˈtrɪmɪŋ/"
-                },
-                {
-                    "id": 3,
-                    "english": "glazing",
-                    "chinese": "施釉",
-                    "phonetic": "/ˈɡleɪzɪŋ/"
-                },
-                {
-                    "id": 4,
-                    "english": "firing",
-                    "chinese": "烧制",
-                    "phonetic": "/ˈfaɪərɪŋ/"
-                },
-                {
-                    "id": 5,
-                    "english": "wedging",
-                    "chinese": "练泥",
-                    "phonetic": "/ˈwedʒɪŋ/"
-                }
-            ],
-            "explanation": "These are the key steps in the traditional ceramic production process.",
-            "explanationCN": "这些是传统陶瓷生产过程中的关键步骤。"
-        }
-    ]
+  "exercises": [
+    {
+      "id": 1,
+      "chapterId": 1,
+      "type": "multiple-choice",
+      "question": "What is the characteristic color of Ru ware glaze?",
+      "questionCN": "汝瓷釉色的特征颜色是什么？",
+      "options": [
+        { "id": "a", "text": "Sky-blue (天青色)", "correct": true },
+        { "id": "b", "text": "Pure white (纯白色)", "correct": false },
+        { "id": "c", "text": "Deep green (深绿色)", "correct": false },
+        { "id": "d", "text": "Golden yellow (金黄色)", "correct": false }
+      ],
+      "explanation": "Ru ware is famous for its sky-blue celadon glaze, which resembles the clear sky after rain.",
+      "explanationCN": "汝瓷以其天青色釉而闻名，釉色如雨过天青云破处。"
+    },
+    {
+      "id": 2,
+      "chapterId": 1,
+      "type": "multiple-choice",
+      "question": "During which dynasty was Ru ware primarily produced?",
+      "questionCN": "汝瓷主要在哪个朝代生产？",
+      "options": [
+        { "id": "a", "text": "Tang Dynasty (唐朝)", "correct": false },
+        { "id": "b", "text": "Northern Song Dynasty (北宋)", "correct": true },
+        { "id": "c", "text": "Ming Dynasty (明朝)", "correct": false },
+        { "id": "d", "text": "Qing Dynasty (清朝)", "correct": false }
+      ],
+      "explanation": "Ru ware was produced for the imperial court during the Northern Song Dynasty (960–1127 AD).",
+      "explanationCN": "汝瓷主要生产于北宋时期（公元960-1127年），专为宫廷御用。"
+    },
+    {
+      "id": 3,
+      "chapterId": 1,
+      "type": "multiple-choice",
+      "question": "Approximately how many authentic Song Dynasty Ru ware pieces exist worldwide today?",
+      "questionCN": "目前全世界现存宋代汝瓷真品大约有多少件？",
+      "options": [
+        { "id": "a", "text": "About 60–70 pieces", "correct": true },
+        { "id": "b", "text": "About 600 pieces", "correct": false },
+        { "id": "c", "text": "About 6,000 pieces", "correct": false },
+        { "id": "d", "text": "Over 10,000 pieces", "correct": false }
+      ],
+      "explanation": "Only about 60–70 authentic Ru ware pieces survive in museums and private collections worldwide.",
+      "explanationCN": "目前全世界仅存约 60-70 件宋代汝瓷真品，极其珍贵。"
+    },
+    {
+      "id": 4,
+      "chapterId": 2,
+      "type": "multiple-choice",
+      "question": "What precious mineral was traditionally added to Ru ware glaze?",
+      "questionCN": "汝瓷釉料中传统上加入了哪种珍贵矿物？",
+      "options": [
+        { "id": "a", "text": "Agate (玛瑙)", "correct": true },
+        { "id": "b", "text": "Gold (黄金)", "correct": false },
+        { "id": "c", "text": "Diamond (钻石)", "correct": false },
+        { "id": "d", "text": "Copper (铜)", "correct": false }
+      ],
+      "explanation": "Powdered agate was added to the glaze formula, giving Ru ware its jade-like luster and depth.",
+      "explanationCN": "汝瓷釉料中加入玛瑙末，使釉面呈现温润如玉的光泽与质感。"
+    },
+    {
+      "id": 5,
+      "chapterId": 2,
+      "type": "matching",
+      "question": "Match the glaze characteristics with their Chinese meanings",
+      "questionCN": "将釉色特征与其含义匹配",
+      "pairs": [
+        { "id": 1, "english": "sky-blue", "chinese": "天青色", "phonetic": "" },
+        { "id": 2, "english": "jade-like", "chinese": "如玉般温润", "phonetic": "" },
+        { "id": 3, "english": "translucent", "chinese": "半透明", "phonetic": "/trænsˈluːsnt/" },
+        { "id": 4, "english": "lustrous", "chinese": "有光泽的", "phonetic": "/ˈlʌstrəs/" }
+      ],
+      "explanation": "These terms describe the unique aesthetic qualities of Ru ware glaze.",
+      "explanationCN": "这些术语描述了汝瓷釉色的独特美学品质。"
+    },
+    {
+      "id": 6,
+      "chapterId": 2,
+      "type": "multiple-choice",
+      "question": "What causes the 'ice crackle' (冰裂纹) patterns on Ru ware glaze?",
+      "questionCN": "汝瓷釉面“冰裂纹”开片是如何形成的？",
+      "options": [
+        { "id": "a", "text": "Hand-painting with a fine brush", "correct": false },
+        { "id": "b", "text": "Different shrinkage rates between body and glaze during cooling", "correct": true },
+        { "id": "c", "text": "Dropping the vessel on stone", "correct": false },
+        { "id": "d", "text": "Acid washing after firing", "correct": false }
+      ],
+      "explanation": "Crackle forms naturally when the glaze and ceramic body contract at different rates while cooling.",
+      "explanationCN": "开片是胎体与釉层在冷却过程中收缩率不同而自然形成的。"
+    },
+    {
+      "id": 7,
+      "chapterId": 3,
+      "type": "multiple-choice",
+      "question": "What is the primary clay material used in Ru ware production?",
+      "questionCN": "汝瓷生产中使用的主要粘土材料是什么？",
+      "options": [
+        { "id": "a", "text": "Kaolin clay (高岭土)", "correct": true },
+        { "id": "b", "text": "Red clay (红土)", "correct": false },
+        { "id": "c", "text": "Black clay (黑土)", "correct": false },
+        { "id": "d", "text": "Yellow clay (黄土)", "correct": false }
+      ],
+      "explanation": "Kaolin clay is the primary material used for making high-quality porcelain including Ru ware.",
+      "explanationCN": "高岭土是制作包括汝瓷在内的高品质瓷器的主要材料。"
+    },
+    {
+      "id": 8,
+      "chapterId": 3,
+      "type": "matching",
+      "question": "Match the craftsmanship terms with their meanings",
+      "questionCN": "将工艺术语与其含义匹配",
+      "pairs": [
+        { "id": 1, "english": "throwing", "chinese": "拉坯", "phonetic": "/ˈθroʊɪŋ/" },
+        { "id": 2, "english": "trimming", "chinese": "修坯", "phonetic": "/ˈtrɪmɪŋ/" },
+        { "id": 3, "english": "glazing", "chinese": "施釉", "phonetic": "/ˈɡleɪzɪŋ/" },
+        { "id": 4, "english": "firing", "chinese": "烧制", "phonetic": "/ˈfaɪərɪŋ/" },
+        { "id": 5, "english": "wedging", "chinese": "练泥", "phonetic": "/ˈwedʒɪŋ/" }
+      ],
+      "explanation": "These are the key steps in the traditional ceramic production process.",
+      "explanationCN": "这些是传统陶瓷生产过程中的关键步骤。"
+    },
+    {
+      "id": 9,
+      "chapterId": 3,
+      "type": "multiple-choice",
+      "question": "What are the tiny unglazed marks on the bottom of Ru ware called in English?",
+      "questionCN": "汝瓷器底的细小支烧痕迹（芝麻钉）在英文中通常称为什么？",
+      "options": [
+        { "id": "a", "text": "Sesame-seed spur marks", "correct": true },
+        { "id": "b", "text": "Gold leaf stamps", "correct": false },
+        { "id": "c", "text": "Dragon scales", "correct": false },
+        { "id": "d", "text": "Water ripples", "correct": false }
+      ],
+      "explanation": "Full-glaze firing on tiny kiln spurs leaves characteristic sesame-seed-sized spur marks (芝麻钉).",
+      "explanationCN": "满釉支烧工艺会在器底留下独特的“芝麻钉”支烧痕（sesame-seed spur marks）。"
+    },
+    {
+      "id": 10,
+      "chapterId": 4,
+      "type": "multiple-choice",
+      "question": "Which iconic Ru ware vessel is shaped like a blooming lotus flower?",
+      "questionCN": "哪件极具代表性的汝瓷器型呈盛开莲花状？",
+      "options": [
+        { "id": "a", "text": "Lotus-shaped warming bowl (莲花式温碗)", "correct": true },
+        { "id": "b", "text": "Three-legged incense burner (三足炉)", "correct": false },
+        { "id": "c", "text": "Square tea caddy (方茶罐)", "correct": false },
+        { "id": "d", "text": "Dragon-handle ewer (龙柄壶)", "correct": false }
+      ],
+      "explanation": "The Ru ware lotus-shaped warming bowl is a masterpiece housed in the National Palace Museum.",
+      "explanationCN": "汝窑天青釉莲花式温碗是汝瓷造型的巅峰代表作之一。"
+    },
+    {
+      "id": 11,
+      "chapterId": 4,
+      "type": "matching",
+      "question": "Match the Ru ware forms and decorative terms",
+      "questionCN": "将汝瓷器型与装饰术语匹配",
+      "pairs": [
+        { "id": 1, "english": "narcissus basin", "chinese": "水仙盆", "phonetic": "" },
+        { "id": 2, "english": "string-pattern zun", "chinese": "弦纹尊", "phonetic": "" },
+        { "id": 3, "english": "incised decoration", "chinese": "刻花装饰", "phonetic": "" },
+        { "id": 4, "english": "proportion", "chinese": "比例", "phonetic": "/prəˈpɔːrʃn/" }
+      ],
+      "explanation": "Ru ware emphasizes pure form and subtle decoration rather than ornate painting.",
+      "explanationCN": "汝瓷重器型比例与素雅装饰，不尚繁缛彩绘。"
+    },
+    {
+      "id": 12,
+      "chapterId": 4,
+      "type": "multiple-choice",
+      "question": "What aesthetic principle best describes Ru ware decoration?",
+      "questionCN": "最能概括汝瓷装饰风格的美学原则是什么？",
+      "options": [
+        { "id": "a", "text": "Heavy gold gilding", "correct": false },
+        { "id": "b", "text": "Simplicity and restraint (简约克制)", "correct": true },
+        { "id": "c", "text": "Multi-color overglaze enamels", "correct": false },
+        { "id": "d", "text": "Dense floral borders", "correct": false }
+      ],
+      "explanation": "Song Dynasty aesthetics prized understated elegance and minimal surface decoration.",
+      "explanationCN": "宋代美学崇尚“大道至简”，汝瓷以素雅纯净取胜。"
+    },
+    {
+      "id": 13,
+      "chapterId": 5,
+      "type": "multiple-choice",
+      "question": "In modern Ru ware design, what does 'ergonomics' focus on?",
+      "questionCN": "在现代汝瓷器皿设计中，ergonomics（人体工程学）关注什么？",
+      "options": [
+        { "id": "a", "text": "Ancient imperial rituals", "correct": false },
+        { "id": "b", "text": "Comfort and ease of human use (握持舒适度与实用性)", "correct": true },
+        { "id": "c", "text": "Shipping container dimensions", "correct": false },
+        { "id": "d", "text": "Mining depth of clay", "correct": false }
+      ],
+      "explanation": "Ergonomic design ensures modern Ru ware tea sets feel comfortable and balanced in the user's hand.",
+      "explanationCN": "人体工程学设计让现代汝瓷茶具更贴合握持习惯，兼顾美感与实用。"
+    },
+    {
+      "id": 14,
+      "chapterId": 5,
+      "type": "matching",
+      "question": "Match the modern design and innovation vocabulary",
+      "questionCN": "将现代设计与创新词汇匹配",
+      "pairs": [
+        { "id": 1, "english": "innovation", "chinese": "创新", "phonetic": "/ˌɪnəˈveɪʃn/" },
+        { "id": 2, "english": "prototype", "chinese": "原型/打样", "phonetic": "/ˈproʊtətaɪp/" },
+        { "id": 3, "english": "sustainability", "chinese": "可持续性", "phonetic": "" },
+        { "id": 4, "english": "cultural creative product", "chinese": "文创产品", "phonetic": "" }
+      ],
+      "explanation": "Modern Ru ware blends Song aesthetics with contemporary lifestyle needs.",
+      "explanationCN": "现代汝瓷通过文创与功能创新融入当代日常生活。"
+    },
+    {
+      "id": 15,
+      "chapterId": 5,
+      "type": "multiple-choice",
+      "question": "Which combination best reflects contemporary Ru ware cultural creative design?",
+      "questionCN": "以下哪种思路最体现当代汝瓷文创设计？",
+      "options": [
+        { "id": "a", "text": "Copying ancient pieces without any change", "correct": false },
+        { "id": "b", "text": "Combining traditional sky-blue glaze with modern daily objects", "correct": true },
+        { "id": "c", "text": "Replacing porcelain with plastic", "correct": false },
+        { "id": "d", "text": "Hiding the glaze under dark paint", "correct": false }
+      ],
+      "explanation": "Successful cultural creative products preserve core heritage elements while adapting to modern use.",
+      "explanationCN": "优秀的文创设计在保留天青釉等文化基因的同时，赋能现代生活器物。"
+    },
+    {
+      "id": 16,
+      "chapterId": 6,
+      "type": "multiple-choice",
+      "question": "How do smart kilns improve modern Ru ware manufacturing?",
+      "questionCN": "智能窑炉如何提升现代汝瓷制造水平？",
+      "options": [
+        { "id": "a", "text": "By eliminating the need for clay", "correct": false },
+        { "id": "b", "text": "By precisely monitoring temperature and reducing atmosphere", "correct": true },
+        { "id": "c", "text": "By firing porcelain at room temperature", "correct": false },
+        { "id": "d", "text": "By painting glaze onto finished metal", "correct": false }
+      ],
+      "explanation": "Digital sensors regulate kiln temperature curves and reduction atmosphere to boost yield.",
+      "explanationCN": "智能传感器可精准控制升温曲线与还原气氛，大幅提高汝瓷成品率。"
+    },
+    {
+      "id": 17,
+      "chapterId": 6,
+      "type": "matching",
+      "question": "Match the smart manufacturing vocabulary",
+      "questionCN": "将智能制造相关术语匹配",
+      "pairs": [
+        { "id": 1, "english": "automation", "chinese": "自动化", "phonetic": "/ˌɔːtəˈmeɪʃn/" },
+        { "id": 2, "english": "quality inspection", "chinese": "质量检测", "phonetic": "" },
+        { "id": 3, "english": "sensor", "chinese": "传感器", "phonetic": "/ˈsensər/" },
+        { "id": 4, "english": "yield rate", "chinese": "成品率", "phonetic": "" }
+      ],
+      "explanation": "Smart production integrates digital control into traditional ceramic workflows.",
+      "explanationCN": "智能制造将数字化监测引入传统制瓷工艺。"
+    },
+    {
+      "id": 18,
+      "chapterId": 6,
+      "type": "multiple-choice",
+      "question": "What role can 3D printing play in modern ceramic production?",
+      "questionCN": "3D 打印技术在现代陶瓷生产中可以发挥什么作用？",
+      "options": [
+        { "id": "a", "text": "Rapid prototyping and complex mold creation (快速打样与复杂模具制作)", "correct": true },
+        { "id": "b", "text": "Mining raw agate from mountains", "correct": false },
+        { "id": "c", "text": "Replacing museum glass cases", "correct": false },
+        { "id": "d", "text": "Translating ancient poetry", "correct": false }
+      ],
+      "explanation": "3D printing helps designers test vessel proportions quickly and build precise molds.",
+      "explanationCN": "3D 打印可用于快速验证器型比例及制作高精度模具。"
+    },
+    {
+      "id": 19,
+      "chapterId": 7,
+      "type": "multiple-choice",
+      "question": "When marketing Ru ware internationally, what is the 'unique selling proposition' (USP)?",
+      "questionCN": "在汝瓷国际营销中，“独特卖点 (USP)”主要指什么？",
+      "options": [
+        { "id": "a", "text": "Lowest possible price", "correct": false },
+        { "id": "b", "text": "Imperial Song heritage, sky-blue agate glaze, and intangible craft", "correct": true },
+        { "id": "c", "text": "Disposable packaging", "correct": false },
+        { "id": "d", "text": "Mass-market plastic look", "correct": false }
+      ],
+      "explanation": "Cultural storytelling and authentic craftsmanship form Ru ware's core international value.",
+      "explanationCN": "宋代皇家文化底蕴、天青玛瑙釉与非遗技艺是汝瓷出海的核心卖点。"
+    },
+    {
+      "id": 20,
+      "chapterId": 7,
+      "type": "matching",
+      "question": "Match the international trade and marketing terms",
+      "questionCN": "将国际贸易与营销词汇匹配",
+      "pairs": [
+        { "id": 1, "english": "branding", "chinese": "品牌建设", "phonetic": "" },
+        { "id": 2, "english": "target market", "chinese": "目标市场", "phonetic": "" },
+        { "id": 3, "english": "cross-border e-commerce", "chinese": "跨境电商", "phonetic": "" },
+        { "id": 4, "english": "customs clearance", "chinese": "清关", "phonetic": "" }
+      ],
+      "explanation": "These terms are essential for introducing Ru ware brands to global buyers.",
+      "explanationCN": "这些商务英语词汇是汝瓷品牌走向国际市场的基础。"
+    },
+    {
+      "id": 21,
+      "chapterId": 7,
+      "type": "multiple-choice",
+      "question": "Why is protective packaging especially critical in Ru ware export?",
+      "questionCN": "为什么在汝瓷出口贸易中防护包装尤为关键？",
+      "options": [
+        { "id": "a", "text": "Porcelain is fragile and requires shock-absorbing protection", "correct": true },
+        { "id": "b", "text": "To make the parcel heavier", "correct": false },
+        { "id": "c", "text": "To hide the brand logo", "correct": false },
+        { "id": "d", "text": "To increase customs tariffs", "correct": false }
+      ],
+      "explanation": "Fragile ceramic artworks need shockproof, moisture-resistant packaging for long-distance shipping.",
+      "explanationCN": "瓷器属于易碎品，跨国长途运输必须采用防震防潮的专业包装。"
+    },
+    {
+      "id": 22,
+      "chapterId": 8,
+      "type": "multiple-choice",
+      "question": "What does 'provenance' refer to when collecting Ru ware?",
+      "questionCN": "在汝瓷收藏与鉴赏中，provenance（流传有序/出处）指什么？",
+      "options": [
+        { "id": "a", "text": "The documented history of ownership and origin", "correct": true },
+        { "id": "b", "text": "The weight of the shipping box", "correct": false },
+        { "id": "c", "text": "The firing fuel used", "correct": false },
+        { "id": "d", "text": "The diameter of the rim", "correct": false }
+      ],
+      "explanation": "Clear provenance verifies an artwork's authenticity and significantly increases its value.",
+      "explanationCN": "清晰的传承来源记录（provenance）是判断文物真伪与价值的重要依据。"
+    },
+    {
+      "id": 23,
+      "chapterId": 8,
+      "type": "matching",
+      "question": "Match the appreciation and collection terms",
+      "questionCN": "将鉴赏与收藏专业术语匹配",
+      "pairs": [
+        { "id": 1, "english": "authenticity", "chinese": "真实性/真伪", "phonetic": "" },
+        { "id": 2, "english": "patina", "chinese": "包浆/岁月光泽", "phonetic": "/pəˈtiːnə/" },
+        { "id": 3, "english": "auction", "chinese": "拍卖", "phonetic": "/ˈɔːkʃn/" },
+        { "id": 4, "english": "connoisseur", "chinese": "鉴赏家", "phonetic": "/ˌkɑːnəˈsɜːr/" }
+      ],
+      "explanation": "These words are frequently used in museum catalogs and international art auctions.",
+      "explanationCN": "这些术语常见于博物馆图录与国际艺术品拍卖会。"
+    },
+    {
+      "id": 24,
+      "chapterId": 8,
+      "type": "multiple-choice",
+      "question": "Which aspect is NOT typically examined first when appraising Ru ware?",
+      "questionCN": "鉴赏汝瓷时，通常考察的核心要素不包括哪一项？",
+      "options": [
+        { "id": "a", "text": "Glaze color and luster", "correct": false },
+        { "id": "b", "text": "Crackle pattern and spur marks", "correct": false },
+        { "id": "c", "text": "Form and proportion", "correct": false },
+        { "id": "d", "text": "Plastic barcode label", "correct": true }
+      ],
+      "explanation": "Appraisers examine glaze, clay body, crackle, spur marks, and form.",
+      "explanationCN": "汝瓷鉴赏主要从釉色、胎质、开片、支烧痕与器型比例入手。"
+    },
+    {
+      "id": 25,
+      "chapterId": 9,
+      "type": "multiple-choice",
+      "question": "What does 'intangible cultural heritage' (非物质文化遗产) refer to in Ru ware?",
+      "questionCN": "汝瓷领域中的“非物质文化遗产 (intangible cultural heritage)”主要指什么？",
+      "options": [
+        { "id": "a", "text": "The traditional firing and glazing skills passed down by artisans", "correct": true },
+        { "id": "b", "text": "Only the display cabinets in museums", "correct": false },
+        { "id": "c", "text": "Modern factory electricity bills", "correct": false },
+        { "id": "d", "text": "Online advertisement banners", "correct": false }
+      ],
+      "explanation": "Ru porcelain firing technique is recognized as national intangible cultural heritage.",
+      "explanationCN": "汝瓷烧制技艺是中国国家级非物质文化遗产，强调匠人口传心授的活态传承。"
+    },
+    {
+      "id": 26,
+      "chapterId": 9,
+      "type": "matching",
+      "question": "Match the cross-cultural communication terms",
+      "questionCN": "将跨文化交流词汇匹配",
+      "pairs": [
+        { "id": 1, "english": "cultural heritage", "chinese": "文化遗产", "phonetic": "" },
+        { "id": 2, "english": "exhibition", "chinese": "展览", "phonetic": "/ˌeksɪˈbɪʃn/" },
+        { "id": 3, "english": "mutual learning", "chinese": "互学互鉴", "phonetic": "" },
+        { "id": 4, "english": "diplomacy", "chinese": "外交", "phonetic": "/dɪˈploʊməsi/" }
+      ],
+      "explanation": "Ceramics serve as a cultural bridge connecting China with the world.",
+      "explanationCN": "陶瓷是连接中外文化交流与文明互鉴的重要桥梁。"
+    },
+    {
+      "id": 27,
+      "chapterId": 9,
+      "type": "multiple-choice",
+      "question": "Which English phrase best translates '雨过天晴云破处' for international audiences?",
+      "questionCN": "向国际友人翻译“雨过天晴云破处”时，哪种英文表达最传神？",
+      "options": [
+        { "id": "a", "text": "The sky blue that appears when clouds break after rain", "correct": true },
+        { "id": "b", "text": "Heavy thunderstorm in summer", "correct": false },
+        { "id": "c", "text": "Dark grey winter fog", "correct": false },
+        { "id": "d", "text": "Bright neon blue light", "correct": false }
+      ],
+      "explanation": "Translating both the imagery (breaking clouds after rain) and the color conveys the poetic beauty.",
+      "explanationCN": "同时保留雨后云破的意象与天青色泽，最能传达宋代诗意美学。"
+    },
+    {
+      "id": 28,
+      "chapterId": 10,
+      "type": "multiple-choice",
+      "question": "What is the main advantage of 'non-destructive testing' in Ru ware conservation?",
+      "questionCN": "在汝瓷文物保护中，“无损检测 (non-destructive testing)”的主要优势是什么？",
+      "options": [
+        { "id": "a", "text": "Analyzing composition without damaging the precious artifact", "correct": true },
+        { "id": "b", "text": "Breaking the vessel to inspect inside", "correct": false },
+        { "id": "c", "text": "Repainting the entire surface", "correct": false },
+        { "id": "d", "text": "Melting the glaze again", "correct": false }
+      ],
+      "explanation": "Techniques like XRF allow scientists to study glaze chemistry without harming rare relics.",
+      "explanationCN": "X射线荧光等无损检测技术可在不损伤珍贵文物的前提下分析胎釉成分。"
+    },
+    {
+      "id": 29,
+      "chapterId": 10,
+      "type": "matching",
+      "question": "Match the restoration and conservation terms",
+      "questionCN": "将修复与文物保护术语匹配",
+      "pairs": [
+        { "id": 1, "english": "restoration", "chinese": "修复", "phonetic": "/ˌrestəˈreɪʃn/" },
+        { "id": 2, "english": "conservation", "chinese": "保护/保存", "phonetic": "/ˌkɑːnsərˈveɪʃn/" },
+        { "id": 3, "english": "reversibility", "chinese": "可逆性原则", "phonetic": "" },
+        { "id": 4, "english": "humidity control", "chinese": "湿度控制", "phonetic": "" }
+      ],
+      "explanation": "Modern conservation follows minimal intervention and reversibility principles.",
+      "explanationCN": "现代文物保护遵循最小干预与可逆性原则。"
+    },
+    {
+      "id": 30,
+      "chapterId": 10,
+      "type": "multiple-choice",
+      "question": "What does the 'reversibility' principle mean in ceramic restoration?",
+      "questionCN": "陶瓷修复中的“可逆性原则 (reversibility)”是什么意思？",
+      "options": [
+        { "id": "a", "text": "Restoration materials can be safely removed in the future without harming the original", "correct": true },
+        { "id": "b", "text": "Turning fired porcelain back into raw clay", "correct": false },
+        { "id": "c", "text": "Using permanent industrial superglue", "correct": false },
+        { "id": "d", "text": "Exhibiting the piece upside down", "correct": false }
+      ],
+      "explanation": "Reversible adhesives and fillers ensure future conservators can re-treat artifacts safely.",
+      "explanationCN": "可逆性原则要求修复材料日后可被安全去除，不损伤文物本体。"
+    }
+  ]
 }

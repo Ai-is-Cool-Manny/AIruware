@@ -88,6 +88,9 @@ export default function ChapterPage() {
     const [activeSectionId, setActiveSectionId] = useState<string | null>(null)
     const [mobileTocOpen, setMobileTocOpen] = useState(false)
     const [completedSections, setCompletedSections] = useState<Set<string>>(new Set())
+    const [isSpeaking, setIsSpeaking] = useState(false)
+    const [speechRate, setSpeechRate] = useState(1.0)
+    const [revealAnswerKey, setRevealAnswerKey] = useState(false)
 
     // Chapter-specific exercises state
     const [chapterExercises, setChapterExercises] = useState<ChapterExercise[]>([])
@@ -177,6 +180,57 @@ export default function ChapterPage() {
     const currentSection =
         currentSectionIndex >= 0 ? allSections[currentSectionIndex] : allSections[0]
 
+    useEffect(() => {
+        if (!chapter) return
+        try {
+            localStorage.setItem(
+                'ruware_last_studied',
+                JSON.stringify({
+                    slug: chapter.slug,
+                    chapter: chapter.frontmatter.chapter,
+                    titleCN: chapter.frontmatter.titleCN,
+                    sectionTitle: currentSection?.title || '',
+                    updatedAt: new Date().toISOString(),
+                })
+            )
+        } catch {
+            // ignore
+        }
+    }, [chapter, currentSection])
+
+    useEffect(() => {
+        return () => {
+            if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel()
+            }
+        }
+    }, [])
+
+    const toggleSpeakSection = () => {
+        if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
+        if (isSpeaking) {
+            window.speechSynthesis.cancel()
+            setIsSpeaking(false)
+            return
+        }
+        const rawText = (currentSection?.fullMarkdown || chapter?.content || '')
+            .replace(/```[\s\S]*?```/g, ' ')
+            .replace(/\|[^\n]*\|/g, ' ')
+            .replace(/[#*_`>~-]/g, ' ')
+            .replace(/[\u4e00-\u9fa5（）【】，。；：？！、“”‘’]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim()
+        if (!rawText) return
+        window.speechSynthesis.cancel()
+        const utterance = new SpeechSynthesisUtterance(rawText.slice(0, 3500))
+        utterance.lang = 'en-US'
+        utterance.rate = speechRate
+        utterance.onend = () => setIsSpeaking(false)
+        utterance.onerror = () => setIsSpeaking(false)
+        setIsSpeaking(true)
+        window.speechSynthesis.speak(utterance)
+    }
+
     const progressPercent =
         trackableSections.length > 0
             ? Math.round(
@@ -187,6 +241,11 @@ export default function ChapterPage() {
             : 0
 
     const handleSelectSection = (sectionId: string, subId?: string) => {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+            window.speechSynthesis.cancel()
+            setIsSpeaking(false)
+        }
+        setRevealAnswerKey(false)
         setActiveSectionId(sectionId)
         setActiveMode('reading')
         setMobileTocOpen(false)
@@ -543,30 +602,74 @@ export default function ChapterPage() {
                                             </button>
                                         </div>
 
-                                        {readingView === 'section' && currentSection && (
-                                            <button
-                                                onClick={() => toggleSectionComplete(currentSection.id)}
-                                                className={`px-4 py-1.5 rounded-xl text-xs font-medium transition-colors ${
-                                                    completedSections.has(currentSection.id)
-                                                        ? 'bg-green-100 text-green-700'
-                                                        : 'bg-ruware-sky-50 text-ruware-sky-700 hover:bg-ruware-sky-100'
-                                                }`}
-                                            >
-                                                {completedSections.has(currentSection.id)
-                                                    ? '✓ 本节已学完'
-                                                    : '标记本节完成'}
-                                            </button>
-                                        )}
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            {/* TTS Audio Reader */}
+                                            <div className="flex items-center gap-1 bg-ruware-clay-100 p-1 rounded-xl">
+                                                <button
+                                                    onClick={toggleSpeakSection}
+                                                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                                                        isSpeaking
+                                                            ? 'bg-red-500 text-white'
+                                                            : 'bg-white text-ruware-kiln-700 hover:text-ruware-sky-600 shadow-sm'
+                                                    }`}
+                                                >
+                                                    {isSpeaking ? '⏹ 停止朗读' : '🔊 朗读本节英文'}
+                                                </button>
+                                                <select
+                                                    value={speechRate}
+                                                    onChange={e => setSpeechRate(Number(e.target.value))}
+                                                    className="bg-transparent text-xs text-ruware-kiln-600 px-1.5 py-1 outline-none"
+                                                    title="朗读语速"
+                                                >
+                                                    <option value={0.8}>0.8x</option>
+                                                    <option value={1.0}>1.0x</option>
+                                                    <option value={1.2}>1.2x</option>
+                                                </select>
+                                            </div>
+
+                                            {readingView === 'section' && currentSection && (
+                                                <button
+                                                    onClick={() => toggleSectionComplete(currentSection.id)}
+                                                    className={`px-4 py-1.5 rounded-xl text-xs font-medium transition-colors ${
+                                                        completedSections.has(currentSection.id)
+                                                            ? 'bg-green-100 text-green-700'
+                                                            : 'bg-ruware-sky-50 text-ruware-sky-700 hover:bg-ruware-sky-100'
+                                                    }`}
+                                                >
+                                                    {completedSections.has(currentSection.id)
+                                                        ? '✓ 本节已学完'
+                                                        : '标记本节完成'}
+                                                </button>
+                                            )}
+                                        </div>
                                     </div>
 
                                     {readingView === 'section' && currentSection ? (
                                         <div>
-                                            <div
-                                                className="prose-ruware"
-                                                dangerouslySetInnerHTML={{
-                                                    __html: currentSection.htmlContent || '',
-                                                }}
-                                            />
+                                            {currentSection.category === 'answer' && !revealAnswerKey ? (
+                                                <div className="p-8 rounded-2xl bg-ruware-clay-50 border border-ruware-clay-200 text-center my-4">
+                                                    <div className="text-4xl mb-3">🔐</div>
+                                                    <h4 className="text-lg font-bold text-ruware-kiln-800 mb-2">
+                                                        本节为课后参考答案 (Answer Key)
+                                                    </h4>
+                                                    <p className="text-sm text-ruware-kiln-600 mb-5">
+                                                        建议先独立完成各部分练习，再点击下方按钮核对参考答案
+                                                    </p>
+                                                    <button
+                                                        onClick={() => setRevealAnswerKey(true)}
+                                                        className="btn-primary text-sm px-6 py-2.5"
+                                                    >
+                                                        👀 点击显示参考答案
+                                                    </button>
+                                                </div>
+                                            ) : (
+                                                <div
+                                                    className="prose-ruware"
+                                                    dangerouslySetInnerHTML={{
+                                                        __html: currentSection.htmlContent || '',
+                                                    }}
+                                                />
+                                            )}
 
                                             {/* Section Prev/Next Controls */}
                                             <div className="flex items-center justify-between gap-4 mt-10 pt-6 border-t border-ruware-clay-200">
@@ -896,10 +999,10 @@ export default function ChapterPage() {
                                     </p>
 
                                     <Link
-                                        href="/assistant"
+                                        href={`/assistant?unit=${chapter.frontmatter.chapter}`}
                                         className="btn-primary inline-flex items-center gap-2"
                                     >
-                                        <span>打开 AI 助教对话</span>
+                                        <span>带着 Unit {chapter.frontmatter.chapter} 上下文打开 AI 助教</span>
                                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                                         </svg>

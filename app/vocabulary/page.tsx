@@ -19,10 +19,18 @@ export default function VocabularyPage() {
     const [searchQuery, setSearchQuery] = useState('')
     const [selectedLevel, setSelectedLevel] = useState('全部')
     const [selectedChapter, setSelectedChapter] = useState<number>(0)
+    const [starredWords, setStarredWords] = useState<Set<string>>(new Set())
+    const [onlyStarred, setOnlyStarred] = useState(false)
 
     const levels = ['全部', '初级', '中级', '高级']
 
     useEffect(() => {
+        try {
+            const saved = localStorage.getItem('ruware_vocab_stars')
+            if (saved) setStarredWords(new Set(JSON.parse(saved)))
+        } catch {
+            // ignore
+        }
         fetch('/api/vocabulary')
             .then(res => res.json())
             .then(data => {
@@ -33,6 +41,21 @@ export default function VocabularyPage() {
                 setLoading(false)
             })
     }, [])
+
+    const toggleStar = (word: string) => {
+        const next = new Set(starredWords)
+        if (next.has(word)) {
+            next.delete(word)
+        } else {
+            next.add(word)
+        }
+        setStarredWords(next)
+        try {
+            localStorage.setItem('ruware_vocab_stars', JSON.stringify(Array.from(next)))
+        } catch {
+            // ignore
+        }
+    }
 
     const chapterOptions = useMemo(() => {
         const map = new Map<number, string>()
@@ -54,9 +77,10 @@ export default function VocabularyPage() {
                 item.example.toLowerCase().includes(q)
             const matchesLevel = selectedLevel === '全部' || item.level === selectedLevel
             const matchesChapter = selectedChapter === 0 || item.chapter === selectedChapter
-            return matchesSearch && matchesLevel && matchesChapter
+            const matchesStar = !onlyStarred || starredWords.has(item.word)
+            return matchesSearch && matchesLevel && matchesChapter && matchesStar
         })
-    }, [vocabularyData, searchQuery, selectedLevel, selectedChapter])
+    }, [vocabularyData, searchQuery, selectedLevel, selectedChapter, onlyStarred, starredWords])
 
     const speakWord = (text: string) => {
         if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -138,6 +162,12 @@ export default function VocabularyPage() {
                                     {level}
                                 </button>
                             ))}
+                            <button
+                                onClick={() => setOnlyStarred(!onlyStarred)}
+                                className={onlyStarred ? 'btn-pill-active' : 'btn-pill'}
+                            >
+                                ⭐ 生词本 ({starredWords.size})
+                            </button>
                         </div>
                         <span className="text-sm text-ruware-kiln-500">
                             当前显示 <strong className="text-ruware-sky-600">{filteredVocabulary.length}</strong> 个词汇
@@ -167,13 +197,26 @@ export default function VocabularyPage() {
                                                 {item.chinese}
                                             </div>
                                         </div>
-                                        <button
-                                            onClick={() => speakWord(item.word)}
-                                            title="朗读单词"
-                                            className="p-2 rounded-lg bg-ruware-sky-50 text-ruware-sky-600 hover:bg-ruware-sky-100 transition-colors"
-                                        >
-                                            🔊
-                                        </button>
+                                        <div className="flex items-center gap-1.5">
+                                            <button
+                                                onClick={() => toggleStar(item.word)}
+                                                title={starredWords.has(item.word) ? '移出生词本' : '加入生词本'}
+                                                className={`p-2 rounded-lg transition-colors ${
+                                                    starredWords.has(item.word)
+                                                        ? 'bg-amber-100 text-amber-600'
+                                                        : 'bg-ruware-clay-100 text-ruware-kiln-400 hover:text-amber-500'
+                                                }`}
+                                            >
+                                                {starredWords.has(item.word) ? '⭐' : '☆'}
+                                            </button>
+                                            <button
+                                                onClick={() => speakWord(item.word)}
+                                                title="朗读单词"
+                                                className="p-2 rounded-lg bg-ruware-sky-50 text-ruware-sky-600 hover:bg-ruware-sky-100 transition-colors"
+                                            >
+                                                🔊
+                                            </button>
+                                        </div>
                                     </div>
 
                                     {item.example && (

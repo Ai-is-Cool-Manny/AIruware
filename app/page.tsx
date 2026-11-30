@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
+import ContinueLearningBanner from '@/components/ContinueLearningBanner'
 
 interface Chapter {
     slug: string
@@ -126,6 +127,8 @@ export default function HomePage() {
                             </button>
                         ))}
                     </div>
+
+                    <ContinueLearningBanner />
 
                     {/* Course Cards Grid */}
                     {loading ? (

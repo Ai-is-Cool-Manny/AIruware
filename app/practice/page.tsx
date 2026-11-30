@@ -32,11 +32,18 @@ export default function PracticePage() {
     const [bankQuestions, setBankQuestions] = useState<QuizQuestion[]>([])
     const [totalBankCount, setTotalBankCount] = useState(0)
     const [completedCount, setCompletedCount] = useState(0)
+    const [wrongIds, setWrongIds] = useState<number[]>([])
 
     useEffect(() => {
         const savedCount = localStorage.getItem('ruware_practice_completed')
         if (savedCount) {
             setCompletedCount(parseInt(savedCount, 10) || 0)
+        }
+        try {
+            const savedWrong = localStorage.getItem('ruware_wrong_questions')
+            if (savedWrong) setWrongIds(JSON.parse(savedWrong))
+        } catch {
+            // ignore
         }
         fetch('/data/questions.json')
             .then(res => res.json())
@@ -122,7 +129,11 @@ export default function PracticePage() {
         },
     ]
 
-    const quizQuestions = bankQuestions.length > 0 ? bankQuestions : fallbackQuestions
+    const baseQuestions = bankQuestions.length > 0 ? bankQuestions : fallbackQuestions
+    const quizQuestions =
+        selectedExercise === 'wrong'
+            ? baseQuestions.filter(q => wrongIds.includes(q.id))
+            : baseQuestions
 
     const handleAnswerSelect = (answerIndex: number) => {
         if (!showResult) {
@@ -133,8 +144,19 @@ export default function PracticePage() {
     const handleSubmitAnswer = () => {
         if (selectedAnswer !== null) {
             setShowResult(true)
-            if (selectedAnswer === quizQuestions[currentQuestion].correctAnswer) {
+            const cur = quizQuestions[currentQuestion]
+            const isRight = selectedAnswer === cur.correctAnswer
+            if (isRight) {
                 setScore(score + 1)
+                if (wrongIds.includes(cur.id)) {
+                    const nextWrong = wrongIds.filter(id => id !== cur.id)
+                    setWrongIds(nextWrong)
+                    localStorage.setItem('ruware_wrong_questions', JSON.stringify(nextWrong))
+                }
+            } else if (!wrongIds.includes(cur.id)) {
+                const nextWrong = [...wrongIds, cur.id]
+                setWrongIds(nextWrong)
+                localStorage.setItem('ruware_wrong_questions', JSON.stringify(nextWrong))
             }
         }
     }
@@ -207,8 +229,8 @@ export default function PracticePage() {
         )
     }
 
-    if (selectedExercise) {
-        const question = quizQuestions[currentQuestion]
+    if (selectedExercise && quizQuestions.length > 0) {
+        const question = quizQuestions[currentQuestion] || quizQuestions[0]
 
         return (
             <div className="min-h-screen bg-ruware-clay-100 py-12">
@@ -364,12 +386,36 @@ export default function PracticePage() {
                             <div className="text-sm text-ruware-kiln-600">覆盖课程单元</div>
                         </div>
                         <div className="card-warm p-5 text-center">
-                            <div className="text-2xl font-bold text-orange-600">{bankQuestions.length || 4}</div>
-                            <div className="text-sm text-ruware-kiln-600">在线选择题</div>
+                            <div className="text-2xl font-bold text-orange-600">{wrongIds.length}</div>
+                            <div className="text-sm text-ruware-kiln-600">错题本待复习</div>
                         </div>
                     </div>
                 </div>
             </section>
+
+            {/* Wrong Questions Review Banner */}
+            {wrongIds.length > 0 && (
+                <section className="pb-4">
+                    <div className="container-custom">
+                        <div className="rounded-2xl bg-amber-50 border border-amber-200 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div>
+                                <div className="font-bold text-ruware-kiln-800">
+                                    📕 错题本中有 {wrongIds.length} 道待复习题目
+                                </div>
+                                <div className="text-xs text-ruware-kiln-600 mt-1">
+                                    答对后将自动从错题本移出
+                                </div>
+                            </div>
+                            <button
+                                onClick={() => setSelectedExercise('wrong')}
+                                className="btn-primary text-sm px-5 py-2 whitespace-nowrap"
+                            >
+                                专项复习错题 →
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            )}
 
             {/* Exercise Types */}
             <section className="py-8 pb-16">
