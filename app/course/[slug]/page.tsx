@@ -3,6 +3,13 @@
 import { useState, useEffect, useMemo } from 'react'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
+import {
+    playNaturalSpeech,
+    stopNaturalSpeech,
+    extractEnglishForSpeech,
+    type VoiceId,
+    type TtsState,
+} from '@/lib/tts-player'
 
 interface SubSection {
     id: string
@@ -88,7 +95,12 @@ export default function ChapterPage() {
     const [activeSectionId, setActiveSectionId] = useState<string | null>(null)
     const [mobileTocOpen, setMobileTocOpen] = useState(false)
     const [completedSections, setCompletedSections] = useState<Set<string>>(new Set())
-    const [isSpeaking, setIsSpeaking] = useState(false)
+    const [ttsState, setTtsState] = useState<TtsState>({
+        status: 'idle',
+        currentChunk: 0,
+        totalChunks: 0,
+    })
+    const [speechVoice, setSpeechVoice] = useState<VoiceId>('en-US-JennyNeural')
     const [speechRate, setSpeechRate] = useState(1.0)
     const [revealAnswerKey, setRevealAnswerKey] = useState(false)
 
@@ -200,35 +212,28 @@ export default function ChapterPage() {
 
     useEffect(() => {
         return () => {
-            if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-                window.speechSynthesis.cancel()
-            }
+            stopNaturalSpeech()
         }
     }, [])
 
     const toggleSpeakSection = () => {
-        if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
-        if (isSpeaking) {
-            window.speechSynthesis.cancel()
-            setIsSpeaking(false)
+        if (ttsState.status !== 'idle') {
+            stopNaturalSpeech()
+            setTtsState({ status: 'idle', currentChunk: 0, totalChunks: 0 })
             return
         }
-        const rawText = (currentSection?.fullMarkdown || chapter?.content || '')
-            .replace(/```[\s\S]*?```/g, ' ')
-            .replace(/\|[^\n]*\|/g, ' ')
-            .replace(/[#*_`>~-]/g, ' ')
-            .replace(/[\u4e00-\u9fa5（）【】，。；：？！、“”‘’]/g, ' ')
-            .replace(/\s+/g, ' ')
-            .trim()
-        if (!rawText) return
-        window.speechSynthesis.cancel()
-        const utterance = new SpeechSynthesisUtterance(rawText.slice(0, 3500))
-        utterance.lang = 'en-US'
-        utterance.rate = speechRate
-        utterance.onend = () => setIsSpeaking(false)
-        utterance.onerror = () => setIsSpeaking(false)
-        setIsSpeaking(true)
-        window.speechSynthesis.speak(utterance)
+        const sourceMd =
+            readingView === 'section' && currentSection
+                ? currentSection.fullMarkdown
+                : chapter?.content || ''
+        const cleanEnglish = extractEnglishForSpeech(sourceMd)
+        if (!cleanEnglish) return
+
+        playNaturalSpeech(cleanEnglish, {
+            voice: speechVoice,
+            rate: speechRate,
+            onStateChange: setTtsState,
+        })
     }
 
     const progressPercent =
@@ -241,10 +246,8 @@ export default function ChapterPage() {
             : 0
 
     const handleSelectSection = (sectionId: string, subId?: string) => {
-        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-            window.speechSynthesis.cancel()
-            setIsSpeaking(false)
-        }
+        stopNaturalSpeech()
+        setTtsState({ status: 'idle', currentChunk: 0, totalChunks: 0 })
         setRevealAnswerKey(false)
         setActiveSectionId(sectionId)
         setActiveMode('reading')
@@ -603,18 +606,32 @@ export default function ChapterPage() {
                                         </div>
 
                                         <div className="flex flex-wrap items-center gap-2">
-                                            {/* TTS Audio Reader */}
-                                            <div className="flex items-center gap-1 bg-ruware-clay-100 p-1 rounded-xl">
+                                            {/* Neural TTS Audio Reader */}
+                                            <div className="flex flex-wrap items-center gap-1 bg-ruware-clay-100 p-1 rounded-xl">
                                                 <button
                                                     onClick={toggleSpeakSection}
                                                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                                                        isSpeaking
+                                                        ttsState.status !== 'idle'
                                                             ? 'bg-red-500 text-white'
                                                             : 'bg-white text-ruware-kiln-700 hover:text-ruware-sky-600 shadow-sm'
                                                     }`}
                                                 >
-                                                    {isSpeaking ? '⏹ 停止朗读' : '🔊 朗读本节英文'}
+                                                    {ttsState.status === 'loading'
+                                                        ? `⏳ 合成语音 (${ttsState.currentChunk}/${ttsState.totalChunks}) · 停止`
+                                                        : ttsState.status === 'playing'
+                                                          ? `⏹ 朗读中 (${ttsState.currentChunk}/${ttsState.totalChunks})`
+                                                          : '🎙️ 自然人声朗读'}
                                                 </button>
+                                                <select
+                                                    value={speechVoice}
+                                                    onChange={e => setSpeechVoice(e.target.value as VoiceId)}
+                                                    className="bg-transparent text-xs text-ruware-kiln-600 px-1.5 py-1 outline-none"
+                                                    title="朗读音色"
+                                                >
+                                                    <option value="en-US-JennyNeural">美式女声</option>
+                                                    <option value="en-US-GuyNeural">美式男声</option>
+                                                    <option value="en-GB-SoniaNeural">英式女声</option>
+                                                </select>
                                                 <select
                                                     value={speechRate}
                                                     onChange={e => setSpeechRate(Number(e.target.value))}

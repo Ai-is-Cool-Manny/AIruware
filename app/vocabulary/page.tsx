@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react'
 import Link from 'next/link'
+import { playNaturalSpeech } from '@/lib/tts-player'
 
 interface VocabularyItem {
     word: string
@@ -83,13 +84,7 @@ export default function VocabularyPage() {
     }, [vocabularyData, searchQuery, selectedLevel, selectedChapter, onlyStarred, starredWords])
 
     const speakWord = (text: string) => {
-        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-            window.speechSynthesis.cancel()
-            const utterance = new SpeechSynthesisUtterance(text)
-            utterance.lang = 'en-US'
-            utterance.rate = 0.9
-            window.speechSynthesis.speak(utterance)
-        }
+        playNaturalSpeech(text, { voice: 'en-US-JennyNeural', rate: 0.95 })
     }
 
     return (

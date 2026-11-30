@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
+import { playNaturalSpeech } from '@/lib/tts-player'
 
 type AssistantMode = 'polish' | 'translate' | 'roleplay' | 'qa'
 
@@ -110,13 +111,7 @@ function AssistantContent() {
     }, [searchParams])
 
     const speakEnglish = (text: string) => {
-        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-            window.speechSynthesis.cancel()
-            const utterance = new SpeechSynthesisUtterance(text)
-            utterance.lang = 'en-US'
-            utterance.rate = 0.95
-            window.speechSynthesis.speak(utterance)
-        }
+        playNaturalSpeech(text, { voice: 'en-US-JennyNeural', rate: 0.95 })
     }
 
     const handleSubmit = async (e: React.FormEvent) => {
