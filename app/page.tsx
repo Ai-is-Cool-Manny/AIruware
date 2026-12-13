@@ -269,6 +269,36 @@ export default function HomePage() {
                             </p>
                         </div>
                     </div>
+
+                    {/* Teaching Reform Zone Spotlight Card */}
+                    <div className="mt-8 rounded-3xl bg-gradient-to-r from-[#f4fafb] via-[#ffffff] to-[#fdfaf3] border border-[#c4dfe8] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm">
+                        <div className="max-w-2xl">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#eef7f9] text-[#3d7d7f] text-xs font-semibold border border-[#c4dfe8] mb-3">
+                                <span>2026 校级重点教改专区 · 天青出海工坊</span>
+                            </div>
+                            <h3 className="text-2xl font-semibold text-[#1d1d1f] mb-2">
+                                140 名跨班学员 · 真实汝瓷外贸英文实战
+                            </h3>
+                            <p className="text-sm sm:text-base text-[#6e6e73] leading-relaxed">
+                                集每周线上课、学情前测问卷、AI 工单实操提交与平时分追踪于一体，全程记录“课岗对接”教学改革实践。
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
+                            <Link
+                                href="/reform"
+                                className="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-sm font-medium transition-all shadow-sm"
+                            >
+                                <span>进入教改专区</span>
+                                <span>›</span>
+                            </Link>
+                            <Link
+                                href="/reform/survey"
+                                className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-white hover:bg-[#f5f5f7] text-[#1d1d1f] text-sm font-medium border border-black/[0.1] transition-all"
+                            >
+                                <span>填写前测问卷</span>
+                            </Link>
+                        </div>
+                    </div>
                 </div>
             </section>
 

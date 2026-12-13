@@ -45,3 +45,6 @@ next-env.d.ts
 
 # pre-generated large MP3 audio (hosted on CDN/relay, keep manifest.json)
 /public/audio/**/*.mp3
+
+# local preview reform data store (replaced by cloud DB in production)
+/data/

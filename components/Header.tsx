@@ -1,11 +1,13 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import BrandLogo from '@/components/BrandLogo'
 
 export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
+    const pathname = usePathname()
 
     const navLinks = [
         { href: '/', label: '首页' },
@@ -13,6 +15,7 @@ export default function Header() {
         { href: '/vocabulary', label: '词汇' },
         { href: '/practice', label: '练习' },
         { href: '/assistant', label: 'AI助教' },
+        { href: '/reform', label: '教改专区', highlight: true },
     ]
 
     return (
@@ -25,15 +28,29 @@ export default function Header() {
 
                     {/* Desktop Navigation - Apple style */}
                     <div className="hidden md:flex items-center gap-1">
-                        {navLinks.map(link => (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                className="px-3.5 py-1.5 text-[13px] font-medium text-[#1d1d1f]/80 hover:text-[#1d1d1f] transition-colors rounded-full hover:bg-black/[0.04]"
-                            >
-                                {link.label}
-                            </Link>
-                        ))}
+                        {navLinks.map(link => {
+                            const isActive =
+                                link.href === '/'
+                                    ? pathname === '/'
+                                    : pathname?.startsWith(link.href)
+                            return (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    className={`px-3.5 py-1.5 text-[13px] font-medium transition-colors rounded-full ${
+                                        link.highlight
+                                            ? isActive
+                                                ? 'bg-[#eef7f9] text-[#254b4c] border border-[#9cc4c5]'
+                                                : 'text-[#3d7d7f] bg-[#f4fafb] hover:bg-[#e6f3f6] border border-[#c4dfe8]/80'
+                                            : isActive
+                                              ? 'text-[#1d1d1f] bg-black/[0.06]'
+                                              : 'text-[#1d1d1f]/80 hover:text-[#1d1d1f] hover:bg-black/[0.04]'
+                                    }`}
+                                >
+                                    {link.label}
+                                </Link>
+                            )
+                        })}
                     </div>
 
                     {/* CTA Button */}

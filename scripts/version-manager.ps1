@@ -126,8 +126,8 @@ switch ($Action) {
             git add -A
             git commit -m $msg.Trim()
         }
-        Write-Host "`n[3/3] 推送到 GitHub (触发 Vercel 自动部署到 www.ruware.fun)..." -ForegroundColor Cyan
+        Write-Host "`n[3/3] 推送到 GitHub (触发 Vercel 自动部署到 https://ruwares.cv)..." -ForegroundColor Cyan
         git push origin main --tags
-        Write-Host "`n[OK] 推送完成！Vercel 将在 1-2 分钟内完成构建并上线到 https://www.ruware.fun" -ForegroundColor Green
+        Write-Host "`n[OK] 推送完成！Vercel 将在 1-2 分钟内完成构建并上线到 https://ruwares.cv" -ForegroundColor Green
     }
 }
