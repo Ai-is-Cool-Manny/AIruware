@@ -24,7 +24,7 @@
   }
 
   body {
-    @apply bg-ruware-clay-100 text-ruware-kiln-700;
+    @apply bg-ruware-clay-100 text-ruware-kiln-700 font-sans;
     font-feature-settings: "rlig" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
