@@ -1,534 +1,368 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useRef, useState } from 'react'
 import ReformSubNav from '@/components/ReformSubNav'
-import {
-    REFORM_META,
-    REFORM_MILESTONES,
-    REFORM_TASKS,
-    SAMPLE_SHOWCASE_ITEMS,
-    SURVEY_DIMENSIONS,
-    WEEKLY_SESSIONS,
-} from '@/lib/reform-config'
-import type { TaskSubmissionRecord } from '@/lib/reform-storage'
+import { HORIZONTAL_TIMELINE_STAGES, REFORM_META } from '@/lib/reform-config'
 
-interface OverviewData {
-    recruitedCount: number
-    preSurveyCount: number
-    submissionCount: number
-    activeStudentCount: number
-    dimAverages: Record<'A' | 'B' | 'C' | 'D' | 'E', number>
-    featuredSubmissions: TaskSubmissionRecord[]
-}
+const PRACTICE_PILLARS = [
+    {
+        tag: '小组社媒 · 短视频',
+        title: '英文短视频与账号运营',
+        desc: '分组开设社媒账号，策划拍摄汝瓷主题英文短视频并持续运营',
+        iconBg: 'from-[#0071e3] to-[#38bdf8]',
+        cat: 'video',
+    },
+    {
+        tag: '行走课堂 · 产业一线',
+        title: '汝瓷企业实地调研',
+        desc: '导师带队走进工坊与外贸一线，用脚步丈量非遗并形成调研报告',
+        iconBg: 'from-[#5856d6] to-[#818cf8]',
+        cat: 'research',
+    },
+    {
+        tag: '人机协同 · AI 创作',
+        title: 'AI 作品与英语宣讲',
+        desc: '系统运用 AI 工具创作英文文案、双语海报与汝瓷文化宣讲作品',
+        iconBg: 'from-[#0891b2] to-[#2dd4bf]',
+        cat: 'ai-work',
+    },
+    {
+        tag: '以赛促学 · 链接就业',
+        title: '职规赛与赛事孵化',
+        desc: '将实战成果打磨为大学生职业规划大赛与外语竞赛的硬核作品集',
+        iconBg: 'from-[#f97316] to-[#fb7185]',
+        cat: 'competition',
+    },
+]
 
-const SESSION_STATUS_META = {
-    upcoming: {
-        label: '即将开课',
-        badge: 'bg-sky-50 text-[#0071e3] border border-sky-200',
-    },
-    live: {
-        label: '直播中',
-        badge: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
-    },
-    completed: {
-        label: '已完结 · 可回看',
-        badge: 'bg-slate-100 text-slate-600 border border-slate-200',
-    },
-    planned: {
-        label: '按周推进',
-        badge: 'bg-[#f5f5f7] text-[#6e6e73] border border-black/[0.06]',
-    },
-}
+export default function ReformOverviewPage() {
+    const trackRef = useRef<HTMLDivElement>(null)
+    const [activeIndex, setActiveIndex] = useState(0)
 
-export default function ReformHubPage() {
-    const [stats, setStats] = useState<OverviewData | null>(null)
-
-    useEffect(() => {
-        fetch('/api/reform/overview')
-            .then(r => (r.ok ? r.json() : null))
-            .then(data => {
-                if (data) setStats(data)
+    const scrollToStage = (idx: number) => {
+        const clamped = Math.max(0, Math.min(HORIZONTAL_TIMELINE_STAGES.length - 1, idx))
+        setActiveIndex(clamped)
+        const track = trackRef.current
+        if (!track) return
+        const card = track.children[clamped] as HTMLElement | undefined
+        if (card) {
+            track.scrollTo({
+                left: Math.max(0, card.offsetLeft - 24),
+                behavior: 'smooth',
             })
-            .catch(() => {})
-    }, [])
-
-    const showcaseList =
-        stats && stats.featuredSubmissions.length > 0
-            ? stats.featuredSubmissions.map(s => ({
-                  id: s.id,
-                  isDemo: false,
-                  studentName: `${s.name} · ${s.className}`,
-                  taskCode: s.taskCode,
-                  taskTitle: s.taskTitle,
-                  rawDraft: s.rawDraft,
-                  finalOutput: s.finalOutput,
-                  teacherFeedback: s.teacherFeedback || '已入选天青出海工坊优秀实战案例。',
-                  score: s.score,
-              }))
-            : SAMPLE_SHOWCASE_ITEMS
+        }
+    }
 
     return (
         <div className="min-h-screen bg-white text-[#1d1d1f]">
             <ReformSubNav />
 
-            {/* 1. Apple Bright Porcelain Hero */}
-            <section className="relative bg-[#fbfbfd] border-b border-black/[0.05] overflow-hidden">
+            {/* 1. Youthful Apple Blue-Indigo-Cyan Hero (Clean Overview, ZERO Headcount) */}
+            <section className="relative overflow-hidden border-b border-[#0071e3]/10 bg-gradient-to-b from-[#f5f9ff] via-[#ffffff] to-[#f8faff]">
+                {/* Soft Luminous Apple-Style Aurora Glows */}
                 <div
-                    className="pointer-events-none absolute inset-0"
+                    className="pointer-events-none absolute -top-24 right-[-8%] w-[520px] h-[520px] rounded-full opacity-70 blur-3xl"
                     style={{
                         background:
-                            'radial-gradient(circle at 80% 35%, rgba(95, 168, 170, 0.14) 0%, rgba(251, 251, 253, 0) 58%), radial-gradient(circle at 18% 82%, rgba(201, 169, 98, 0.10) 0%, rgba(251, 251, 253, 0) 52%)',
+                            'radial-gradient(circle, rgba(88, 86, 214, 0.22) 0%, rgba(0, 113, 227, 0.14) 48%, rgba(255,255,255,0) 75%)',
                     }}
                 />
-                <div className="container-custom relative z-10 py-14 lg:py-20">
-                    <div className="max-w-4xl">
-                        <div className="inline-flex flex-wrap items-center gap-2 mb-5">
-                            <span className="px-3.5 py-1 rounded-full bg-[#eef7f9] text-[#3d7d7f] text-xs font-semibold border border-[#c4dfe8]">
-                                {REFORM_META.projectLevel}
+                <div
+                    className="pointer-events-none absolute -bottom-28 left-[-6%] w-[480px] h-[480px] rounded-full opacity-70 blur-3xl"
+                    style={{
+                        background:
+                            'radial-gradient(circle, rgba(6, 182, 212, 0.22) 0%, rgba(56, 189, 248, 0.12) 52%, rgba(255,255,255,0) 75%)',
+                    }}
+                />
+
+                <div className="container-custom relative z-10 py-14 sm:py-20">
+                    <div className="max-w-5xl">
+                        {/* Refined Location & Role Tags */}
+                        <div className="inline-flex flex-wrap items-center gap-2.5 mb-6">
+                            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/90 text-[#0071e3] text-xs font-semibold border border-[#0071e3]/20 shadow-sm">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#0071e3]" />
+                                {REFORM_META.school}
                             </span>
-                            <span className="px-3.5 py-1 rounded-full bg-[#fdf8ec] text-[#9a7325] text-xs font-semibold border border-[#ebdcb9]">
-                                {REFORM_META.school} · 周期 {REFORM_META.cycle}
+                            <span className="px-3.5 py-1 rounded-full bg-[#f3efff] text-[#5856d6] text-xs font-semibold border border-[#5856d6]/20">
+                                英语教改对外展示平台 · {REFORM_META.cycle}
                             </span>
                         </div>
 
-                        <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.16] text-[#1d1d1f] mb-4">
-                            天青出海工坊
-                            <span className="block text-[#4c879d] text-2xl sm:text-3xl lg:text-4xl mt-2 font-medium">
-                                {REFORM_META.projectTitle}
+                        {/* Distinctive Dual-Tone & Vibrant Gradient Title */}
+                        <h1 className="tracking-tight leading-[1.15] mb-6">
+                            <span className="block text-4xl sm:text-6xl font-bold bg-gradient-to-r from-[#0066ff] via-[#5856d6] to-[#00b4d8] bg-clip-text text-transparent pb-1">
+                                {REFORM_META.workshopName}
+                            </span>
+                            <span className="block text-xl sm:text-2xl lg:text-[34px] font-semibold text-[#18223a] mt-3 leading-snug">
+                                基于真实汝瓷外贸网站的高职英语
+                                <span className="text-[#0071e3]">“课岗对接”</span>
+                                教改实践
                             </span>
                         </h1>
 
-                        <p className="text-base sm:text-lg text-[#6e6e73] leading-relaxed max-w-3xl mb-8">
-                            突破传统课堂时空限制，面向全校跨班招募 <strong className="text-[#1d1d1f] font-semibold">{REFORM_META.recruitedCount} 名</strong> 学生，以“每周线上实操课 + 真实汝瓷外贸网站{' '}
+                        {/* Concise Overview Introduction (ZERO student count!) */}
+                        <p className="text-base sm:text-lg text-[#4b5870] leading-relaxed max-w-3xl mb-9">
+                            突破传统课堂边界，采用<strong className="text-[#18223a] font-semibold">“线上赋能授课 + 小组真实共创 + 平台成果展出”</strong>的新模式：依托真实汝瓷外贸英文网站{' '}
                             <a
                                 href={REFORM_META.partnerSite}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-[#0071e3] hover:underline font-medium"
+                                className="text-[#0071e3] hover:text-[#5856d6] font-semibold underline decoration-[#0071e3]/35 underline-offset-4 transition-colors"
                             >
                                 originru.com
                             </a>{' '}
-                            素材演练 + 全程实证前后测追踪”模式，构建可记录、可量化、可展示的数字化教改专区。
+                            与本站 AI 教学平台，带领学生分组运营海外社媒与英文短视频、深入汝瓷企业实地调研、用 AI 创作汝瓷英文宣讲与职规赛作品，全程记录与展示高职英语课改的鲜活成长。
                         </p>
 
+                        {/* Primary Actions */}
                         <div className="flex flex-wrap items-center gap-3.5">
                             <Link
                                 href="/reform/survey"
-                                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-sm font-medium transition-all shadow-md shadow-[#0071e3]/20"
+                                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0071e3] via-[#4f46e5] to-[#0891b2] hover:opacity-95 text-white text-sm font-semibold transition-all shadow-lg shadow-[#0071e3]/25 hover:-translate-y-0.5"
                             >
                                 <span>填写学情前测问卷</span>
                                 <span>›</span>
                             </Link>
                             <Link
-                                href="/reform/tasks"
-                                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#f5f5f7] text-[#1d1d1f] text-sm font-medium border border-black/[0.12] transition-all"
+                                href="/reform/showcase"
+                                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-[#eef5ff] text-[#0071e3] text-sm font-semibold border border-[#0071e3]/25 shadow-sm transition-all hover:-translate-y-0.5"
                             >
-                                <span>进入工单实战台</span>
-                            </Link>
-                            <Link
-                                href="/reform/admin"
-                                className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-medium text-[#4c879d] hover:text-[#254b4c] transition-colors"
-                            >
-                                <span>教师数据后台</span>
+                                <span>进入精彩成果展厅</span>
                                 <span>›</span>
                             </Link>
                         </div>
                     </div>
 
-                    {/* Live KPI Dashboard Strip */}
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
-                        <div className="bg-white/95 rounded-2xl p-5 border border-black/[0.06] shadow-sm">
-                            <p className="text-xs font-medium text-[#6e6e73] mb-1">工坊在册学员</p>
-                            <div className="flex items-baseline gap-1.5">
-                                <span className="text-3xl font-semibold tracking-tight text-[#1d1d1f]">
-                                    {stats?.recruitedCount ?? REFORM_META.recruitedCount}
-                                </span>
-                                <span className="text-xs text-[#4c879d] font-medium">名跨班学生</span>
-                            </div>
-                            <p className="text-[11px] text-[#86868b] mt-1.5">每周线上授课 · 平时分对接</p>
-                        </div>
-
-                        <div className="bg-white/95 rounded-2xl p-5 border border-black/[0.06] shadow-sm">
-                            <p className="text-xs font-medium text-[#6e6e73] mb-1">前测问卷回收</p>
-                            <div className="flex items-baseline gap-1.5">
-                                <span className="text-3xl font-semibold tracking-tight text-[#0071e3]">
-                                    {stats?.preSurveyCount ?? 0}
-                                </span>
-                                <span className="text-xs text-[#6e6e73]">
-                                    / {stats?.recruitedCount ?? REFORM_META.recruitedCount} 份
-                                </span>
-                            </div>
-                            <p className="text-[11px] text-[#86868b] mt-1.5">5 大维度学号级原始基线</p>
-                        </div>
-
-                        <div className="bg-white/95 rounded-2xl p-5 border border-black/[0.06] shadow-sm">
-                            <p className="text-xs font-medium text-[#6e6e73] mb-1">实战工单提交</p>
-                            <div className="flex items-baseline gap-1.5">
-                                <span className="text-3xl font-semibold tracking-tight text-[#3d7d7f]">
-                                    {stats?.submissionCount ?? 0}
-                                </span>
-                                <span className="text-xs text-[#6e6e73]">份实操记录</span>
-                            </div>
-                            <p className="text-[11px] text-[#86868b] mt-1.5">沉淀草稿 → Prompt → 终稿</p>
-                        </div>
-
-                        <div className="bg-white/95 rounded-2xl p-5 border border-black/[0.06] shadow-sm">
-                            <p className="text-xs font-medium text-[#6e6e73] mb-1">实战任务模块</p>
-                            <div className="flex items-baseline gap-1.5">
-                                <span className="text-3xl font-semibold tracking-tight text-[#1d1d1f]">
-                                    {REFORM_TASKS.length}
-                                </span>
-                                <span className="text-xs text-[#6e6e73]">大真实工单</span>
-                            </div>
-                            <p className="text-[11px] text-[#86868b] mt-1.5">衔接赛事、作品集与就业追踪</p>
-                        </div>
+                    {/* 4 Youthful Practice Pillars */}
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
+                        {PRACTICE_PILLARS.map((item, idx) => (
+                            <Link
+                                key={idx}
+                                href={`/reform/showcase?cat=${item.cat}`}
+                                className="group bg-white/90 backdrop-blur rounded-3xl p-5 border border-[#0071e3]/12 shadow-sm hover:shadow-xl hover:shadow-[#0071e3]/10 hover:-translate-y-1 transition-all duration-300"
+                            >
+                                <div className="flex items-center justify-between gap-2 mb-3.5">
+                                    <span
+                                        className={`inline-flex items-center px-3 py-1 rounded-full bg-gradient-to-r ${item.iconBg} text-white text-[11px] font-semibold shadow-sm`}
+                                    >
+                                        {item.tag}
+                                    </span>
+                                    <span className="text-sm text-[#86868b] group-hover:text-[#0071e3] group-hover:translate-x-0.5 transition-all">
+                                        ›
+                                    </span>
+                                </div>
+                                <h2 className="text-base font-semibold text-[#18223a] group-hover:text-[#0071e3] transition-colors mb-1.5">
+                                    {item.title}
+                                </h2>
+                                <p className="text-xs sm:text-[13px] text-[#5c6a82] leading-relaxed">
+                                    {item.desc}
+                                </p>
+                            </Link>
+                        ))}
                     </div>
                 </div>
             </section>
 
-            {/* 2. Baseline Diagnostic Preview + Project Info */}
-            <section className="py-16 bg-[#f5f5f7]">
+            {/* 2. Interactive Horizontal Timeline (横向时间轴呈现教改脉络与出海案例演进) */}
+            <section className="py-16 sm:py-20 bg-gradient-to-b from-[#f8faff] to-white">
                 <div className="container-custom">
-                    <div className="grid lg:grid-cols-12 gap-6">
-                        {/* Project Archive Card */}
-                        <div className="lg:col-span-5 bg-white rounded-3xl p-7 border border-black/[0.05] shadow-sm flex flex-col justify-between">
-                            <div>
-                                <p className="text-xs font-semibold uppercase tracking-wider text-[#4c879d] mb-2">
-                                    Project Profile
-                                </p>
-                                <h2 className="text-2xl font-semibold text-[#1d1d1f] mb-5">
-                                    教改档案与组织保障
-                                </h2>
-
-                                <dl className="space-y-4 text-sm">
-                                    <div className="pb-3 border-b border-black/[0.05]">
-                                        <dt className="text-xs text-[#86868b] mb-1">项目负责人</dt>
-                                        <dd className="font-medium text-[#1d1d1f]">{REFORM_META.leader}</dd>
-                                    </div>
-                                    <div className="pb-3 border-b border-black/[0.05]">
-                                        <dt className="text-xs text-[#86868b] mb-1">指导团队结构</dt>
-                                        <dd className="font-medium text-[#1d1d1f]">{REFORM_META.teamStructure}</dd>
-                                    </div>
-                                    <div className="pb-3 border-b border-black/[0.05]">
-                                        <dt className="text-xs text-[#86868b] mb-1">授课与考核方式</dt>
-                                        <dd className="font-medium text-[#1d1d1f]">{REFORM_META.scheduleRule}</dd>
-                                    </div>
-                                    <div>
-                                        <dt className="text-xs text-[#86868b] mb-1">真实外贸素材合作站点</dt>
-                                        <dd className="flex items-center gap-2 mt-1">
-                                            <a
-                                                href={REFORM_META.partnerSite}
-                                                target="_blank"
-                                                rel="noreferrer"
-                                                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eef7f9] text-[#3d7d7f] text-xs font-semibold hover:bg-[#dff1f5] transition-colors"
-                                            >
-                                                <span>Origin Ru ({REFORM_META.partnerSiteLabel})</span>
-                                                <span>↗</span>
-                                            </a>
-                                            <Link
-                                                href="/assistant"
-                                                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f5f5f7] text-[#1d1d1f] text-xs font-medium hover:bg-black/[0.08] transition-colors"
-                                            >
-                                                <span>AI 助教联动</span>
-                                                <span>›</span>
-                                            </Link>
-                                        </dd>
-                                    </div>
-                                </dl>
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+                        <div>
+                            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#5856d6] mb-2">
+                                <span>Horizontal Showcase Timeline</span>
                             </div>
+                            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#18223a]">
+                                教改实战演进 · 横向时间轴
+                            </h2>
+                            <p className="text-sm sm:text-base text-[#5c6a82] mt-2 max-w-2xl">
+                                从线上开营摸底、小组英文短视频出海、企业实地调研，到 AI 创作宣讲与赛事绽放，横向滑动一览教改全貌。
+                            </p>
                         </div>
 
-                        {/* Live 5-Dimension Pre-Test Baseline Monitor */}
-                        <div className="lg:col-span-7 bg-white rounded-3xl p-7 border border-black/[0.05] shadow-sm flex flex-col justify-between">
-                            <div>
-                                <div className="flex flex-wrap items-start justify-between gap-3 mb-5">
-                                    <div>
-                                        <p className="text-xs font-semibold uppercase tracking-wider text-[#0071e3] mb-1.5">
-                                            Empirical Baseline · 实证数据追踪
-                                        </p>
-                                        <h2 className="text-2xl font-semibold text-[#1d1d1f]">
-                                            学情前测五维基线看板（满分 5.0）
-                                        </h2>
-                                    </div>
-                                    <Link
-                                        href="/reform/survey"
-                                        className="px-4 py-1.5 rounded-full bg-[#0071e3]/10 text-[#0071e3] text-xs font-semibold hover:bg-[#0071e3]/15 transition-colors"
+                        {/* Timeline Scroll Controls */}
+                        <div className="flex items-center gap-2.5 self-start md:self-auto">
+                            <button
+                                type="button"
+                                onClick={() => scrollToStage(activeIndex - 1)}
+                                disabled={activeIndex === 0}
+                                aria-label="上一阶段"
+                                className="w-10 h-10 rounded-full bg-white border border-[#0071e3]/20 text-[#0071e3] hover:bg-[#eef5ff] disabled:opacity-35 flex items-center justify-center shadow-sm transition-all text-lg font-semibold"
+                            >
+                                ‹
+                            </button>
+                            <div className="flex items-center gap-1.5 bg-white px-3 py-2 rounded-full border border-[#0071e3]/15 shadow-sm">
+                                {HORIZONTAL_TIMELINE_STAGES.map((st, idx) => (
+                                    <button
+                                        key={st.id}
+                                        type="button"
+                                        onClick={() => scrollToStage(idx)}
+                                        aria-label={st.title}
+                                        className={`h-2 rounded-full transition-all ${
+                                            activeIndex === idx
+                                                ? 'w-7 bg-gradient-to-r from-[#0071e3] to-[#5856d6]'
+                                                : 'w-2 bg-[#cbd5e1] hover:bg-[#94a3b8]'
+                                        }`}
+                                    />
+                                ))}
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => scrollToStage(activeIndex + 1)}
+                                disabled={activeIndex === HORIZONTAL_TIMELINE_STAGES.length - 1}
+                                aria-label="下一阶段"
+                                className="w-10 h-10 rounded-full bg-white border border-[#0071e3]/20 text-[#0071e3] hover:bg-[#eef5ff] disabled:opacity-35 flex items-center justify-center shadow-sm transition-all text-lg font-semibold"
+                            >
+                                ›
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Horizontal Track — Dedicated Crisp Timeline Rail Row Above Labels (Zero Text Overlap!) */}
+                    <div className="relative">
+                        <div
+                            ref={trackRef}
+                            className="flex gap-5 overflow-x-auto pb-6 pt-2 snap-x snap-mandatory scrollbar-thin"
+                        >
+                            {HORIZONTAL_TIMELINE_STAGES.map((stage, idx) => {
+                                const isActive = activeIndex === idx
+                                const isLast = idx === HORIZONTAL_TIMELINE_STAGES.length - 1
+                                return (
+                                    <div
+                                        key={stage.id}
+                                        onClick={() => setActiveIndex(idx)}
+                                        className="snap-start flex-shrink-0 w-[86vw] sm:w-[360px] lg:w-[390px] cursor-pointer group"
                                     >
-                                        去填写问卷 ›
-                                    </Link>
-                                </div>
-
-                                <p className="text-xs sm:text-sm text-[#6e6e73] mb-6 leading-relaxed">
-                                    开营前采集全体学员的原始认知数据，明年结项时结合竞赛获奖、实习就业及行业反馈开展同量表后测配对对比，量化呈现教改真实成效。
-                                </p>
-
-                                <div className="space-y-4">
-                                    {SURVEY_DIMENSIONS.map(dim => {
-                                        const avg = stats?.dimAverages?.[dim.id] ?? 0
-                                        const pct = Math.min(100, Math.round((avg / 5) * 100))
-                                        return (
-                                            <div key={dim.id}>
-                                                <div className="flex items-center justify-between text-sm mb-1.5">
-                                                    <div className="flex items-center gap-2">
-                                                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#f5f5f7] text-[#6e6e73]">
-                                                            {dim.code}
-                                                        </span>
-                                                        <span className="font-medium text-[#1d1d1f]">
-                                                            {dim.name}
-                                                        </span>
-                                                    </div>
-                                                    <span className="text-xs font-semibold text-[#1d1d1f]">
-                                                        {avg > 0 ? `${avg.toFixed(2)} / 5.00` : '等待采集'}
-                                                    </span>
-                                                </div>
-                                                <div className="h-2.5 bg-[#f2f4f7] rounded-full overflow-hidden">
+                                        {/* Row 1: Pure Timeline Node + Crisp Connecting Rail (Never Crosses Text) */}
+                                        <div className="flex items-center mb-3.5 pl-1">
+                                            <div
+                                                className={`w-11 h-11 rounded-2xl flex items-center justify-center text-white text-xs font-bold shadow-md flex-shrink-0 transition-transform ${
+                                                    isActive ? 'scale-110 ring-4 ring-[#0071e3]/15' : 'group-hover:scale-105'
+                                                }`}
+                                                style={{
+                                                    background: `linear-gradient(135deg, ${stage.accentFrom}, ${stage.accentTo})`,
+                                                }}
+                                            >
+                                                0{idx + 1}
+                                            </div>
+                                            {!isLast && (
+                                                <div className="flex-1 flex items-center ml-3 -mr-3">
                                                     <div
-                                                        className="h-full rounded-full transition-all duration-700"
+                                                        className="h-[3px] w-full rounded-full"
                                                         style={{
-                                                            width: avg > 0 ? `${pct}%` : '4%',
-                                                            backgroundColor: avg > 0 ? dim.color : '#d1d5db',
+                                                            background: `linear-gradient(90deg, ${stage.accentFrom}, ${stage.accentTo})`,
+                                                            opacity: 0.65,
                                                         }}
                                                     />
+                                                    <div
+                                                        className="w-2 h-2 rounded-full flex-shrink-0 -ml-1"
+                                                        style={{ backgroundColor: stage.accentTo }}
+                                                    />
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        {/* Row 2: Clean Unobstructed Stage Label */}
+                                        <div className="flex items-center gap-2 mb-3 pl-1">
+                                            <span className="text-[11px] font-bold uppercase tracking-widest text-[#64748b]">
+                                                {stage.step}
+                                            </span>
+                                            <span className="text-[#cbd5e1]">·</span>
+                                            <span
+                                                className="text-xs font-semibold"
+                                                style={{ color: stage.accentFrom }}
+                                            >
+                                                {stage.badge}
+                                            </span>
+                                        </div>
+
+                                        {/* Stage Card */}
+                                        <div
+                                            className={`h-[310px] rounded-3xl bg-white p-6 border transition-all duration-300 flex flex-col justify-between relative overflow-hidden ${
+                                                isActive
+                                                    ? 'border-[#0071e3]/40 shadow-xl shadow-[#0071e3]/10'
+                                                    : 'border-black/[0.06] shadow-sm hover:shadow-lg hover:border-[#0071e3]/25'
+                                            }`}
+                                        >
+                                            <div
+                                                className="absolute top-0 inset-x-0 h-1.5"
+                                                style={{
+                                                    background: `linear-gradient(90deg, ${stage.accentFrom}, ${stage.accentTo})`,
+                                                }}
+                                            />
+
+                                            <div>
+                                                <h3 className="text-lg sm:text-xl font-bold text-[#18223a] leading-snug mb-1">
+                                                    {stage.title}
+                                                </h3>
+                                                <p className="text-xs font-medium text-[#64748b] mb-3.5">
+                                                    {stage.subtitle}
+                                                </p>
+                                                <p className="text-xs sm:text-sm text-[#4b5870] leading-relaxed">
+                                                    {stage.summary}
+                                                </p>
+                                            </div>
+
+                                            <div className="space-y-3">
+                                                <div className="rounded-2xl bg-[#f5f8ff] border border-[#0071e3]/12 p-3.5">
+                                                    <span
+                                                        className="inline-block text-[11px] font-semibold mb-1"
+                                                        style={{ color: stage.accentFrom }}
+                                                    >
+                                                        ✦ {stage.highlightTag}
+                                                    </span>
+                                                    <p className="text-xs text-[#334155] leading-relaxed">
+                                                        {stage.highlightText}
+                                                    </p>
+                                                </div>
+
+                                                <div className="flex items-center justify-between text-xs pt-0.5">
+                                                    <span className="text-[#86868b]">
+                                                        阶段成果持续更新中
+                                                    </span>
+                                                    <Link
+                                                        href={`/reform/showcase?cat=${stage.showcaseCategory}`}
+                                                        className="font-semibold text-[#0071e3] hover:text-[#5856d6] inline-flex items-center gap-1"
+                                                    >
+                                                        <span>看对应展厅</span>
+                                                        <span>›</span>
+                                                    </Link>
                                                 </div>
                                             </div>
-                                        )
-                                    })}
-                                </div>
-                            </div>
-
-                            <div className="mt-6 pt-4 border-t border-black/[0.05] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6e6e73]">
-                                <span>
-                                    当前有效样本：<strong className="text-[#1d1d1f]">{stats?.preSurveyCount ?? 0}</strong> 份（按学号自动防重更新）
-                                </span>
-                                <Link href="/reform/admin" className="text-[#0071e3] font-medium hover:underline">
-                                    教师进入后台导出 Excel/SPSS 数据 ›
-                                </Link>
-                            </div>
+                                        </div>
+                                    </div>
+                                )
+                            })}
                         </div>
                     </div>
-                </div>
-            </section>
 
-            {/* 3. Weekly Online Course Schedule */}
-            <section className="py-16 bg-white">
-                <div className="container-custom">
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    {/* Clean Closing Invitation Strip */}
+                    <div className="mt-10 rounded-3xl bg-gradient-to-r from-[#eef5ff] via-[#f5f3ff] to-[#ecfeff] border border-[#0071e3]/15 p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-5">
                         <div>
-                            <p className="text-xs font-semibold uppercase tracking-wider text-[#4c879d] mb-2">
-                                Weekly Online Classroom
+                            <p className="text-xs font-semibold text-[#5856d6] mb-1">
+                                项目主持 · {REFORM_META.leader}
                             </p>
-                            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1d1d1f]">
-                                每周线上课程安排与回放
-                            </h2>
-                            <p className="text-sm sm:text-base text-[#6e6e73] mt-1.5">
-                                每周授课 1 次，同步配套电子教材精读单元与实战工单，错过直播可随时看回放打卡。
-                            </p>
-                        </div>
-                        <Link
-                            href="/reform/tasks"
-                            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#f5f5f7] hover:bg-black/[0.08] text-sm font-medium text-[#1d1d1f] transition-colors self-start sm:self-auto"
-                        >
-                            <span>查看全部 4 大实战工单</span>
-                            <span>›</span>
-                        </Link>
-                    </div>
-
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-                        {WEEKLY_SESSIONS.map(session => {
-                            const statusMeta = SESSION_STATUS_META[session.status]
-                            return (
-                                <div
-                                    key={session.week}
-                                    className="bg-[#fbfbfd] rounded-3xl p-6 border border-black/[0.06] hover:border-[#5fa8aa]/60 hover:shadow-md transition-all flex flex-col justify-between"
-                                >
-                                    <div>
-                                        <div className="flex items-center justify-between gap-2 mb-3">
-                                            <span className="text-xs font-semibold text-[#4c879d]">
-                                                {session.dateLabel}
-                                            </span>
-                                            <span
-                                                className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium ${statusMeta.badge}`}
-                                            >
-                                                {statusMeta.label}
-                                            </span>
-                                        </div>
-
-                                        <h3 className="text-base sm:text-lg font-semibold text-[#1d1d1f] leading-snug mb-2">
-                                            {session.title}
-                                        </h3>
-
-                                        <p className="text-xs sm:text-sm text-[#6e6e73] leading-relaxed mb-5">
-                                            {session.summary}
-                                        </p>
-                                    </div>
-
-                                    <div className="pt-4 border-t border-black/[0.05] flex flex-wrap items-center justify-between gap-2 text-xs">
-                                        <Link
-                                            href={`/course`}
-                                            className="text-[#4c879d] hover:text-[#254b4c] font-medium"
-                                        >
-                                            配套教材 Unit {session.linkedUnit} ›
-                                        </Link>
-                                        {session.linkedTaskId && (
-                                            <Link
-                                                href={`/reform/tasks?task=${session.linkedTaskId}`}
-                                                className="px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[#1d1d1f] hover:border-[#0071e3] hover:text-[#0071e3] font-medium transition-colors"
-                                            >
-                                                去做对应工单
-                                            </Link>
-                                        )}
-                                    </div>
-                                </div>
-                            )
-                        })}
-                    </div>
-                </div>
-            </section>
-
-            {/* 4. Student Exemplary Outcomes Showcase Wall */}
-            <section className="py-16 bg-[#f5f5f7]">
-                <div className="container-custom">
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-                        <div>
-                            <p className="text-xs font-semibold uppercase tracking-wider text-[#0071e3] mb-2">
-                                Student Portfolio Wall
-                            </p>
-                            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1d1d1f]">
-                                学生出海文案实战案例墙
-                            </h2>
-                            <p className="text-sm sm:text-base text-[#6e6e73] mt-1.5">
-                                直观呈现“原始草稿 → AI 提示词调优 → 专业出海英文终稿”的能力跃升过程。
+                            <h3 className="text-xl sm:text-2xl font-bold text-[#18223a]">
+                                一起记录每一次跨越语言的汝瓷出海时刻
+                            </h3>
+                            <p className="text-xs sm:text-sm text-[#526077] mt-1">
+                                指导团队：{REFORM_META.teamStructure} · 真实合作站点：{REFORM_META.partnerSiteLabel}
                             </p>
                         </div>
-                        <Link
-                            href="/reform/tasks"
-                            className="text-sm font-medium text-[#0071e3] hover:underline"
-                        >
-                            提交我的作品争取上墙 ›
-                        </Link>
-                    </div>
-
-                    <div className="grid md:grid-cols-2 gap-6">
-                        {showcaseList.map(item => (
-                            <div
-                                key={item.id}
-                                className="bg-white rounded-3xl p-7 border border-black/[0.05] shadow-sm flex flex-col justify-between"
+                        <div className="flex flex-wrap gap-3 flex-shrink-0">
+                            <Link
+                                href="/reform/showcase"
+                                className="px-6 py-3 rounded-full bg-gradient-to-r from-[#0071e3] to-[#5856d6] text-white text-sm font-semibold shadow-md shadow-[#0071e3]/20 hover:opacity-95 transition-all"
                             >
-                                <div>
-                                    <div className="flex items-center justify-between gap-2 mb-4">
-                                        <div className="flex items-center gap-2">
-                                            <span className="px-2.5 py-1 rounded-full bg-[#eef7f9] text-[#3d7d7f] text-xs font-semibold">
-                                                {item.taskCode}
-                                            </span>
-                                            <span className="text-xs font-medium text-[#6e6e73]">
-                                                {item.studentName}
-                                            </span>
-                                        </div>
-                                        {item.isDemo ? (
-                                            <span className="px-2.5 py-0.5 rounded-full bg-[#fdf8ec] text-[#9a7325] text-[11px] font-medium border border-[#ebdcb9]">
-                                                标准示范
-                                            </span>
-                                        ) : item.score !== null ? (
-                                            <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">
-                                                {item.score} 分 · 优秀案例
-                                            </span>
-                                        ) : null}
-                                    </div>
-
-                                    <h3 className="text-lg font-semibold text-[#1d1d1f] mb-4">
-                                        {item.taskTitle}
-                                    </h3>
-
-                                    <div className="space-y-3">
-                                        <div className="rounded-2xl bg-[#f8f9fa] p-4 border border-black/[0.04]">
-                                            <p className="text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-1">
-                                                原始草稿（Raw Draft）
-                                            </p>
-                                            <p className="text-sm text-[#4a5568] leading-relaxed">
-                                                {item.rawDraft}
-                                            </p>
-                                        </div>
-
-                                        <div className="rounded-2xl bg-[#f2f9fa] p-4 border border-[#cce4e8]">
-                                            <p className="text-[11px] font-semibold text-[#3d7d7f] uppercase tracking-wider mb-1">
-                                                AI 协同出海终稿（Final Output）
-                                            </p>
-                                            <p className="text-sm text-[#1d1d1f] font-medium leading-relaxed whitespace-pre-line">
-                                                {item.finalOutput}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="mt-4 pt-3.5 border-t border-black/[0.05] text-xs text-[#6e6e73] leading-relaxed">
-                                    <strong className="text-[#1d1d1f]">导师点评：</strong>
-                                    {item.teacherFeedback}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* 5. Reform Process Timeline (Full Record for Conclusion Report) */}
-            <section className="py-16 bg-white">
-                <div className="container-custom max-w-5xl">
-                    <div className="text-center mb-12">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-[#4c879d] mb-2">
-                            Reform Roadmap & Archive
-                        </p>
-                        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1d1d1f]">
-                            教改全过程留痕大事记
-                        </h2>
-                        <p className="text-sm sm:text-base text-[#6e6e73] mt-1.5">
-                            从立项筹备、140 人招新前测到竞赛就业追踪，全流程公开可追溯
-                        </p>
-                    </div>
-
-                    <div className="space-y-4">
-                        {REFORM_MILESTONES.map((m, idx) => (
-                            <div
-                                key={idx}
-                                className={`rounded-2xl p-5 sm:p-6 border transition-all flex flex-col sm:flex-row sm:items-start gap-4 ${
-                                    m.status === 'active'
-                                        ? 'bg-[#f4fafb] border-[#9cc4c5] shadow-sm'
-                                        : 'bg-[#fbfbfd] border-black/[0.06]'
-                                }`}
+                                浏览精彩成果 ›
+                            </Link>
+                            <Link
+                                href="/reform/survey"
+                                className="px-6 py-3 rounded-full bg-white text-[#18223a] text-sm font-semibold border border-black/[0.1] hover:border-[#0071e3] hover:text-[#0071e3] transition-all"
                             >
-                                <div className="sm:w-40 flex-shrink-0">
-                                    <span className="inline-block text-xs font-semibold text-[#4c879d] mb-1">
-                                        {m.stage}
-                                    </span>
-                                    <div className="text-sm font-semibold text-[#1d1d1f]">
-                                        {m.date}
-                                    </div>
-                                    <span
-                                        className={`inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium ${
-                                            m.status === 'done'
-                                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                                : m.status === 'active'
-                                                  ? 'bg-[#0071e3] text-white'
-                                                  : 'bg-black/[0.05] text-[#6e6e73]'
-                                        }`}
-                                    >
-                                        {m.status === 'done'
-                                            ? '已完成'
-                                            : m.status === 'active'
-                                              ? '正在推进'
-                                              : '后续计划'}
-                                    </span>
-                                </div>
-                                <div className="flex-1">
-                                    <h3 className="text-base sm:text-lg font-semibold text-[#1d1d1f] mb-1.5">
-                                        {m.title}
-                                    </h3>
-                                    <p className="text-sm text-[#6e6e73] leading-relaxed">
-                                        {m.detail}
-                                    </p>
-                                </div>
-                            </div>
-                        ))}
+                                填写前测问卷
+                            </Link>
+                        </div>
                     </div>
                 </div>
             </section>

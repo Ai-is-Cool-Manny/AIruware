@@ -48,3 +48,6 @@ next-env.d.ts
 
 # local preview reform data store (replaced by cloud DB in production)
 /data/
+
+# local fallback uploads in dev (replaced by Vercel Blob in production)
+/public/uploads/

@@ -12,6 +12,7 @@
     "node": ">=20.0.0"
   },
   "dependencies": {
+    "@vercel/blob": "^2.9.0",
     "gray-matter": "^4.0.3",
     "marked": "^14.1.1",
     "misans": "^5.0.0",

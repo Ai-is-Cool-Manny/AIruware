@@ -14,7 +14,7 @@ export default function Footer() {
             { label: 'AI 智能助教', href: '/assistant' },
             { label: '互动题库', href: '/practice/exercises' },
             { label: '天青出海工坊 · 教改专区', href: '/reform' },
-            { label: '学情前测问卷', href: '/reform/survey' },
+            { label: '精彩成果展厅', href: '/reform/showcase' },
         ],
     }
 

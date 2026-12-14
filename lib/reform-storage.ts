@@ -2,9 +2,9 @@ import fs from 'fs'
 import path from 'path'
 import {
     ALL_QUESTION_IDS,
-    REFORM_META,
     REFORM_TASKS,
     SURVEY_DIMENSIONS,
+    type ShowcaseCategory,
 } from './reform-config'
 
 export type SurveyPhase = 'pre' | 'post'
@@ -16,12 +16,67 @@ export interface SurveyResponseRecord {
     name: string
     className: string
     englishTeacher: string
-    answers: Record<string, number> // q1..q15 (1-5)
+    answers: Record<string, number>
     dimensionScores: Record<'A' | 'B' | 'C' | 'D' | 'E', number>
     overallScore: number
     openExpectation: string
     openCareerThought: string
     submittedAt: string
+    updatedAt: string
+}
+
+export interface StudentUserRecord {
+    studentId: string
+    name: string
+    className: string
+    englishTeacher: string
+    teamName: string
+    passwordSalt: string
+    passwordHash: string
+    createdAt: string
+    updatedAt: string
+}
+
+export type PublicStudentUser = Omit<StudentUserRecord, 'passwordSalt' | 'passwordHash'>
+
+export interface WorkImageItem {
+    url: string
+    caption: string
+    filename: string
+}
+
+export interface WorkAttachmentItem {
+    url: string
+    filename: string
+    size: number
+}
+
+export interface StudentWorkRecord {
+    id: string
+    studentId: string
+    authorName: string
+    className: string
+    englishTeacher: string
+    isGroup: boolean
+    teamName: string
+    members: string
+    category: ShowcaseCategory
+    title: string
+    summary: string
+    reflection: string
+    videoUrl: string
+    socialPlatform: string
+    location: string
+    findings: string[]
+    promptSnippet: string
+    englishHighlight: string
+    competitionName: string
+    images: WorkImageItem[]
+    attachments: WorkAttachmentItem[]
+    score: number | null
+    teacherFeedback: string
+    published: boolean
+    createdAt: string
     updatedAt: string
 }
 
@@ -47,13 +102,22 @@ export interface TaskSubmissionRecord {
 
 interface ReformStoreData {
     surveys: SurveyResponseRecord[]
+    users: StudentUserRecord[]
+    works: StudentWorkRecord[]
     submissions: TaskSubmissionRecord[]
 }
 
 const DATA_DIR = path.join(process.cwd(), 'data')
 const STORE_PATH = path.join(DATA_DIR, 'reform-store.json')
 
-let memoryStore: ReformStoreData = { surveys: [], submissions: [] }
+let memoryStore: ReformStoreData = { surveys: [], users: [], works: [], submissions: [] }
+
+export function sanitizeUser(user: StudentUserRecord): PublicStudentUser {
+    const { passwordSalt: _s, passwordHash: _h, ...pub } = user
+    void _s
+    void _h
+    return pub
+}
 
 function getRemoteDbConfig(): { url: string; secret: string } | null {
     const url = process.env.REFORM_DB_URL?.trim().replace(/\/+$/, '')
@@ -65,7 +129,7 @@ function getRemoteDbConfig(): { url: string; secret: string } | null {
 }
 
 async function d1Request<T>(
-    method: 'GET' | 'POST' | 'PATCH',
+    method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
     endpoint: string,
     body?: unknown
 ): Promise<T> {
@@ -96,6 +160,8 @@ function readLocalStore(): ReformStoreData {
             const parsed = JSON.parse(raw) as Partial<ReformStoreData>
             const data: ReformStoreData = {
                 surveys: Array.isArray(parsed.surveys) ? parsed.surveys : [],
+                users: Array.isArray(parsed.users) ? parsed.users : [],
+                works: Array.isArray(parsed.works) ? parsed.works : [],
                 submissions: Array.isArray(parsed.submissions) ? parsed.submissions : [],
             }
             memoryStore = data
@@ -145,6 +211,8 @@ export function computeDimensionScores(answers: Record<string, number>) {
     return { dimensionScores, overallScore }
 }
 
+// ==================== SURVEYS ====================
+
 export async function listSurveys(phase?: SurveyPhase): Promise<SurveyResponseRecord[]> {
     if (getRemoteDbConfig()) {
         const q = phase ? `?phase=${encodeURIComponent(phase)}` : ''
@@ -193,7 +261,7 @@ export async function upsertSurvey(input: {
     }
 
     const { dimensionScores, overallScore } = computeDimensionScores(cleanAnswers)
-    const payload = {
+    const payload: SurveyResponseRecord = {
         id: `srv_${phase}_${studentId}_${Date.now()}`,
         phase,
         studentId,
@@ -236,11 +304,333 @@ export async function upsertSurvey(input: {
     return { record: payload, isUpdate: false }
 }
 
+// ==================== STUDENT USERS ====================
+
+export async function findUserByStudentId(studentId: string): Promise<StudentUserRecord | null> {
+    const sid = studentId.trim()
+    if (getRemoteDbConfig()) {
+        const res = await d1Request<{ user: StudentUserRecord | null }>(
+            'GET',
+            `/users?studentId=${encodeURIComponent(sid)}`
+        )
+        return res.user || null
+    }
+    const store = readLocalStore()
+    return store.users.find(u => u.studentId === sid) || null
+}
+
+export async function listUsers(): Promise<PublicStudentUser[]> {
+    if (getRemoteDbConfig()) {
+        const res = await d1Request<{ items: StudentUserRecord[] }>('GET', '/users')
+        return (res.items || []).map(sanitizeUser)
+    }
+    const store = readLocalStore()
+    return [...store.users]
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+        .map(sanitizeUser)
+}
+
+export async function upsertUser(input: {
+    studentId: string
+    name: string
+    className: string
+    englishTeacher: string
+    teamName?: string
+    passwordSalt: string
+    passwordHash: string
+}): Promise<{ user: StudentUserRecord; isUpdate: boolean }> {
+    const now = new Date().toISOString()
+    const payload = {
+        studentId: input.studentId.trim(),
+        name: input.name.trim(),
+        className: input.className.trim(),
+        englishTeacher: input.englishTeacher.trim(),
+        teamName: (input.teamName || '').trim(),
+        passwordSalt: input.passwordSalt,
+        passwordHash: input.passwordHash,
+        createdAt: now,
+        updatedAt: now,
+    }
+
+    if (getRemoteDbConfig()) {
+        return d1Request<{ user: StudentUserRecord; isUpdate: boolean }>('POST', '/users', payload)
+    }
+
+    const store = readLocalStore()
+    const idx = store.users.findIndex(u => u.studentId === payload.studentId)
+    if (idx >= 0) {
+        const updated: StudentUserRecord = {
+            ...store.users[idx],
+            ...payload,
+            teamName: payload.teamName || store.users[idx].teamName,
+            createdAt: store.users[idx].createdAt,
+        }
+        store.users[idx] = updated
+        writeLocalStore(store)
+        return { user: updated, isUpdate: true }
+    }
+
+    store.users.push(payload)
+    writeLocalStore(store)
+    return { user: payload, isUpdate: false }
+}
+
+export async function updateUserFields(input: {
+    studentId: string
+    name?: string
+    className?: string
+    englishTeacher?: string
+    teamName?: string
+    passwordSalt?: string
+    passwordHash?: string
+}): Promise<StudentUserRecord | null> {
+    if (getRemoteDbConfig()) {
+        try {
+            const res = await d1Request<{ user: StudentUserRecord }>('PATCH', '/users', input)
+            return res.user || null
+        } catch {
+            return null
+        }
+    }
+
+    const store = readLocalStore()
+    const idx = store.users.findIndex(u => u.studentId === input.studentId.trim())
+    if (idx < 0) return null
+    const cur = store.users[idx]
+    const updated: StudentUserRecord = {
+        ...cur,
+        name: input.name !== undefined ? input.name.trim() : cur.name,
+        className: input.className !== undefined ? input.className.trim() : cur.className,
+        englishTeacher:
+            input.englishTeacher !== undefined ? input.englishTeacher.trim() : cur.englishTeacher,
+        teamName: input.teamName !== undefined ? input.teamName.trim() : cur.teamName,
+        passwordSalt: input.passwordSalt !== undefined ? input.passwordSalt : cur.passwordSalt,
+        passwordHash: input.passwordHash !== undefined ? input.passwordHash : cur.passwordHash,
+        updatedAt: new Date().toISOString(),
+    }
+    store.users[idx] = updated
+    writeLocalStore(store)
+    return updated
+}
+
+// ==================== STUDENT WORKS ====================
+
+export async function listWorks(filter?: {
+    studentId?: string
+    publishedOnly?: boolean
+    category?: ShowcaseCategory
+}): Promise<StudentWorkRecord[]> {
+    if (getRemoteDbConfig()) {
+        const params = new URLSearchParams()
+        if (filter?.publishedOnly) params.set('published', '1')
+        if (filter?.studentId) params.set('studentId', filter.studentId.trim())
+        if (filter?.category) params.set('category', filter.category)
+        const qs = params.toString() ? `?${params.toString()}` : ''
+        const res = await d1Request<{ items: StudentWorkRecord[] }>('GET', `/works${qs}`)
+        return res.items || []
+    }
+
+    const store = readLocalStore()
+    let items = [...store.works]
+    if (filter?.publishedOnly) items = items.filter(w => w.published)
+    if (filter?.studentId) items = items.filter(w => w.studentId === filter.studentId!.trim())
+    if (filter?.category) items = items.filter(w => w.category === filter.category)
+    return items.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+}
+
+export async function findWorkById(id: string): Promise<StudentWorkRecord | null> {
+    if (getRemoteDbConfig()) {
+        const res = await d1Request<{ item: StudentWorkRecord | null }>(
+            'GET',
+            `/works?id=${encodeURIComponent(id)}`
+        )
+        return res.item || null
+    }
+    const store = readLocalStore()
+    return store.works.find(w => w.id === id) || null
+}
+
+export async function createWork(input: {
+    studentId: string
+    authorName: string
+    className: string
+    englishTeacher: string
+    isGroup: boolean
+    teamName: string
+    members: string
+    category: ShowcaseCategory
+    title: string
+    summary: string
+    reflection: string
+    videoUrl: string
+    socialPlatform: string
+    location: string
+    findings: string[]
+    promptSnippet: string
+    englishHighlight: string
+    competitionName: string
+    images: WorkImageItem[]
+    attachments: WorkAttachmentItem[]
+}): Promise<StudentWorkRecord> {
+    const now = new Date().toISOString()
+    const record: StudentWorkRecord = {
+        id: `wrk_${input.category}_${input.studentId}_${Date.now()}`,
+        studentId: input.studentId.trim(),
+        authorName: input.authorName.trim(),
+        className: input.className.trim(),
+        englishTeacher: input.englishTeacher.trim(),
+        isGroup: Boolean(input.isGroup),
+        teamName: input.teamName.trim(),
+        members: input.members.trim(),
+        category: input.category,
+        title: input.title.trim(),
+        summary: input.summary.trim(),
+        reflection: input.reflection.trim(),
+        videoUrl: input.videoUrl.trim(),
+        socialPlatform: input.socialPlatform.trim(),
+        location: input.location.trim(),
+        findings: input.findings.map(f => f.trim()).filter(Boolean),
+        promptSnippet: input.promptSnippet.trim(),
+        englishHighlight: input.englishHighlight.trim(),
+        competitionName: input.competitionName.trim(),
+        images: input.images.slice(0, 6),
+        attachments: input.attachments.slice(0, 4),
+        score: null,
+        teacherFeedback: '',
+        published: false,
+        createdAt: now,
+        updatedAt: now,
+    }
+
+    if (getRemoteDbConfig()) {
+        const res = await d1Request<{ item: StudentWorkRecord }>('POST', '/works', record)
+        return res.item
+    }
+
+    const store = readLocalStore()
+    store.works.push(record)
+    writeLocalStore(store)
+    return record
+}
+
+export async function updateWorkByOwner(
+    id: string,
+    studentId: string,
+    patch: Partial<
+        Pick<
+            StudentWorkRecord,
+            | 'isGroup'
+            | 'teamName'
+            | 'members'
+            | 'category'
+            | 'title'
+            | 'summary'
+            | 'reflection'
+            | 'videoUrl'
+            | 'socialPlatform'
+            | 'location'
+            | 'findings'
+            | 'promptSnippet'
+            | 'englishHighlight'
+            | 'competitionName'
+            | 'images'
+            | 'attachments'
+        >
+    >
+): Promise<StudentWorkRecord | null> {
+    const existing = await findWorkById(id)
+    if (!existing || existing.studentId !== studentId.trim()) return null
+
+    if (getRemoteDbConfig()) {
+        const res = await d1Request<{ item: StudentWorkRecord }>('PATCH', '/works', {
+            id,
+            ...patch,
+        })
+        return res.item
+    }
+
+    const store = readLocalStore()
+    const idx = store.works.findIndex(w => w.id === id)
+    if (idx < 0) return null
+    const updated: StudentWorkRecord = {
+        ...store.works[idx],
+        ...patch,
+        updatedAt: new Date().toISOString(),
+    }
+    store.works[idx] = updated
+    writeLocalStore(store)
+    return updated
+}
+
+export async function deleteWorkByOwner(id: string, studentId: string): Promise<boolean> {
+    const existing = await findWorkById(id)
+    if (!existing || existing.studentId !== studentId.trim()) return false
+
+    if (getRemoteDbConfig()) {
+        await d1Request<{ ok: boolean }>('DELETE', `/works?id=${encodeURIComponent(id)}`)
+        return true
+    }
+
+    const store = readLocalStore()
+    store.works = store.works.filter(w => w.id !== id)
+    writeLocalStore(store)
+    return true
+}
+
+export async function gradeWork(input: {
+    id: string
+    score?: number | null
+    teacherFeedback?: string
+    published?: boolean
+}): Promise<StudentWorkRecord | null> {
+    const normalizedScore =
+        input.score === undefined
+            ? undefined
+            : input.score === null
+              ? null
+              : Math.min(100, Math.max(0, Math.round(Number(input.score))))
+
+    if (getRemoteDbConfig()) {
+        try {
+            const res = await d1Request<{ item: StudentWorkRecord }>('PATCH', '/works/grade', {
+                id: input.id,
+                score: normalizedScore,
+                teacherFeedback:
+                    input.teacherFeedback !== undefined
+                        ? input.teacherFeedback.trim()
+                        : undefined,
+                published: input.published !== undefined ? Boolean(input.published) : undefined,
+            })
+            return res.item || null
+        } catch {
+            return null
+        }
+    }
+
+    const store = readLocalStore()
+    const idx = store.works.findIndex(w => w.id === input.id)
+    if (idx < 0) return null
+    const cur = store.works[idx]
+    const updated: StudentWorkRecord = {
+        ...cur,
+        score: normalizedScore === undefined ? cur.score : normalizedScore,
+        teacherFeedback:
+            input.teacherFeedback !== undefined ? input.teacherFeedback.trim() : cur.teacherFeedback,
+        published: input.published !== undefined ? Boolean(input.published) : cur.published,
+        updatedAt: new Date().toISOString(),
+    }
+    store.works[idx] = updated
+    writeLocalStore(store)
+    return updated
+}
+
+// ==================== LEGACY SUBMISSIONS COMPAT ====================
+
 export async function listSubmissions(taskId?: string): Promise<TaskSubmissionRecord[]> {
     if (getRemoteDbConfig()) {
-        const q = taskId ? `?taskId=${encodeURIComponent(taskId)}` : ''
-        const res = await d1Request<{ items: TaskSubmissionRecord[] }>('GET', `/submissions${q}`)
-        return res.items || []
+        const res = await d1Request<{ items: TaskSubmissionRecord[] }>('GET', '/submissions')
+        const all = res.items || []
+        return taskId ? all.filter(s => s.taskId === taskId) : all
     }
     const store = readLocalStore()
     const items = taskId
@@ -261,19 +651,15 @@ export async function upsertSubmission(input: {
     reflection: string
 }): Promise<{ record: TaskSubmissionRecord; isUpdate: boolean }> {
     const taskMeta = REFORM_TASKS.find(t => t.id === input.taskId)
-    if (!taskMeta) {
-        throw new Error('无效的工单编号')
-    }
-
-    const studentId = input.studentId.trim()
+    if (!taskMeta) throw new Error('无效的任务编号')
+    const store = readLocalStore()
     const now = new Date().toISOString()
-
-    const payload: TaskSubmissionRecord = {
-        id: `sub_${input.taskId}_${studentId}_${Date.now()}`,
+    const record: TaskSubmissionRecord = {
+        id: `sub_${input.taskId}_${input.studentId.trim()}_${Date.now()}`,
         taskId: taskMeta.id,
         taskCode: taskMeta.code,
         taskTitle: taskMeta.title,
-        studentId,
+        studentId: input.studentId.trim(),
         name: input.name.trim(),
         className: input.className.trim(),
         englishTeacher: input.englishTeacher.trim(),
@@ -287,39 +673,9 @@ export async function upsertSubmission(input: {
         submittedAt: now,
         updatedAt: now,
     }
-
-    if (getRemoteDbConfig()) {
-        return d1Request<{ record: TaskSubmissionRecord; isUpdate: boolean }>(
-            'POST',
-            '/submissions',
-            payload
-        )
-    }
-
-    const store = readLocalStore()
-    const idx = store.submissions.findIndex(
-        s => s.studentId === studentId && s.taskId === input.taskId
-    )
-    if (idx >= 0) {
-        const updated: TaskSubmissionRecord = {
-            ...store.submissions[idx],
-            name: payload.name,
-            className: payload.className,
-            englishTeacher: payload.englishTeacher,
-            rawDraft: payload.rawDraft,
-            promptUsed: payload.promptUsed,
-            finalOutput: payload.finalOutput,
-            reflection: payload.reflection,
-            updatedAt: now,
-        }
-        store.submissions[idx] = updated
-        writeLocalStore(store)
-        return { record: updated, isUpdate: true }
-    }
-
-    store.submissions.push(payload)
+    store.submissions.push(record)
     writeLocalStore(store)
-    return { record: payload, isUpdate: false }
+    return { record, isUpdate: false }
 }
 
 export async function gradeSubmission(input: {
@@ -328,49 +684,16 @@ export async function gradeSubmission(input: {
     teacherFeedback?: string
     featured?: boolean
 }): Promise<TaskSubmissionRecord | null> {
-    const normalizedScore =
-        input.score === undefined
-            ? undefined
-            : input.score === null
-              ? null
-              : Math.min(100, Math.max(0, Math.round(Number(input.score))))
-
-    if (getRemoteDbConfig()) {
-        try {
-            const res = await d1Request<{ record: TaskSubmissionRecord }>(
-                'PATCH',
-                '/submissions/grade',
-                {
-                    id: input.id,
-                    score: normalizedScore,
-                    teacherFeedback:
-                        input.teacherFeedback !== undefined
-                            ? input.teacherFeedback.trim()
-                            : undefined,
-                    featured:
-                        input.featured !== undefined ? Boolean(input.featured) : undefined,
-                }
-            )
-            return res.record || null
-        } catch {
-            return null
-        }
-    }
-
     const store = readLocalStore()
     const idx = store.submissions.findIndex(s => s.id === input.id)
     if (idx < 0) return null
-
-    const current = store.submissions[idx]
+    const cur = store.submissions[idx]
     const updated: TaskSubmissionRecord = {
-        ...current,
-        score: normalizedScore === undefined ? current.score : normalizedScore,
+        ...cur,
+        score: input.score === undefined ? cur.score : input.score,
         teacherFeedback:
-            input.teacherFeedback !== undefined
-                ? input.teacherFeedback.trim()
-                : current.teacherFeedback,
-        featured:
-            input.featured !== undefined ? Boolean(input.featured) : current.featured,
+            input.teacherFeedback !== undefined ? input.teacherFeedback.trim() : cur.teacherFeedback,
+        featured: input.featured !== undefined ? Boolean(input.featured) : cur.featured,
         updatedAt: new Date().toISOString(),
     }
     store.submissions[idx] = updated
@@ -380,35 +703,14 @@ export async function gradeSubmission(input: {
 
 export async function getStudentProgress(studentId: string) {
     const sid = studentId.trim()
-    let preSurvey: SurveyResponseRecord | null = null
-    let postSurvey: SurveyResponseRecord | null = null
-    let submissions: TaskSubmissionRecord[] = []
+    const [preSurvey, postSurvey, works, user] = await Promise.all([
+        findSurveyByStudent(sid, 'pre'),
+        findSurveyByStudent(sid, 'post'),
+        listWorks({ studentId: sid }),
+        findUserByStudentId(sid),
+    ])
 
-    if (getRemoteDbConfig()) {
-        const [srvRes, subRes] = await Promise.all([
-            d1Request<{ items: SurveyResponseRecord[] }>(
-                'GET',
-                `/surveys?studentId=${encodeURIComponent(sid)}`
-            ),
-            d1Request<{ items: TaskSubmissionRecord[] }>(
-                'GET',
-                `/submissions?studentId=${encodeURIComponent(sid)}`
-            ),
-        ])
-        preSurvey = (srvRes.items || []).find(s => s.phase === 'pre') || null
-        postSurvey = (srvRes.items || []).find(s => s.phase === 'post') || null
-        submissions = subRes.items || []
-    } else {
-        const store = readLocalStore()
-        preSurvey = store.surveys.find(s => s.studentId === sid && s.phase === 'pre') || null
-        postSurvey = store.surveys.find(s => s.studentId === sid && s.phase === 'post') || null
-        submissions = store.submissions
-            .filter(s => s.studentId === sid)
-            .sort((a, b) => a.taskId.localeCompare(b.taskId))
-    }
-
-    const completedTaskCount = submissions.length
-    const scoredList = submissions.filter(s => typeof s.score === 'number')
+    const scoredList = works.filter(w => typeof w.score === 'number')
     const avgScore =
         scoredList.length > 0
             ? Number(
@@ -419,36 +721,41 @@ export async function getStudentProgress(studentId: string) {
               )
             : null
 
+    const publishedCount = works.filter(w => w.published).length
     const bonusPoints = Math.min(
         15,
-        (preSurvey ? 2 : 0) +
-            completedTaskCount * 3 +
-            submissions.filter(s => s.featured).length * 2
+        (preSurvey ? 2 : 0) + works.length * 3 + publishedCount * 2
     )
 
-    const profile = preSurvey || submissions[0] || null
+    const profile = user || preSurvey || works[0] || null
 
     return {
         found: Boolean(profile),
         studentId: sid,
-        name: profile?.name || '',
-        className: profile?.className || '',
-        englishTeacher: profile?.englishTeacher || '',
+        name: user?.name || preSurvey?.name || works[0]?.authorName || '',
+        className: user?.className || preSurvey?.className || works[0]?.className || '',
+        englishTeacher:
+            user?.englishTeacher || preSurvey?.englishTeacher || works[0]?.englishTeacher || '',
+        teamName: user?.teamName || works[0]?.teamName || '',
         preSurveyDone: Boolean(preSurvey),
         postSurveyDone: Boolean(postSurvey),
         preSurvey,
-        submissions,
-        completedTaskCount,
+        works,
+        completedTaskCount: works.length,
+        publishedCount,
         totalTasks: REFORM_TASKS.length,
         avgScore,
         bonusPoints,
     }
 }
 
+// ==================== OVERVIEW & ADMIN ANALYTICS ====================
+
 export async function getOverviewStats() {
-    const [preSurveys, submissions] = await Promise.all([
+    const [preSurveys, works, users] = await Promise.all([
         listSurveys('pre'),
-        listSubmissions(),
+        listWorks(),
+        listUsers(),
     ])
     const dimAverages = {} as Record<'A' | 'B' | 'C' | 'D' | 'E', number>
 
@@ -464,23 +771,25 @@ export async function getOverviewStats() {
         }
     }
 
-    const featuredSubmissions = submissions
-        .filter(s => s.featured)
+    const publishedWorks = works
+        .filter(w => w.published)
         .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-        .slice(0, 6)
 
     const uniqueStudents = new Set<string>([
         ...preSurveys.map(s => s.studentId),
-        ...submissions.map(s => s.studentId),
+        ...works.map(w => w.studentId),
+        ...users.map(u => u.studentId),
     ])
 
     return {
-        recruitedCount: REFORM_META.recruitedCount,
         preSurveyCount: preSurveys.length,
-        submissionCount: submissions.length,
+        userCount: users.length,
+        workCount: works.length,
+        publishedWorkCount: publishedWorks.length,
+        submissionCount: works.length,
         activeStudentCount: uniqueStudents.size,
         dimAverages,
-        featuredSubmissions,
+        publishedWorks,
         storageMode: getRemoteDbConfig() ? 'cloudflare-d1' : 'local-json',
     }
 }
@@ -490,6 +799,8 @@ export interface StudentScoreRow {
     name: string
     className: string
     englishTeacher: string
+    teamName: string
+    hasAccount: boolean
     preSurveyDone: boolean
     overallBaseline: number | null
     taskCount: number
@@ -499,35 +810,63 @@ export interface StudentScoreRow {
 }
 
 export async function getTeacherSummaryRows(teacherFilter?: string): Promise<StudentScoreRow[]> {
-    const [preSurveys, submissions] = await Promise.all([
+    const [preSurveys, works, users] = await Promise.all([
         listSurveys('pre'),
-        listSubmissions(),
+        listWorks(),
+        listUsers(),
     ])
     const map = new Map<string, StudentScoreRow>()
 
-    for (const s of preSurveys) {
-        map.set(s.studentId, {
-            studentId: s.studentId,
-            name: s.name,
-            className: s.className,
-            englishTeacher: s.englishTeacher,
-            preSurveyDone: true,
-            overallBaseline: s.overallScore,
+    for (const u of users) {
+        map.set(u.studentId, {
+            studentId: u.studentId,
+            name: u.name,
+            className: u.className,
+            englishTeacher: u.englishTeacher,
+            teamName: u.teamName || '',
+            hasAccount: true,
+            preSurveyDone: false,
+            overallBaseline: null,
             taskCount: 0,
             avgTaskScore: null,
             featuredCount: 0,
-            suggestedBonus: 2,
+            suggestedBonus: 0,
         })
     }
 
+    for (const s of preSurveys) {
+        const prev = map.get(s.studentId)
+        if (prev) {
+            prev.preSurveyDone = true
+            prev.overallBaseline = s.overallScore
+        } else {
+            map.set(s.studentId, {
+                studentId: s.studentId,
+                name: s.name,
+                className: s.className,
+                englishTeacher: s.englishTeacher,
+                teamName: '',
+                hasAccount: false,
+                preSurveyDone: true,
+                overallBaseline: s.overallScore,
+                taskCount: 0,
+                avgTaskScore: null,
+                featuredCount: 0,
+                suggestedBonus: 2,
+            })
+        }
+    }
+
     const scoresByStudent = new Map<string, number[]>()
-    for (const sub of submissions) {
-        if (!map.has(sub.studentId)) {
-            map.set(sub.studentId, {
-                studentId: sub.studentId,
-                name: sub.name,
-                className: sub.className,
-                englishTeacher: sub.englishTeacher,
+    for (const w of works) {
+        if (!map.has(w.studentId)) {
+            map.set(w.studentId, {
+                studentId: w.studentId,
+                name: w.authorName,
+                className: w.className,
+                englishTeacher: w.englishTeacher,
+                teamName: w.teamName || '',
+                hasAccount: false,
                 preSurveyDone: false,
                 overallBaseline: null,
                 taskCount: 0,
@@ -536,13 +875,14 @@ export async function getTeacherSummaryRows(teacherFilter?: string): Promise<Stu
                 suggestedBonus: 0,
             })
         }
-        const row = map.get(sub.studentId)!
+        const row = map.get(w.studentId)!
         row.taskCount += 1
-        if (sub.featured) row.featuredCount += 1
-        if (typeof sub.score === 'number') {
-            const arr = scoresByStudent.get(sub.studentId) || []
-            arr.push(sub.score)
-            scoresByStudent.set(sub.studentId, arr)
+        if (w.teamName && !row.teamName) row.teamName = w.teamName
+        if (w.published) row.featuredCount += 1
+        if (typeof w.score === 'number') {
+            const arr = scoresByStudent.get(w.studentId) || []
+            arr.push(w.score)
+            scoresByStudent.set(w.studentId, arr)
         }
     }
 
@@ -588,14 +928,14 @@ export async function buildSurveysCsv(): Promise<string> {
         '班级',
         '任课英语老师',
         ...ALL_QUESTION_IDS.map(q => q.toUpperCase()),
-        '维度A_汝瓷英语均分',
-        '维度B_外贸实务均分',
-        '维度C_心理自信均分',
-        '维度D_AI协同均分',
-        '维度E_就业规划均分',
+        '维度A_汝瓷英文认知',
+        '维度B_社媒与外贸认知',
+        '维度C_AI赋能创作',
+        '维度D_学习自信与协作',
+        '维度E_职规与就业思考',
         '综合基线均分',
-        '开放题1_期待与困扰',
-        '开放题2_就业思考',
+        '开放题1_实践期待与困扰',
+        '开放题2_实习就业思考',
         '提交时间',
     ]
 
@@ -624,6 +964,84 @@ export async function buildSurveysCsv(): Promise<string> {
     return '\uFEFF' + lines.join('\r\n')
 }
 
+export async function buildWorksCsv(categoryFilter?: string): Promise<string> {
+    const allWorks = await listWorks()
+    const works =
+        categoryFilter && categoryFilter !== 'all'
+            ? allWorks.filter(w => w.category === categoryFilter)
+            : allWorks
+
+    const catName: Record<string, string> = {
+        video: '英文短视频·社媒运营',
+        research: '企业实地调研',
+        'ai-work': 'AI作品与汝瓷宣讲',
+        competition: '职规赛与赛事风采',
+    }
+
+    const headers = [
+        '作品ID',
+        '分类',
+        '提交方式',
+        '小组名称',
+        '组员名单',
+        '提交人学号',
+        '提交人姓名',
+        '班级',
+        '任课英语老师',
+        '作品标题',
+        '内容简介',
+        '学生感悟',
+        '视频外链',
+        '社媒账号/平台',
+        '调研地点',
+        '调研发现',
+        'AI提示词',
+        '英文高光摘录',
+        '对接赛事',
+        '图片链接',
+        '附件下载链接',
+        '评分',
+        '导师评语',
+        '是否已上墙',
+        '更新时间',
+    ]
+    const lines = [headers.map(escapeCsvCell).join(',')]
+    for (const w of works) {
+        lines.push(
+            [
+                w.id,
+                catName[w.category] || w.category,
+                w.isGroup ? '小组提交' : '个人提交',
+                w.teamName,
+                w.members,
+                w.studentId,
+                w.authorName,
+                w.className,
+                w.englishTeacher,
+                w.title,
+                w.summary,
+                w.reflection,
+                w.videoUrl,
+                w.socialPlatform,
+                w.location,
+                w.findings.join('；'),
+                w.promptSnippet,
+                w.englishHighlight,
+                w.competitionName,
+                w.images.map(i => i.url).join(' | '),
+                w.attachments.map(a => `${a.filename}: ${a.url}`).join(' | '),
+                w.score ?? '待评',
+                w.teacherFeedback,
+                w.published ? '已上墙' : '未上墙',
+                w.updatedAt,
+            ]
+                .map(escapeCsvCell)
+                .join(',')
+        )
+    }
+    return '\uFEFF' + lines.join('\r\n')
+}
+
 export async function buildScoresCsv(teacherFilter?: string): Promise<string> {
     const rows = await getTeacherSummaryRows(teacherFilter)
     const headers = [
@@ -631,11 +1049,13 @@ export async function buildScoresCsv(teacherFilter?: string): Promise<string> {
         '班级',
         '学号',
         '姓名',
+        '所属小组',
+        '已开通账号',
         '完成前测问卷',
         '前测综合均分',
-        '已交工单数',
-        '工单平均分',
-        '优秀案例入选次数',
+        '已交作品数',
+        '作品平均分',
+        '精选上墙数',
         '建议平时分加分(满分15)',
     ]
     const lines = [headers.map(escapeCsvCell).join(',')]
@@ -646,6 +1066,8 @@ export async function buildScoresCsv(teacherFilter?: string): Promise<string> {
                 r.className,
                 r.studentId,
                 r.name,
+                r.teamName,
+                r.hasAccount ? '是' : '否',
                 r.preSurveyDone ? '已完成' : '未完成',
                 r.overallBaseline ?? '',
                 r.taskCount,

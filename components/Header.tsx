@@ -37,11 +37,11 @@ export default function Header() {
                                 <Link
                                     key={link.href}
                                     href={link.href}
-                                    className={`px-3.5 py-1.5 text-[13px] font-medium transition-colors rounded-full ${
+                                    className={`px-3.5 py-1.5 text-[13px] font-medium transition-all rounded-full ${
                                         link.highlight
                                             ? isActive
-                                                ? 'bg-[#eef7f9] text-[#254b4c] border border-[#9cc4c5]'
-                                                : 'text-[#3d7d7f] bg-[#f4fafb] hover:bg-[#e6f3f6] border border-[#c4dfe8]/80'
+                                                ? 'bg-gradient-to-r from-[#0071e3] to-[#5856d6] text-white shadow-sm shadow-[#0071e3]/25'
+                                                : 'text-[#0071e3] bg-[#eef5ff] hover:bg-[#e0eeff] border border-[#0071e3]/20'
                                             : isActive
                                               ? 'text-[#1d1d1f] bg-black/[0.06]'
                                               : 'text-[#1d1d1f]/80 hover:text-[#1d1d1f] hover:bg-black/[0.04]'
